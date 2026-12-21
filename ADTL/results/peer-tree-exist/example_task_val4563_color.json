@@ -1,0 +1,156 @@
+{
+  "task_id": "val:4563",
+  "question": "There is a tiny block that is both to the right of the red cylinder and behind the yellow cube; what is its color?",
+  "gold_answer": "purple",
+  "required": [
+    "color",
+    "shape",
+    "spatial"
+  ],
+  "root_capability": "color",
+  "budget": 7.7443374868074075,
+  "exact": {
+    "reliability": 0.9488349808770117,
+    "cost": 7.1459333761849955,
+    "selected": [
+      "color-small",
+      "shape-small",
+      "spatial-medium"
+    ],
+    "edges": [
+      [
+        "color-small",
+        "spatial-medium"
+      ],
+      [
+        "spatial-medium",
+        "shape-small"
+      ]
+    ]
+  },
+  "star_opt": {
+    "reliability": 0.8988260438801259,
+    "cost": 7.196685683600435,
+    "selected": [
+      "color-small",
+      "shape-small",
+      "spatial-medium"
+    ],
+    "edges": [
+      [
+        "color-small",
+        "shape-small"
+      ],
+      [
+        "color-small",
+        "spatial-medium"
+      ]
+    ]
+  },
+  "chain_opt": {
+    "reliability": 0.9488349808770117,
+    "cost": 7.1459333761849955,
+    "selected": [
+      "color-small",
+      "shape-small",
+      "spatial-medium"
+    ],
+    "edges": [
+      [
+        "color-small",
+        "spatial-medium"
+      ],
+      [
+        "spatial-medium",
+        "shape-small"
+      ]
+    ]
+  },
+  "random_mean": 0.89125409857073,
+  "p": {
+    "color-small": 0.9999,
+    "color-medium": 0.9966973784177174,
+    "color-large": 0.9999,
+    "shape-small": 0.9999,
+    "shape-medium": 0.9866082656709723,
+    "shape-large": 0.9999,
+    "spatial-small": 0.9999,
+    "spatial-medium": 0.9999,
+    "spatial-large": 0.9817066191048252,
+    "exist-small": 0.8699644632238487,
+    "exist-medium": 0.8041181384365662,
+    "exist-large": 0.9190331494836811
+  },
+  "note": "color-root task; E1 p for A/B/C; executed exact and star-opt trees with E1-seed0 checkpoints; single-task execution, not benchmark accuracy; not existence-only benchmark; no val-test",
+  "execution": {
+    "exact": {
+      "answer": "purple",
+      "correct": true,
+      "route": [
+        {
+          "capability": "shape",
+          "kind": "labels",
+          "path": [
+            "color-small",
+            "spatial-medium",
+            "shape-small"
+          ],
+          "served_by": "shape-small"
+        },
+        {
+          "capability": "spatial",
+          "kind": "labels",
+          "path": [
+            "color-small",
+            "spatial-medium"
+          ],
+          "served_by": "spatial-medium"
+        },
+        {
+          "capability": "color",
+          "kind": "labels",
+          "path": [
+            "color-small"
+          ],
+          "served_by": "color-small"
+        }
+      ]
+    },
+    "star_opt": {
+      "answer": "purple",
+      "correct": true,
+      "route": [
+        {
+          "capability": "shape",
+          "kind": "labels",
+          "path": [
+            "color-small",
+            "shape-small"
+          ],
+          "served_by": "shape-small"
+        },
+        {
+          "capability": "spatial",
+          "kind": "labels",
+          "path": [
+            "color-small",
+            "spatial-medium"
+          ],
+          "served_by": "spatial-medium"
+        },
+        {
+          "capability": "color",
+          "kind": "labels",
+          "path": [
+            "color-small"
+          ],
+          "served_by": "color-small"
+        }
+      ]
+    },
+    "result_files": {
+      "exact": "results/peer-tree-execution/val4563.json",
+      "star_opt": "results/peer-tree-execution/val4563-star.json"
+    }
+  }
+}

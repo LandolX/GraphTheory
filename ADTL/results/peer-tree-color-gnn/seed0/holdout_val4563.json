@@ -1,0 +1,67 @@
+{
+  "task_id": "val:4563",
+  "question": "There is a tiny block that is both to the right of the red cylinder and behind the yellow cube; what is its color?",
+  "gold_answer": "purple",
+  "required": [
+    "color",
+    "shape",
+    "spatial"
+  ],
+  "root_capability": "color",
+  "R_source": "slm:slm_steps_union",
+  "slm_result": "results/slm-parse/current-val4563-1p5b-repaired.json",
+  "budget": 7.7443374868074075,
+  "p": {
+    "color-small": 0.9999,
+    "color-medium": 0.9966973784177174,
+    "color-large": 0.9999,
+    "shape-small": 0.9999,
+    "shape-medium": 0.9866082656709723,
+    "shape-large": 0.9999,
+    "spatial-small": 0.9999,
+    "spatial-medium": 0.9999,
+    "spatial-large": 0.9817066191048252,
+    "count-small": 0.5933644632238487,
+    "count-medium": 0.5185181384365662,
+    "count-large": 0.591933149483681
+  },
+  "exact": {
+    "reliability": 0.9488349808770117,
+    "cost": 7.1459333761849955,
+    "selected": [
+      "color-small",
+      "shape-small",
+      "spatial-medium"
+    ],
+    "edges": [
+      [
+        "color-small",
+        "spatial-medium"
+      ],
+      [
+        "spatial-medium",
+        "shape-small"
+      ]
+    ]
+  },
+  "gnn": {
+    "reliability": 0.9488349808770117,
+    "cost": 7.1459333761849955,
+    "selected": [
+      "color-small",
+      "shape-small",
+      "spatial-medium"
+    ],
+    "edges": [
+      [
+        "color-small",
+        "spatial-medium"
+      ],
+      [
+        "spatial-medium",
+        "shape-small"
+      ]
+    ]
+  },
+  "note": "color-root GNN trained on val-dev color tasks excluding this holdout; training labels use oracle QA R; the holdout tree uses R from the provided SLM result when --slm-result is set; no val-test"
+}

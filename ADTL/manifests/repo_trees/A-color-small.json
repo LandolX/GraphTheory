@@ -1,0 +1,46 @@
+{
+ "source": "modelscope",
+ "repo": "timm/mobilenetv3_small_100.lamb_in1k",
+ "requested_revision": "master",
+ "revision": "master",
+ "license": "apache-2.0",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 1477,
+   "sha256": "db7c0371f46f0840b8f25794c1e3321c9b5820a8cb6ba9694a46fc64b8fae5a6",
+   "revision": "5bad81a8d3854658e059dd8d2705c58e47067033"
+  },
+  {
+   "path": "README.md",
+   "size": 4442,
+   "sha256": "4d54f0cf235c66f21b8de5a6b8d78c51fceb90634ecb362da8887560901e2a63",
+   "revision": "18670fab10c1d53f84dc0ff0d3333202b0085218"
+  },
+  {
+   "path": "config.json",
+   "size": 586,
+   "sha256": "07194b4b5f5140b0d1d1b80c49b6568b726c6e2f88858340cb7618061816b6e8",
+   "revision": "84cbe4210b05023f01047359c1d74338fcaff68e"
+  },
+  {
+   "path": "configuration.json",
+   "size": 78,
+   "sha256": "ae0a5ba12bd0fd0cddd569d1312f77b310e169265e59694718a92242a751767e",
+   "revision": "5bad81a8d3854658e059dd8d2705c58e47067033"
+  },
+  {
+   "path": "model.safetensors",
+   "size": 10241912,
+   "sha256": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697",
+   "revision": "84cbe4210b05023f01047359c1d74338fcaff68e"
+  },
+  {
+   "path": "pytorch_model.bin",
+   "size": 10299673,
+   "sha256": "c66054da8dbd3453fecb5c3c842faef8e4e1fcdc71d68208cb577388ae191c5f",
+   "revision": "84cbe4210b05023f01047359c1d74338fcaff68e"
+  }
+ ],
+ "pin_note": "ModelScope resolves per-file commits; each file revision + sha256 in files[] is the immutable pin"
+}

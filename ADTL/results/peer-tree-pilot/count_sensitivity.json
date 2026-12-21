@@ -1,0 +1,32 @@
+[
+  {
+    "count_p": 0.625,
+    "mean_all_test": 0.7574576719382788,
+    "mean_count_tasks": 0.5672993261568484,
+    "n_count_tasks": 71
+  },
+  {
+    "count_p": 0.75,
+    "mean_all_test": 0.8111620081477939,
+    "mean_count_tasks": 0.6807591913882183,
+    "n_count_tasks": 71
+  },
+  {
+    "count_p": 0.85,
+    "mean_all_test": 0.8541254771154059,
+    "mean_count_tasks": 0.7715270835733139,
+    "n_count_tasks": 71
+  },
+  {
+    "count_p": 0.9,
+    "mean_all_test": 0.8756072115992117,
+    "mean_count_tasks": 0.8169110296658618,
+    "n_count_tasks": 71
+  },
+  {
+    "count_p": 0.95,
+    "mean_all_test": 0.8970889460830176,
+    "mean_count_tasks": 0.8622949757584099,
+    "n_count_tasks": 71
+  }
+]

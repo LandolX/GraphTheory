@@ -1,0 +1,415 @@
+[
+  {
+    "task_id": "val:35393#2550",
+    "required": [
+      "color",
+      "count"
+    ],
+    "root_capability": "count",
+    "budget": 5.787261290819462,
+    "p": [
+      0.8598987441720303,
+      0.9061646747449424,
+      0.9717354554952563,
+      0.8481075067375266,
+      0.8852552760942275,
+      0.9167319113817373,
+      0.8116668498299205,
+      0.8988283710202475,
+      0.9292941381497264,
+      0.6656273414508248,
+      0.6712609399053431,
+      0.6635930098151115
+    ],
+    "node_cost": [
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "exact": {
+      "reliability": 0.6037080769178736,
+      "cost": 5.461035599510073,
+      "selected": [
+        "color-large",
+        "count-small"
+      ],
+      "edges": [
+        [
+          "count-small",
+          "color-large"
+        ]
+      ],
+      "is_star": true,
+      "is_chain": true
+    },
+    "star_opt": {
+      "reliability": 0.6037080769178736,
+      "cost": 5.461035599510073
+    },
+    "chain_opt": {
+      "reliability": 0.6037080769178736,
+      "cost": 5.461035599510073
+    },
+    "gnn": {
+      "reliability": 0.6037080769178736,
+      "cost": 5.461035599510073,
+      "selected": [
+        "color-large",
+        "count-small"
+      ],
+      "edges": [
+        [
+          "count-small",
+          "color-large"
+        ]
+      ]
+    }
+  },
+  {
+    "task_id": "val:49747#2551",
+    "required": [
+      "color",
+      "shape",
+      "count"
+    ],
+    "root_capability": "count",
+    "budget": 8.899280772000374,
+    "p": [
+      0.8967932521599752,
+      0.897817745566091,
+      0.9703841519614486,
+      0.880124047517527,
+      0.926260522157514,
+      0.9431768998844218,
+      0.841391521590648,
+      0.8722857851216854,
+      0.9369946226180332,
+      0.7244577907703421,
+      0.6419287124398557,
+      0.6761958045851596
+    ],
+    "node_cost": [
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "exact": {
+      "reliability": 0.5661497439930052,
+      "cost": 8.037820340204647,
+      "selected": [
+        "color-small",
+        "shape-large",
+        "count-small"
+      ],
+      "edges": [
+        [
+          "count-small",
+          "color-small"
+        ],
+        [
+          "color-small",
+          "shape-large"
+        ]
+      ],
+      "is_star": false,
+      "is_chain": true
+    },
+    "star_opt": {
+      "reliability": 0.5638253112631292,
+      "cost": 8.865734956761527
+    },
+    "chain_opt": {
+      "reliability": 0.5661497439930052,
+      "cost": 8.037820340204647
+    },
+    "gnn": {
+      "reliability": 0.5661497439930052,
+      "cost": 8.037820340204647,
+      "selected": [
+        "color-small",
+        "shape-large",
+        "count-small"
+      ],
+      "edges": [
+        [
+          "count-small",
+          "color-small"
+        ],
+        [
+          "color-small",
+          "shape-large"
+        ]
+      ]
+    }
+  },
+  {
+    "task_id": "val:32391#2552",
+    "required": [
+      "color",
+      "count"
+    ],
+    "root_capability": "count",
+    "budget": 5.928024074356234,
+    "p": [
+      0.8864650010668215,
+      0.9189030461526487,
+      0.9097285771926277,
+      0.8459638326614959,
+      0.9301205336452885,
+      0.9705249312997289,
+      0.8326932341270568,
+      0.9148533762457564,
+      0.8635603219440527,
+      0.6983905379461016,
+      0.6535047899499351,
+      0.6900323421399266
+    ],
+    "node_cost": [
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "exact": {
+      "reliability": 0.5894023049695795,
+      "cost": 4.043632243028513,
+      "selected": [
+        "color-medium",
+        "count-small"
+      ],
+      "edges": [
+        [
+          "count-small",
+          "color-medium"
+        ]
+      ],
+      "is_star": true,
+      "is_chain": true
+    },
+    "star_opt": {
+      "reliability": 0.5894023049695795,
+      "cost": 4.043632243028513
+    },
+    "chain_opt": {
+      "reliability": 0.5894023049695795,
+      "cost": 4.043632243028513
+    },
+    "gnn": {
+      "reliability": 0.5894023049695795,
+      "cost": 4.043632243028513,
+      "selected": [
+        "color-medium",
+        "count-small"
+      ],
+      "edges": [
+        [
+          "count-small",
+          "color-medium"
+        ]
+      ]
+    }
+  },
+  {
+    "task_id": "val:20635#2553",
+    "required": [
+      "color",
+      "spatial",
+      "count"
+    ],
+    "root_capability": "count",
+    "budget": 5.774196504915542,
+    "p": [
+      0.8758145501595576,
+      0.9101287551094533,
+      0.9540680785130674,
+      0.8388939930610232,
+      0.8892407520423035,
+      0.9770510089391903,
+      0.8543354148240518,
+      0.8831643116931389,
+      0.8983833750073424,
+      0.7352166857516572,
+      0.6684748992024817,
+      0.6920200446798459
+    ],
+    "node_cost": [
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "exact": {
+      "reliability": 0.4995371628018694,
+      "cost": 5.591866363812326,
+      "selected": [
+        "color-small",
+        "spatial-small",
+        "count-small"
+      ],
+      "edges": [
+        [
+          "count-small",
+          "color-small"
+        ],
+        [
+          "color-small",
+          "spatial-small"
+        ]
+      ],
+      "is_star": false,
+      "is_chain": true
+    },
+    "star_opt": null,
+    "chain_opt": {
+      "reliability": 0.4995371628018694,
+      "cost": 5.591866363812326
+    },
+    "gnn": {
+      "reliability": 0.4995371628018694,
+      "cost": 5.591866363812326,
+      "selected": [
+        "color-small",
+        "spatial-small",
+        "count-small"
+      ],
+      "edges": [
+        [
+          "count-small",
+          "color-small"
+        ],
+        [
+          "color-small",
+          "spatial-small"
+        ]
+      ]
+    }
+  },
+  {
+    "task_id": "val:23994#2554",
+    "required": [
+      "color",
+      "shape",
+      "spatial",
+      "count"
+    ],
+    "root_capability": "count",
+    "budget": 9.06102203653864,
+    "p": [
+      0.869882902986723,
+      0.8938529600542247,
+      0.9569587061253974,
+      0.8448922448970217,
+      0.9100636822594874,
+      0.9345396296109943,
+      0.855517832329591,
+      0.9060394583353314,
+      0.9332288906875635,
+      0.7012418799507197,
+      0.6762837706386948,
+      0.7118409982331892
+    ],
+    "node_cost": [
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "exact": {
+      "reliability": 0.40993707214141456,
+      "cost": 8.762007895050417,
+      "selected": [
+        "color-small",
+        "shape-medium",
+        "spatial-small",
+        "count-small"
+      ],
+      "edges": [
+        [
+          "count-small",
+          "spatial-small"
+        ],
+        [
+          "spatial-small",
+          "shape-medium"
+        ],
+        [
+          "shape-medium",
+          "color-small"
+        ]
+      ],
+      "is_star": false,
+      "is_chain": true
+    },
+    "star_opt": null,
+    "chain_opt": {
+      "reliability": 0.40993707214141456,
+      "cost": 8.762007895050417
+    },
+    "gnn": {
+      "reliability": 0.40993707214141456,
+      "cost": 8.762007895050417,
+      "selected": [
+        "color-small",
+        "shape-medium",
+        "spatial-small",
+        "count-small"
+      ],
+      "edges": [
+        [
+          "count-small",
+          "spatial-small"
+        ],
+        [
+          "spatial-small",
+          "shape-medium"
+        ],
+        [
+          "shape-medium",
+          "color-small"
+        ]
+      ]
+    }
+  }
+]

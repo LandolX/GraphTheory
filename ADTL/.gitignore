@@ -1,0 +1,12 @@
+.DS_Store
+._*
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.cache/
+datasets/
+models/
+checkpoints/
+temp_work/
+third_party/

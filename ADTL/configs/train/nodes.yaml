@@ -1,0 +1,196 @@
+# ADTL E1/E2 训练管线 — 12 节点初始化/接口配置（task-8）
+# 说明：
+#  - 本文件只描述“如何把本地已下载权重接进统一接口”；不替换 configs/model_registry.yaml（registry 仍是资产权威）。
+#  - 权重路径全部相对 ADTL 根；只读本地文件，脚本不下载任何东西。
+#  - normalization 取各自权重训练时的预处理：timm ResNet/ImageNet 用 ImageNet mean/std；
+#    0-ma ResNet/ViT 与 A-large ViT 的 preprocessor_config.json 为 0.5/0.5；C 的 relsgg backbone 用 ImageNet mean/std。
+#  - C 的 backbone 加载需要云 .venv-train（transformers 5.x 的 DINOv3ViT/ConvNext）；
+#    本地 .venv（transformers 4.49）会明确报 CBackboneUnavailableError，只允许 --mock-backbone 做管线冒烟。
+#  - C 的 small/medium 按实测对调：C-small←C-spatial/medium(原 ViT-S/16+)，C-medium←C-spatial/small(原 ConvNeXt-Tiny)。
+#  - C 的 image_size 默认 224（backbone_config.image_size，scripts/env/verify_train_env.py 静态核对用值）；
+#    relsgg 原 args.img_size=448，云端可先验证 224，再决定是否改 448（未验证，不要写成已验）。
+#  - D-medium/D-large 复用 A-medium/A-large 的 ImageNet 初始化权重（见 docs/10 §2）。
+
+defaults:
+  embed_dim: 256
+  head_hidden_dim: 256
+  dropout: 0.0
+  image_size: 224
+  adapter_sites: 4
+  adapter_bottleneck: 4
+  program:
+    max_len: 32
+    dim: 256
+    hidden: 128
+    layers: 2
+    heads: 4
+
+train:
+  defaults:
+    epochs: 1
+    batch_size: 8
+    weight_decay: 0.0001
+    grad_clip: 1.0
+    shuffle_buffer: 4096
+    seed: 0
+  lr_by_scope:
+    full: 0.0001
+    head: 0.001
+    adapter: 0.001
+  e2:
+    epochs: 2
+    batch_size: 8
+    weight_decay: 0.0001
+    grad_clip: 1.0
+    kd_weight: 0.5
+    kd_temperature: 2.0
+
+nodes:
+  A-color-small:
+    capability: color
+    params_backbone_m: 11.69
+    init_source: initializers/resnet18-a1-in1k
+    feature_dim: 512
+    backbone:
+      kind: timm_cnn
+      dir: models/initializers/timm-resnet18.a1_in1k
+      architecture: resnet18
+      num_classes: 1000
+      normalization: {mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+      image_size: 224
+
+  A-color-medium:
+    capability: color
+    params_backbone_m: 25.56
+    init_source: reference_agents/ref-A-color-medium (timm resnet50.a1_in1k)
+    feature_dim: 2048
+    backbone:
+      kind: timm_cnn
+      dir: models/agents/A-color/medium
+      architecture: resnet50
+      num_classes: 1000
+      normalization: {mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+      image_size: 224
+
+  A-color-large:
+    capability: color
+    params_backbone_m: 86.57
+    init_source: reference_agents/ref-A-color-large (google/vit-base-patch16-224)
+    feature_dim: 768
+    backbone:
+      kind: hf_auto
+      dir: models/agents/A-color/large
+      expected_model_type: vit
+      normalization: {mean: [0.5, 0.5, 0.5], std: [0.5, 0.5, 0.5]}
+      image_size: 224
+
+  B-shape-small:
+    capability: shape
+    params_backbone_m: 11.69
+    init_source: initializers/resnet18-a1-in1k
+    feature_dim: 512
+    backbone:
+      kind: timm_cnn
+      dir: models/initializers/timm-resnet18.a1_in1k
+      architecture: resnet18
+      num_classes: 1000
+      normalization: {mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+      image_size: 224
+
+  B-shape-medium:
+    capability: shape
+    params_backbone_m: 23.57
+    init_source: reference_agents/ref-B-shape-medium (0-ma/resnet-geometric-shapes)
+    feature_dim: 2048
+    backbone:
+      kind: hf_auto
+      dir: models/agents/B-shape/medium
+      expected_model_type: resnet
+      normalization: {mean: [0.5, 0.5, 0.5], std: [0.5, 0.5, 0.5]}
+      image_size: 224
+
+  B-shape-large:
+    capability: shape
+    params_backbone_m: 85.80
+    init_source: reference_agents/ref-B-shape-large (0-ma/vit-geometric-shapes-base)
+    feature_dim: 768
+    backbone:
+      kind: hf_auto
+      dir: models/agents/B-shape/large
+      expected_model_type: vit
+      normalization: {mean: [0.5, 0.5, 0.5], std: [0.5, 0.5, 0.5]}
+      image_size: 224
+
+  C-spatial-small:
+    capability: spatial
+    params_backbone_m: 28.69
+    init_source: reference_agents/ref-C-spatial-medium (relsgg vits16plus) 视觉 backbone
+    feature_dim: 384
+    backbone:
+      kind: c_dinov3
+      ckpt: models/agents/C-spatial/medium/model.pth
+      expect_model_type: dinov3_vit
+      normalization: {mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+      image_size: 224
+
+  C-spatial-medium:
+    capability: spatial
+    params_backbone_m: 30.48
+    init_source: reference_agents/ref-C-spatial-small (relsgg convnext-tiny) 视觉 backbone
+    feature_dim: 768
+    backbone:
+      kind: c_dinov3
+      ckpt: models/agents/C-spatial/small/model.pth
+      expect_model_type: dinov3_convnext
+      normalization: {mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+      image_size: 224
+
+  C-spatial-large:
+    capability: spatial
+    params_backbone_m: 85.66
+    init_source: reference_agents/ref-C-spatial-large (relsgg vitb16) 视觉 backbone
+    feature_dim: 768
+    backbone:
+      kind: c_dinov3
+      ckpt: models/agents/C-spatial/large/model.pth
+      expect_model_type: dinov3_vit
+      normalization: {mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+      image_size: 224
+
+  D-count-small:
+    capability: count
+    params_backbone_m: 11.69
+    init_source: initializers/resnet18-a1-in1k
+    feature_dim: 512
+    backbone:
+      kind: timm_cnn
+      dir: models/initializers/timm-resnet18.a1_in1k
+      architecture: resnet18
+      num_classes: 1000
+      normalization: {mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+      image_size: 224
+
+  D-count-medium:
+    capability: count
+    params_backbone_m: 25.56
+    init_source: reference_agents/ref-A-color-medium (timm resnet50.a1_in1k)
+    feature_dim: 2048
+    backbone:
+      kind: timm_cnn
+      dir: models/agents/A-color/medium
+      architecture: resnet50
+      num_classes: 1000
+      normalization: {mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+      image_size: 224
+
+  D-count-large:
+    capability: count
+    params_backbone_m: 86.57
+    init_source: reference_agents/ref-A-color-large (google/vit-base-patch16-224)
+    feature_dim: 768
+    backbone:
+      kind: hf_auto
+      dir: models/agents/A-color/large
+      expected_model_type: vit
+      normalization: {mean: [0.5, 0.5, 0.5], std: [0.5, 0.5, 0.5]}
+      image_size: 224

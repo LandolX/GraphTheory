@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-19T04:52:28+00:00",
+  "figure": "docs/figures/composite_task_example_e3_complete_A_medium.png",
+  "figure_sha256": "9cb0b2f33546e969195245e952a212ed1fe07ee52b34065c6582db0fd9422cca",
+  "model": "A-color-medium",
+  "setting": "E3 complete, seed 0 (old: 4 medium representatives, bidirectional KD)",
+  "solver_mode": "single expert; A-color-medium's own four heads used for all required capabilities",
+  "checkpoint": "results/e3/seed0/complete/checkpoints/A-color-medium/model.pt",
+  "checkpoint_sha256": "8755b470d1351b0ec2f3e56e2b30ec2d0d21968c491860f85e013d4c57457b56",
+  "qa_id": "val:3",
+  "image_index": 0,
+  "question": "There is a small gray block; are there any spheres to the left of it?",
+  "required_capabilities": [
+    "color",
+    "shape",
+    "spatial",
+    "count"
+  ],
+  "predicted_answer": "yes",
+  "gold_answer": "yes",
+  "object_predictions": [
+    {
+      "id": 0,
+      "pred_color": "brown",
+      "pred_shape": "cylinder",
+      "size_oracle": "large",
+      "used_in_trace": false
+    },
+    {
+      "id": 1,
+      "pred_color": "gray",
+      "pred_shape": "cube",
+      "size_oracle": "large",
+      "used_in_trace": false
+    },
+    {
+      "id": 2,
+      "pred_color": "green",
+      "pred_shape": "cylinder",
+      "size_oracle": "small",
+      "used_in_trace": false
+    },
+    {
+      "id": 3,
+      "pred_color": "purple",
+      "pred_shape": "sphere",
+      "size_oracle": "large",
+      "used_in_trace": true
+    },
+    {
+      "id": 4,
+      "pred_color": "gray",
+      "pred_shape": "cube",
+      "size_oracle": "small",
+      "used_in_trace": true
+    }
+  ],
+  "trace": {
+    "small_gray_cube": 4,
+    "sphere_left_of_block": 3,
+    "spatial_left_is_true": true,
+    "exist": true
+  },
+  "sources": {
+    "datasets/derived/clevr_capability/qa_val_dev.jsonl": "bdd61b120def5ba38b677145b6b6fa65d7e100a9110c61a85212dded70cb4500",
+    "datasets/derived/clevr_capability/derived_boxes.jsonl": "c1428542bd5c82b9bfd84c28a4d9a729573fb464e501e16526c0d20a35b93c14",
+    "temp_work/vis_demo/A-color-medium-l5/image_predictions.jsonl": "04114444f8acb4cfac1429d45bf1a5f25ac121faa44a1ae6d167c06b26c45ff1",
+    "temp_work/vis_demo/A-color-medium-l5/query_predictions.jsonl": "d0858dea904bd41170818dd6a8a84b0296db93bc547b21d5952f748e2d388bdd",
+    "temp_work/vis_demo/eval_single_A_l5/per_question.jsonl": "badd633fae92b1c4eaaf9b83e042d2feeb704658d5463dbda867b8a1716cc011"
+  },
+  "caveat": "Selected illustrative example from an existing E3-complete checkpoint, not a new model result; old E3 setting (4 medium reps, bidirectional). Not a performance estimate. No val-test data read."
+}

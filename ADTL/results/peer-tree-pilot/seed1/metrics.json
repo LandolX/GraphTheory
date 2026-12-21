@@ -1,0 +1,316 @@
+{
+  "goal": "Budgeted Evidence Tree pilot: graph-theoretic exact solver vs restricted topologies / random, then GNN.",
+  "config": {
+    "n_tasks": 1000,
+    "seed": 1,
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "epochs": 50,
+    "hidden": 96,
+    "layers": 3,
+    "batch_size": 32,
+    "device": "cpu",
+    "source_tasks": "datasets/derived/clevr_capability/qa_val_dev.jsonl",
+    "reliability_profile": "controlled"
+  },
+  "test_baselines": {
+    "n": 150,
+    "exact_mean": 0.5578448119612532,
+    "star_opt_mean_infeasible_as_zero": 0.45431336148596624,
+    "chain_opt_mean_infeasible_as_zero": 0.5253998545037132,
+    "random_feasible_mean": 0.5250974760282412,
+    "star_feasible_fraction": 0.7933333333333333,
+    "chain_feasible_fraction": 0.9333333333333333,
+    "exact_minus_star_on_common": 0.017182425735308208,
+    "exact_minus_chain_on_common": 0.006388034275898875,
+    "exact_minus_random": 0.032747335933012045
+  },
+  "split": {
+    "train": 700,
+    "val": 150,
+    "test": 150
+  },
+  "gnn": {
+    "config": {
+      "epochs": 50,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 32,
+      "hidden": 96,
+      "layers": 3,
+      "node_pos_weight": 2.0,
+      "edge_pos_weight": 10.0,
+      "listwise_weight": 1.0,
+      "bce_weight": 0.05,
+      "seed": 1
+    },
+    "train_seconds": 193.8377149105072,
+    "val": {
+      "n": 150.0,
+      "feasible": 150.0,
+      "gnn_reliability": 0.5741656590348212,
+      "exact_reliability": 0.5743141827348599,
+      "mean_gap": 0.00014852370003878845
+    },
+    "test": {
+      "n": 150.0,
+      "feasible": 150.0,
+      "gnn_reliability": 0.557464873830495,
+      "exact_reliability": 0.5578448119612532,
+      "mean_gap": 0.0003799381307583275
+    },
+    "history": [
+      {
+        "epoch": 0,
+        "loss": 1.0801361434800285,
+        "val_reliability": 0.5663534329632565
+      },
+      {
+        "epoch": 1,
+        "loss": 0.9765747533525739,
+        "val_reliability": 0.5659203898228256
+      },
+      {
+        "epoch": 2,
+        "loss": 0.951938533782959,
+        "val_reliability": 0.5656024894211747
+      },
+      {
+        "epoch": 3,
+        "loss": 0.945237135887146,
+        "val_reliability": 0.5659391394007313
+      },
+      {
+        "epoch": 4,
+        "loss": 0.9098188025610787,
+        "val_reliability": 0.5674990635926567
+      },
+      {
+        "epoch": 5,
+        "loss": 0.8891423303740366,
+        "val_reliability": 0.5678457465997284
+      },
+      {
+        "epoch": 6,
+        "loss": 0.8415122175216675,
+        "val_reliability": 0.5688729105718339
+      },
+      {
+        "epoch": 7,
+        "loss": 0.7719662850243705,
+        "val_reliability": 0.570413981401246
+      },
+      {
+        "epoch": 8,
+        "loss": 0.6791352411678859,
+        "val_reliability": 0.5714612915574782
+      },
+      {
+        "epoch": 9,
+        "loss": 0.5938265926497324,
+        "val_reliability": 0.5713113346670664
+      },
+      {
+        "epoch": 10,
+        "loss": 0.5140468876702445,
+        "val_reliability": 0.5724747956648251
+      },
+      {
+        "epoch": 11,
+        "loss": 0.4586291149684361,
+        "val_reliability": 0.5712414524569231
+      },
+      {
+        "epoch": 12,
+        "loss": 0.45512308171817234,
+        "val_reliability": 0.5736375683488742
+      },
+      {
+        "epoch": 13,
+        "loss": 0.4068693028177534,
+        "val_reliability": 0.5734956674704643
+      },
+      {
+        "epoch": 14,
+        "loss": 0.3797772453512464,
+        "val_reliability": 0.5737499638287278
+      },
+      {
+        "epoch": 15,
+        "loss": 0.3424873048918588,
+        "val_reliability": 0.5735185871019933
+      },
+      {
+        "epoch": 16,
+        "loss": 0.3321638870239258,
+        "val_reliability": 0.5740627503533462
+      },
+      {
+        "epoch": 17,
+        "loss": 0.3145736472947257,
+        "val_reliability": 0.5736204418084985
+      },
+      {
+        "epoch": 18,
+        "loss": 0.3272464541026524,
+        "val_reliability": 0.5738575443841505
+      },
+      {
+        "epoch": 19,
+        "loss": 0.32313925385475156,
+        "val_reliability": 0.5735684279761586
+      },
+      {
+        "epoch": 20,
+        "loss": 0.31183102062770296,
+        "val_reliability": 0.5736850173371763
+      },
+      {
+        "epoch": 21,
+        "loss": 0.30212539442947933,
+        "val_reliability": 0.5738151606147126
+      },
+      {
+        "epoch": 22,
+        "loss": 0.28859636153493606,
+        "val_reliability": 0.5739051690016497
+      },
+      {
+        "epoch": 23,
+        "loss": 0.2825674559388842,
+        "val_reliability": 0.5738979432638935
+      },
+      {
+        "epoch": 24,
+        "loss": 0.27938095688819886,
+        "val_reliability": 0.5737405622734029
+      },
+      {
+        "epoch": 25,
+        "loss": 0.28909610560962135,
+        "val_reliability": 0.5739427529099816
+      },
+      {
+        "epoch": 26,
+        "loss": 0.27482818160738265,
+        "val_reliability": 0.5735098636935265
+      },
+      {
+        "epoch": 27,
+        "loss": 0.2753473724637713,
+        "val_reliability": 0.5737621011707897
+      },
+      {
+        "epoch": 28,
+        "loss": 0.28389600719724384,
+        "val_reliability": 0.5740850413766115
+      },
+      {
+        "epoch": 29,
+        "loss": 0.25591724242482866,
+        "val_reliability": 0.5736475017954039
+      },
+      {
+        "epoch": 30,
+        "loss": 0.26607910105160304,
+        "val_reliability": 0.5741656590348212
+      },
+      {
+        "epoch": 31,
+        "loss": 0.25741618735449656,
+        "val_reliability": 0.5740827153142951
+      },
+      {
+        "epoch": 32,
+        "loss": 0.24887000867298673,
+        "val_reliability": 0.5739253651464107
+      },
+      {
+        "epoch": 33,
+        "loss": 0.2379721657718931,
+        "val_reliability": 0.5736054823992088
+      },
+      {
+        "epoch": 34,
+        "loss": 0.23533601590565273,
+        "val_reliability": 0.5738646376520056
+      },
+      {
+        "epoch": 35,
+        "loss": 0.23797729917934962,
+        "val_reliability": 0.5735155324029212
+      },
+      {
+        "epoch": 36,
+        "loss": 0.2325018414429256,
+        "val_reliability": 0.573801586338638
+      },
+      {
+        "epoch": 37,
+        "loss": 0.23290886180741446,
+        "val_reliability": 0.5740810888897883
+      },
+      {
+        "epoch": 38,
+        "loss": 0.23212058407919747,
+        "val_reliability": 0.5733729384791596
+      },
+      {
+        "epoch": 39,
+        "loss": 0.23809618175029754,
+        "val_reliability": 0.5741422421162373
+      },
+      {
+        "epoch": 40,
+        "loss": 0.22203434807913644,
+        "val_reliability": 0.5737376882777597
+      },
+      {
+        "epoch": 41,
+        "loss": 0.21047562037195477,
+        "val_reliability": 0.5737181884270127
+      },
+      {
+        "epoch": 42,
+        "loss": 0.1986155482700893,
+        "val_reliability": 0.573888016168932
+      },
+      {
+        "epoch": 43,
+        "loss": 0.20732667590890613,
+        "val_reliability": 0.5734566294498397
+      },
+      {
+        "epoch": 44,
+        "loss": 0.20368366752352032,
+        "val_reliability": 0.5741188188025464
+      },
+      {
+        "epoch": 45,
+        "loss": 0.1972907325199672,
+        "val_reliability": 0.5737363167763525
+      },
+      {
+        "epoch": 46,
+        "loss": 0.2008281583445413,
+        "val_reliability": 0.5735173266487347
+      },
+      {
+        "epoch": 47,
+        "loss": 0.19233888251440864,
+        "val_reliability": 0.5738691689409287
+      },
+      {
+        "epoch": 48,
+        "loss": 0.19385738628251212,
+        "val_reliability": 0.5737992426678229
+      },
+      {
+        "epoch": 49,
+        "loss": 0.1864344664130892,
+        "val_reliability": 0.5731031003643106
+      }
+    ]
+  },
+  "elapsed_seconds": 196.25273394584656
+}

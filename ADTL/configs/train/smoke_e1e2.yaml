@@ -1,0 +1,235 @@
+# ADTL E1/E2 本地 CPU 小样本冒烟矩阵（task-8）
+# 运行：.venv/bin/python src/adtl/smoke.py --config configs/train/smoke_e1e2.yaml
+# 说明：
+#  - 全部为 1~2 个优化步的管线冒烟，不是训练收敛实验，更不是 GPU 结果；指标数字只证明“能跑通/能重载/能评测”。
+#  - 训练数据 native-train；评测 val-dev；E2 支持集 support (k_shot_episodes.jsonl)；不使用 test。
+#  - 每个 E1 运行的 checkpoint/meta 在 checkpoints/e1-smoke/<artifact>/，指标在 results/e1-smoke/<artifact>/。
+#  - E2 checkpoint/metrics 放在 checkpoints/e1-smoke/e2/<run_id>/、results/e1-smoke/e2/<run_id>/（task-8 写范围内）。
+#  - C 本地真实加载不可用（transformers 4.49 无 DINOv3）；C-spatial-small__mock 用随机假 backbone 仅验证管线，
+#    结果明确标 mock；C 三档真实加载/前向待在云 .venv-train 验证。
+
+e1:
+  # --- 必做：A-small / B-small / D-small 真实本地权重 ---
+  - artifact: A-color-small
+    node: A-color-small
+    train_scope: full
+    epochs: 1
+    max_samples: 8
+    max_steps: 1
+    batch_size: 4
+    shuffle_buffer: 8
+    eval_limit: 16
+    mock_backbone: false
+  - artifact: B-shape-small
+    node: B-shape-small
+    train_scope: full
+    epochs: 1
+    max_samples: 8
+    max_steps: 1
+    batch_size: 4
+    shuffle_buffer: 8
+    eval_limit: 16
+    mock_backbone: false
+  - artifact: D-count-small
+    node: D-count-small
+    train_scope: full
+    epochs: 1
+    # D 的 native-train 是 existing + augmented 两段；max_samples=0 + 2048 buffer 让首批混合两类来源
+    max_samples: 0
+    max_steps: 1
+    batch_size: 4
+    shuffle_buffer: 2048
+    eval_limit: 16
+    mock_backbone: false
+
+  # --- 可训练范围 head / adapter 真实冒烟（A-small，ResNet-18）---
+  - artifact: A-color-small__headscope
+    node: A-color-small
+    train_scope: head
+    epochs: 1
+    max_samples: 8
+    max_steps: 1
+    batch_size: 4
+    shuffle_buffer: 8
+    eval_limit: 16
+    mock_backbone: false
+  - artifact: A-color-small__adapterscope
+    node: A-color-small
+    train_scope: adapter
+    epochs: 1
+    max_samples: 8
+    max_steps: 1
+    batch_size: 4
+    shuffle_buffer: 8
+    eval_limit: 16
+    mock_backbone: false
+
+  # --- 可选：B-medium（0-ma HF ResNet-50，真实权重）---
+  - artifact: B-shape-medium
+    node: B-shape-medium
+    train_scope: full
+    epochs: 1
+    max_samples: 8
+    max_steps: 1
+    batch_size: 4
+    shuffle_buffer: 8
+    eval_limit: 16
+    mock_backbone: false
+
+  # --- C：本地 mock（真实加载不可用）---
+  - artifact: C-spatial-small__mock
+    node: C-spatial-small
+    train_scope: full
+    epochs: 1
+    max_samples: 8
+    max_steps: 1
+    batch_size: 4
+    shuffle_buffer: 8
+    eval_limit: 16
+    mock_backbone: true
+
+eval:
+  - name: A-color-small
+    checkpoint: checkpoints/e1-smoke/A-color-small/model.pt
+    capability: native
+    limit: 16
+    out_dir: results/e1-smoke/A-color-small
+    json_name: metrics.json
+  - name: A-color-small-all-heads
+    checkpoint: checkpoints/e1-smoke/A-color-small/model.pt
+    capability: all
+    limit: 8
+    out_dir: results/e1-smoke/A-color-small
+    json_name: metrics_all_heads.json
+  - name: B-shape-small
+    checkpoint: checkpoints/e1-smoke/B-shape-small/model.pt
+    capability: native
+    limit: 16
+    out_dir: results/e1-smoke/B-shape-small
+    json_name: metrics.json
+  - name: D-count-small
+    checkpoint: checkpoints/e1-smoke/D-count-small/model.pt
+    capability: native
+    limit: 16
+    out_dir: results/e1-smoke/D-count-small
+    json_name: metrics.json
+  - name: B-shape-medium
+    checkpoint: checkpoints/e1-smoke/B-shape-medium/model.pt
+    capability: native
+    limit: 16
+    out_dir: results/e1-smoke/B-shape-medium
+    json_name: metrics.json
+  - name: A-color-small-headscope
+    checkpoint: checkpoints/e1-smoke/A-color-small__headscope/model.pt
+    capability: native
+    limit: 16
+    out_dir: results/e1-smoke/A-color-small__headscope
+    json_name: metrics.json
+  - name: A-color-small-adapterscope
+    checkpoint: checkpoints/e1-smoke/A-color-small__adapterscope/model.pt
+    capability: native
+    limit: 16
+    out_dir: results/e1-smoke/A-color-small__adapterscope
+    json_name: metrics.json
+  - name: C-spatial-small-mock
+    checkpoint: checkpoints/e1-smoke/C-spatial-small__mock/model.pt
+    capability: native
+    limit: 16
+    out_dir: results/e1-smoke/C-spatial-small__mock
+    json_name: metrics.json
+
+e2:
+  # --- 三种可训练范围：A-color-small -> shape（非本域），K=2, seed=0 ---
+  - run_id: A-color-small__to_shape_K2_seed0_head
+    checkpoint: checkpoints/e1-smoke/A-color-small/model.pt
+    capability: shape
+    K: 2
+    episode_seed: 0
+    train_scope: head
+    epochs: 2
+    max_steps: 2
+    batch_size: 4
+    eval_limit: 16
+  - run_id: A-color-small__to_shape_K2_seed0_adapter
+    checkpoint: checkpoints/e1-smoke/A-color-small/model.pt
+    capability: shape
+    K: 2
+    episode_seed: 0
+    train_scope: adapter
+    epochs: 2
+    max_steps: 2
+    batch_size: 4
+    eval_limit: 16
+  - run_id: A-color-small__to_shape_K2_seed0_full
+    checkpoint: checkpoints/e1-smoke/A-color-small/model.pt
+    capability: shape
+    K: 2
+    episode_seed: 0
+    train_scope: full
+    epochs: 2
+    max_steps: 2
+    batch_size: 4
+    eval_limit: 16
+
+  # --- 跨专家/目标能力覆盖：count 目标（program encoder）、spatial 目标、color 目标 ---
+  - run_id: A-color-small__to_count_K2_seed0_head
+    checkpoint: checkpoints/e1-smoke/A-color-small/model.pt
+    capability: count
+    K: 2
+    episode_seed: 0
+    train_scope: head
+    epochs: 2
+    max_steps: 2
+    batch_size: 8
+    eval_limit: 16
+  - run_id: B-shape-small__to_spatial_K2_seed0_head
+    checkpoint: checkpoints/e1-smoke/B-shape-small/model.pt
+    capability: spatial
+    K: 2
+    episode_seed: 0
+    train_scope: head
+    epochs: 2
+    max_steps: 2
+    batch_size: 4
+    eval_limit: 16
+  - run_id: D-count-small__to_color_K2_seed0_head
+    checkpoint: checkpoints/e1-smoke/D-count-small/model.pt
+    capability: color
+    K: 2
+    episode_seed: 0
+    train_scope: head
+    epochs: 2
+    max_steps: 2
+    batch_size: 4
+    eval_limit: 16
+
+  # --- teacher-KD 连接冒烟（B-shape-small 仅训练 1 步；只验证数据流，效果未验证）---
+  - run_id: A-color-small__to_shape_K2_seed0_head_kd
+    checkpoint: checkpoints/e1-smoke/A-color-small/model.pt
+    capability: shape
+    K: 2
+    episode_seed: 0
+    train_scope: head
+    epochs: 2
+    max_steps: 2
+    batch_size: 4
+    eval_limit: 16
+    kd_teacher: checkpoints/e1-smoke/B-shape-small/model.pt
+
+  # --- C mock 的 E2（仅管线）---
+  - run_id: C-spatial-small-mock__to_shape_K2_seed0_head
+    checkpoint: checkpoints/e1-smoke/C-spatial-small__mock/model.pt
+    capability: shape
+    K: 2
+    episode_seed: 0
+    train_scope: head
+    epochs: 2
+    max_steps: 2
+    batch_size: 4
+    eval_limit: 16
+
+pytest:
+  files:
+    - tests/test_program_encoder.py
+    - tests/test_e1e2_pipeline.py
+    - tests/test_c_backbone_static.py

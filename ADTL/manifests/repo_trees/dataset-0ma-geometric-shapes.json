@@ -1,0 +1,141 @@
+{
+ "source": "huggingface_mirror",
+ "kind": "dataset",
+ "repo": "0-ma/geometric-shapes",
+ "revision": "7a565777f7983173c3b50b5925c05d195ea86915",
+ "license": "mit",
+ "files": [
+  {
+   "type": "directory",
+   "oid": "8ef4f2c4820bc976791d1f622a0dc7f2d15f53b4",
+   "size": 0,
+   "path": "data"
+  },
+  {
+   "type": "directory",
+   "oid": "8e1fe4bd2bf6aea6a5c0c67909f7beed553c74b5",
+   "size": 0,
+   "path": "example"
+  },
+  {
+   "type": "file",
+   "oid": "55cab133643a2a73e083373d2106533678d0edd5",
+   "size": 2419,
+   "path": ".gitattributes"
+  },
+  {
+   "type": "file",
+   "oid": "37c4e7a2d8be629339a7657d27503f1ef97bdc96",
+   "size": 4310,
+   "path": "README.md"
+  },
+  {
+   "type": "file",
+   "oid": "d615beae709412d6bfbef402db44465a30c5d7a4",
+   "size": 4944340,
+   "lfs": {
+    "oid": "b67a7d2feb557b464d3ba80612612c6ce92e34fcf0fda26bfb6ca2367cb2ccc1",
+    "size": 4944340,
+    "pointerSize": 132
+   },
+   "xetHash": "934b9d53cadc1f311efc2da5f72b83e9900f37669f791a11ce2442b050398353",
+   "path": "data/test-00000-of-00001.parquet"
+  },
+  {
+   "type": "file",
+   "oid": "f3677c6f9ca0eba04cee4f813ad53afdc44acfb1",
+   "size": 17316032,
+   "lfs": {
+    "oid": "e7774a3c50b352ce9743db43c199b317270d4d2050789567f3640be0ad308df7",
+    "size": 17316032,
+    "pointerSize": 133
+   },
+   "xetHash": "8cd0e6200679fa4aab6640a3966a09fcdb9129a80f2e16fea9a9c75bb1f9ae84",
+   "path": "data/train-00000-of-00001.parquet"
+  },
+  {
+   "type": "file",
+   "oid": "04e960547ae2be627ef01e248830df719fe2e46d",
+   "size": 2492251,
+   "lfs": {
+    "oid": "82cb72137a32f189a663dbc2631ee29747f3d8e89680d1aad7b6175f4991d82e",
+    "size": 2492251,
+    "pointerSize": 132
+   },
+   "xetHash": "179e4e9879b1ec86be6dc6877d19250a727459adcf3ef8e01ab7c4026341c4f5",
+   "path": "data/validation-00000-of-00001.parquet"
+  },
+  {
+   "type": "file",
+   "oid": "edfa46b0dc29b368dad9c9954e329d3d6628992f",
+   "size": 1058,
+   "lfs": {
+    "oid": "0e5fa75f8db4165c007758f87d27dc0e087f9826ad2f95317c721e3fb8f91072",
+    "size": 1058,
+    "pointerSize": 129
+   },
+   "xetHash": "e877070a83a29fb9b5974939e4fd4ca73e759cdfc3077740211edd856a572f25",
+   "path": "example/1_None.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "34dc15a712a632d1ae69fdbda40ce374e2279372",
+   "size": 1112,
+   "lfs": {
+    "oid": "911b1222fe7c046c287de68d004272f76920a223fc39e222757202de3daae2b3",
+    "size": 1112,
+    "pointerSize": 129
+   },
+   "xetHash": "73f206f60021aae51df4fe5bcc19eaa9ae45fe3dd10a3e931be7c56d7e33d5d1",
+   "path": "example/2_Circle.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "edace43dc016b5634de2e6cfd665b1506509494c",
+   "size": 1362,
+   "lfs": {
+    "oid": "3760aa4a9d68f55c8e72f122515946d37ea2bee939a5a5a963777591c4885e6f",
+    "size": 1362,
+    "pointerSize": 129
+   },
+   "xetHash": "0c5e6c0fcbbcf8ad2ad61c6991b59dff47f501436e5aed7174524ebfaa79bb93",
+   "path": "example/3_Triangle.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "6e2abd75800fbeb67f794ae3770af25c81cc381b",
+   "size": 1456,
+   "lfs": {
+    "oid": "84abefea10dee6224a47dddfb5a30095c6fcb65bdd7f7eecf0eae3700760539c",
+    "size": 1456,
+    "pointerSize": 129
+   },
+   "xetHash": "b38fc418e056e64eadaf9a7464c79b7f04e64ff90b2fc2e34ce866ee41477004",
+   "path": "example/4_Square.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "16dbc29767be47f16197d5c498ef57cdb9fedcec",
+   "size": 1133,
+   "lfs": {
+    "oid": "7d34f00dedaae038b07678ecd1ed3497054f93cf80decd87e453bacdf88ac77a",
+    "size": 1133,
+    "pointerSize": 129
+   },
+   "xetHash": "093eb2107854b401f200bd1ce2c96f627fbf9031e919a15af1d860d640bd7dc2",
+   "path": "example/5_Pentagone.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "f990d1683da25ad4e5081a40a60d48ec23dc42a0",
+   "size": 1124,
+   "lfs": {
+    "oid": "da34471ec9f65e2f9cca538c1c377805c3625a5e5d9b36f55af5896fb4c481cc",
+    "size": 1124,
+    "pointerSize": 129
+   },
+   "xetHash": "29b82a535c1bdddeec98f791e41b9a5f06b41661566a58967b959abecc0ae506",
+   "path": "example/6_Hexagone.jpg"
+  }
+ ]
+}

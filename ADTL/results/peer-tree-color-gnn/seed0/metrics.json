@@ -1,0 +1,120 @@
+{
+  "config": {
+    "qa": "datasets/derived/clevr_capability/qa_val_dev.jsonl",
+    "holdout_id": "val:4563",
+    "n_tasks": 1000,
+    "seed": 0,
+    "epochs": 50,
+    "hidden": 96,
+    "layers": 3,
+    "batch_size": 32,
+    "profile": "e1",
+    "slm_result": "results/slm-parse/current-val4563-1p5b-repaired.json",
+    "device": "cuda",
+    "out": "results/peer-tree-color-gnn/seed0",
+    "capability_set": "exist",
+    "required_root": "color",
+    "n_color_specs_available": 4341
+  },
+  "split": {
+    "train": 700,
+    "val": 150,
+    "test": 150
+  },
+  "gnn_config": {
+    "epochs": 50,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 32,
+    "hidden": 96,
+    "layers": 3,
+    "node_pos_weight": 2.0,
+    "edge_pos_weight": 10.0,
+    "listwise_weight": 1.0,
+    "bce_weight": 0.05,
+    "eval_every": 1,
+    "seed": 0
+  },
+  "val": {
+    "n": 150.0,
+    "feasible": 150.0,
+    "gnn_reliability": 0.9288452614956832,
+    "exact_reliability": 0.9289282166996221,
+    "mean_gap": 8.2955203938615e-05
+  },
+  "test": {
+    "n": 150.0,
+    "feasible": 150.0,
+    "gnn_reliability": 0.9319399735999222,
+    "exact_reliability": 0.9321593397950729,
+    "mean_gap": 0.00021936619515058837
+  },
+  "holdout": {
+    "task_id": "val:4563",
+    "question": "There is a tiny block that is both to the right of the red cylinder and behind the yellow cube; what is its color?",
+    "gold_answer": "purple",
+    "required": [
+      "color",
+      "shape",
+      "spatial"
+    ],
+    "root_capability": "color",
+    "R_source": "slm:slm_steps_union",
+    "slm_result": "results/slm-parse/current-val4563-1p5b-repaired.json",
+    "budget": 7.7443374868074075,
+    "p": {
+      "color-small": 0.9999,
+      "color-medium": 0.9966973784177174,
+      "color-large": 0.9999,
+      "shape-small": 0.9999,
+      "shape-medium": 0.9866082656709723,
+      "shape-large": 0.9999,
+      "spatial-small": 0.9999,
+      "spatial-medium": 0.9999,
+      "spatial-large": 0.9817066191048252,
+      "count-small": 0.5933644632238487,
+      "count-medium": 0.5185181384365662,
+      "count-large": 0.591933149483681
+    },
+    "exact": {
+      "reliability": 0.9488349808770117,
+      "cost": 7.1459333761849955,
+      "selected": [
+        "color-small",
+        "shape-small",
+        "spatial-medium"
+      ],
+      "edges": [
+        [
+          "color-small",
+          "spatial-medium"
+        ],
+        [
+          "spatial-medium",
+          "shape-small"
+        ]
+      ]
+    },
+    "gnn": {
+      "reliability": 0.9488349808770117,
+      "cost": 7.1459333761849955,
+      "selected": [
+        "color-small",
+        "shape-small",
+        "spatial-medium"
+      ],
+      "edges": [
+        [
+          "color-small",
+          "spatial-medium"
+        ],
+        [
+          "spatial-medium",
+          "shape-small"
+        ]
+      ]
+    },
+    "note": "color-root GNN trained on val-dev color tasks excluding this holdout; training labels use oracle QA R; the holdout tree uses R from the provided SLM result when --slm-result is set; no val-test"
+  },
+  "elapsed_seconds": 45.67
+}

@@ -1,0 +1,956 @@
+{
+  "schema_version": 1,
+  "tool": "scripts/run_peer_tree_example.py",
+  "created_at": "2026-12-21T05:40:06.336894+00:00",
+  "execution_mode": "tree_routed_offline_root",
+  "decentralized_peer_execution": false,
+  "note": "Real per-node checkpoint predictions routed along the selected tree. The root hosts the program interpreter and aggregates child answers; this is not a decentralized peer-to-peer protocol. Expected reliability in the plan is a model quantity, not measured accuracy. size/material remain E5 oracle context; boxes are derived boxes.",
+  "task_id": "val:4563",
+  "question": "There is a tiny block that is both to the right of the red cylinder and behind the yellow cube; what is its color?",
+  "gold": "purple",
+  "required": [
+    "color",
+    "shape",
+    "spatial"
+  ],
+  "root_capability": "color",
+  "root": "color-small",
+  "plan_key": "exact",
+  "plan_file": "results/peer-tree-exist/example_task_val4563_color.json",
+  "plan": {
+    "expected_reliability": 0.9488349808770117,
+    "cost": 7.1459333761849955,
+    "selected": [
+      "color-small",
+      "shape-small",
+      "spatial-medium"
+    ],
+    "edges": [
+      [
+        "color-small",
+        "spatial-medium"
+      ],
+      [
+        "spatial-medium",
+        "shape-small"
+      ]
+    ],
+    "expected_reliability_note": "E1-calibrated model expected reliability; not observed accuracy"
+  },
+  "node_info": {
+    "color-small": {
+      "capability": "color",
+      "pool_node": "A-color-small",
+      "checkpoint": "checkpoints/e1/seed0/A-color-small/model.pt",
+      "checkpoint_sha256": "37b014f11732e861cedef6c659ce32d3dcb5a178ce6ab937d8b47b8410222d17",
+      "pool": {
+        "pool_manifest": "checkpoints/expert_pool/e1-seed0/manifest.json",
+        "pool_id": "e1-seed0",
+        "pool_node": "A-color-small",
+        "pool_checkpoint": "checkpoints/e1/seed0/A-color-small/model.pt",
+        "pool_checkpoint_sha256": "37b014f11732e861cedef6c659ce32d3dcb5a178ce6ab937d8b47b8410222d17",
+        "pool_contains_mock": false,
+        "pool_complete": true
+      },
+      "seconds": 5.6,
+      "own_prediction": [
+        "red",
+        "purple",
+        "gray",
+        "purple",
+        "cyan",
+        "red",
+        "purple",
+        "purple",
+        "brown",
+        "yellow"
+      ]
+    },
+    "shape-small": {
+      "capability": "shape",
+      "pool_node": "B-shape-small",
+      "checkpoint": "checkpoints/e1/seed0/B-shape-small/model.pt",
+      "checkpoint_sha256": "d1409ea5cacabe1fa1b24c00b3204e854b902e9371988e8f4ebfd5a4317bbcec",
+      "pool": {
+        "pool_manifest": "checkpoints/expert_pool/e1-seed0/manifest.json",
+        "pool_id": "e1-seed0",
+        "pool_node": "B-shape-small",
+        "pool_checkpoint": "checkpoints/e1/seed0/B-shape-small/model.pt",
+        "pool_checkpoint_sha256": "d1409ea5cacabe1fa1b24c00b3204e854b902e9371988e8f4ebfd5a4317bbcec",
+        "pool_contains_mock": false,
+        "pool_complete": true
+      },
+      "seconds": 0.26,
+      "own_prediction": [
+        "sphere",
+        "cylinder",
+        "sphere",
+        "cylinder",
+        "cylinder",
+        "cylinder",
+        "cube",
+        "cube",
+        "cube",
+        "cube"
+      ]
+    },
+    "spatial-medium": {
+      "capability": "spatial",
+      "pool_node": "C-spatial-medium",
+      "checkpoint": "checkpoints/e1/seed0/C-spatial-medium/model.pt",
+      "checkpoint_sha256": "ae5ac6f451891802a917484d1328774b88cf1b7febed2ad3c74c2ed0d38c4cb3",
+      "pool": {
+        "pool_manifest": "checkpoints/expert_pool/e1-seed0/manifest.json",
+        "pool_id": "e1-seed0",
+        "pool_node": "C-spatial-medium",
+        "pool_checkpoint": "checkpoints/e1/seed0/C-spatial-medium/model.pt",
+        "pool_checkpoint_sha256": "ae5ac6f451891802a917484d1328774b88cf1b7febed2ad3c74c2ed0d38c4cb3",
+        "pool_contains_mock": false,
+        "pool_complete": true
+      },
+      "seconds": 8.03,
+      "own_prediction": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  },
+  "result": {
+    "task_id": "val:4563",
+    "answer": "purple",
+    "answer_type": "color",
+    "gold": "purple",
+    "correct": true,
+    "execution_failed": false,
+    "category": null,
+    "detail": null,
+    "node": null,
+    "root": "color-small",
+    "selected": [
+      "color-small",
+      "shape-small",
+      "spatial-medium"
+    ],
+    "edges": [
+      [
+        "color-small",
+        "spatial-medium"
+      ],
+      [
+        "spatial-medium",
+        "shape-small"
+      ]
+    ],
+    "route": [
+      {
+        "capability": "shape",
+        "kind": "labels",
+        "path": [
+          "color-small",
+          "spatial-medium",
+          "shape-small"
+        ],
+        "served_by": "shape-small"
+      },
+      {
+        "capability": "spatial",
+        "kind": "labels",
+        "path": [
+          "color-small",
+          "spatial-medium"
+        ],
+        "served_by": "spatial-medium"
+      },
+      {
+        "capability": "color",
+        "kind": "labels",
+        "path": [
+          "color-small"
+        ],
+        "served_by": "color-small"
+      }
+    ],
+    "program": [
+      {
+        "inputs": [],
+        "function": "scene",
+        "value_inputs": []
+      },
+      {
+        "inputs": [
+          0
+        ],
+        "function": "filter_color",
+        "value_inputs": [
+          "yellow"
+        ]
+      },
+      {
+        "inputs": [
+          1
+        ],
+        "function": "filter_shape",
+        "value_inputs": [
+          "cube"
+        ]
+      },
+      {
+        "inputs": [
+          2
+        ],
+        "function": "unique",
+        "value_inputs": []
+      },
+      {
+        "inputs": [
+          3
+        ],
+        "function": "relate",
+        "value_inputs": [
+          "behind"
+        ]
+      },
+      {
+        "inputs": [],
+        "function": "scene",
+        "value_inputs": []
+      },
+      {
+        "inputs": [
+          5
+        ],
+        "function": "filter_color",
+        "value_inputs": [
+          "red"
+        ]
+      },
+      {
+        "inputs": [
+          6
+        ],
+        "function": "filter_shape",
+        "value_inputs": [
+          "cylinder"
+        ]
+      },
+      {
+        "inputs": [
+          7
+        ],
+        "function": "unique",
+        "value_inputs": []
+      },
+      {
+        "inputs": [
+          8
+        ],
+        "function": "relate",
+        "value_inputs": [
+          "right"
+        ]
+      },
+      {
+        "inputs": [
+          4,
+          9
+        ],
+        "function": "intersect",
+        "value_inputs": []
+      },
+      {
+        "inputs": [
+          10
+        ],
+        "function": "filter_size",
+        "value_inputs": [
+          "small"
+        ]
+      },
+      {
+        "inputs": [
+          11
+        ],
+        "function": "filter_shape",
+        "value_inputs": [
+          "cube"
+        ]
+      },
+      {
+        "inputs": [
+          12
+        ],
+        "function": "unique",
+        "value_inputs": []
+      },
+      {
+        "inputs": [
+          13
+        ],
+        "function": "query_color",
+        "value_inputs": []
+      }
+    ]
+  },
+  "correct": true,
+  "answer": "purple",
+  "execution_failed": false,
+  "category": null,
+  "detail": null,
+  "node": null,
+  "route": [
+    {
+      "capability": "shape",
+      "kind": "labels",
+      "path": [
+        "color-small",
+        "spatial-medium",
+        "shape-small"
+      ],
+      "served_by": "shape-small"
+    },
+    {
+      "capability": "spatial",
+      "kind": "labels",
+      "path": [
+        "color-small",
+        "spatial-medium"
+      ],
+      "served_by": "spatial-medium"
+    },
+    {
+      "capability": "color",
+      "kind": "labels",
+      "path": [
+        "color-small"
+      ],
+      "served_by": "color-small"
+    }
+  ],
+  "route_provider_events": 3,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.15.0-113-generic-x86_64-with-glibc2.35",
+    "device": "cuda",
+    "cuda_available": true,
+    "torch": "2.13.0+cu129"
+  },
+  "elapsed_seconds": 20.97
+}

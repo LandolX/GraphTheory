@@ -1,0 +1,499 @@
+# ADTL — 12 个智能体模型 + SLM + 依赖权重 注册表
+# 由 source/相关说明.docx 候选表确定 4 域 × 3 档 = 12 个智能体。
+# revision 均从实测抓取结果固定（2026-12-17）；ModelScope 的 revision=master，真正不可变 pin 是
+# manifests/repo_trees 里每个文件的 commit + sha256（下载后逐一校验）；HF 用模型 commit SHA：
+#   - hf-mirror.com 取 /api/models/<repo> 的 sha
+#   - modelscope.cn 取 /repo/files 返回的文件 Revision
+# 说明：group A 三档为通用视觉骨干（非颜色专用权重，需微调）；
+#       group D 小档为 architecture-only 随机初始化（需微调）；
+#       group C 需 relsgg 推理代码（third_party/RelateAnything → 见 third_party/LOADING.md）。
+#
+# 2026-12-17 晚用户确认后的结构：
+#   - agents        = 新的 12 个研究节点（A/B/C/D 自训或复用 backbone）；最终权重在 GPU 阶段训练产出。
+#   - initializers  = 共享通用初始化权重（ResNet-18）；用于 A/B/D 的 small 档。
+#   - reference_agents = 原先已下载/校验的 12 个参考模型（改名 ref-*）；不删除，作为外部基线/初始化资产。
+#   - 新节点 init 指向 initializers 或 reference_agents 中的条目；verify_models.py 会校验这些初始化源是否就绪。
+#   - 数据/接口与节点细节见 docs/10_模型复用统一接口与数据方案.md、docs/11_数据集准备与确认.md。
+#   - 2026-12-18：下方 data_assets 记录本地已准备的官方/派生数据（不由 fetch_models.py 下载）；datasets 仅保留可由脚本拉取的 HF 数据集（0-ma）。
+schema_version: 1
+
+project:
+  name: ADTL
+  title_zh: 边预算与连通性约束下小样本专家集群自适应蒸馏拓扑学习
+  title_en: Adaptive Distillation Topology Learning for Few-Shot Expert Clusters under Edge-Budget and Connectivity Constraints
+  venue_target: [NeurIPS, ICLR]
+  created: "2026-12-17"
+
+endpoints:
+  huggingface_mirror: https://hf-mirror.com
+  modelscope: https://modelscope.cn
+
+download_policy:
+  # 若仓库存在 model.safetensors，则跳过下列重复权重格式（保留 safetensors 为唯一主权重）
+  drop_duplicate_formats_when_safetensors_exists:
+    basenames: [pytorch_model.bin, tf_model.h5, flax_model.msgpack, model.onnx, rust_model.ot]
+    path_prefixes: [coreml/, onnx/]
+  note: 被跳过的文件仍登记在 manifest 的 dropped 字段；主权重与代码/配置/README/LICENSE 全量保留。
+
+reference_agents:
+  - id: ref-A-color-small
+    alias: Ben
+    group: A
+    domain: color
+    domain_zh: 颜色识别
+    scale: small
+    tree: manifests/repo_trees/A-color-small.json
+    repo: timm/mobilenetv3_small_100.lamb_in1k
+    source: modelscope
+    revision: master
+    local_dir: models/agents/A-color/small
+    params_doc: "~2.5M"
+    license: apache-2.0
+    weight_status: generic_backbone_needs_color_finetune
+    role: 极轻量通用视觉骨干（低成本中继/学生候选）；非颜色专用权重，需在 CLEVR/自建颜色数据上少量微调
+    notes: 相关说明.docx 表 1；颜色分类没有现成公开专用权重，故用通用骨干初始化
+
+  - id: ref-A-color-medium
+    alias: Tom
+    group: A
+    domain: color
+    domain_zh: 颜色识别
+    scale: medium
+    tree: manifests/repo_trees/A-color-medium.json
+    repo: timm/resnet50.a1_in1k
+    source: modelscope
+    revision: master
+    local_dir: models/agents/A-color/medium
+    params_doc: "~25.6M"
+    license: apache-2.0
+    weight_status: generic_backbone_needs_color_finetune
+    role: 经典 CNN 中档骨干（稳定基线/中档专家初始化）；需颜色数据微调
+    notes: 相关说明.docx 表 1
+
+  - id: ref-A-color-large
+    alias: Alice
+    group: A
+    domain: color
+    domain_zh: 颜色识别
+    scale: large
+    tree: manifests/repo_trees/A-color-large.json
+    repo: google/vit-base-patch16-224
+    source: modelscope
+    revision: master
+    local_dir: models/agents/A-color/large
+    params_doc: "~86M"
+    license: apache-2.0
+    weight_status: generic_backbone_needs_color_finetune
+    role: 大档教师候选（ViT-Base）；需颜色数据微调
+    notes: 原表给出 google/vit-base-patch16-224 或 openai/clip-vit-base-patch32；本表选择 ViT-Base（~86M，参数更小、许可明确 apache-2.0）
+
+  - id: ref-B-shape-small
+    alias: Joe
+    group: B
+    domain: shape
+    domain_zh: 形状识别
+    scale: small
+    tree: manifests/repo_trees/B-shape-small.json
+    repo: 0-ma/mit-b0-geometric-shapes
+    source: huggingface_mirror
+    revision: e28930e31ecb85973da5ac59bbc8139caae7be66
+    local_dir: models/agents/B-shape/small
+    params_doc: "~3.32M"
+    license: other (SegFormer license)
+    weight_status: task_finetuned_ready
+    role: 轻量形状分类器（下载即用/极少微调）
+    notes: 0-ma 几何形状数据集微调的 SegFormer-B0；README 报告 test acc 0.9907（原始材料未复核）
+
+  - id: ref-B-shape-medium
+    alias: Amy
+    group: B
+    domain: shape
+    domain_zh: 形状识别
+    scale: medium
+    tree: manifests/repo_trees/B-shape-medium.json
+    repo: 0-ma/resnet-geometric-shapes
+    source: huggingface_mirror
+    revision: 6ab90c8765165804aaa0582a28c159ec6724af3f
+    local_dir: models/agents/B-shape/medium
+    params_doc: "~23.6M"
+    license: apache-2.0
+    weight_status: task_finetuned_ready
+    role: ResNet 骨干形状专家（中档）
+    notes: 备选同档 0-ma/swin-geometric-shapes-tiny（未下载，保持 12 个主干模型）
+
+  - id: ref-B-shape-large
+    alias: Jack
+    group: B
+    domain: shape
+    domain_zh: 形状识别
+    scale: large
+    tree: manifests/repo_trees/B-shape-large.json
+    repo: 0-ma/vit-geometric-shapes-base
+    source: huggingface_mirror
+    revision: a6216f813b4b43bdf925bbf0371372da0a2cb338
+    local_dir: models/agents/B-shape/large
+    params_doc: "~85.8M"
+    license: apache-2.0
+    weight_status: task_finetuned_ready
+    role: ViT-Base 形状专家（大档教师候选）
+    notes: 相关说明.docx 表 2
+
+  - id: ref-C-spatial-small
+    alias: Kevin
+    group: C
+    domain: spatial
+    domain_zh: 空间位置关系
+    scale: small
+    tree: manifests/repo_trees/C-spatial-small.json
+    repo: maelic/relsgg-convnext-tiny
+    source: huggingface_mirror
+    revision: a032a3b40a5602aee7f25390544c74ae621dfe5f
+    local_dir: models/agents/C-spatial/small
+    params_doc: "Tiny 级"
+    license: other (DINOv3 license)
+    weight_status: task_finetuned_ready
+    role: 开放词汇视觉关系预测（<subject, relation, object> 三元组）；推理时可限定空间谓词 left/right/above/below/front/behind
+    notes: 需 relsgg 推理代码（third_party）；权重格式 model.pth + onnx + text_student；DINOv3 许可需核对条款
+
+  - id: ref-C-spatial-medium
+    alias: Leo
+    group: C
+    domain: spatial
+    domain_zh: 空间位置关系
+    scale: medium
+    tree: manifests/repo_trees/C-spatial-medium.json
+    repo: maelic/relsgg-vits16plus
+    source: huggingface_mirror
+    revision: 2db90096be5217bdc7a9003c042950f45723d105
+    local_dir: models/agents/C-spatial/medium
+    params_doc: "~53M"
+    license: other (DINOv3 license)
+    weight_status: task_finetuned_ready
+    role: 推荐档；DINOv3 ViT-S/16+ 骨干开放词汇关系预测
+    notes: 需 relsgg 推理代码（third_party）；原始材料标注推荐；模型卡 F1@50=0.3685（vg150 test, graph-constrained，未复核）
+
+  - id: ref-C-spatial-large
+    alias: Mike
+    group: C
+    domain: spatial
+    domain_zh: 空间位置关系
+    scale: large
+    tree: manifests/repo_trees/C-spatial-large.json
+    repo: maelic/relsgg-vitb16
+    source: huggingface_mirror
+    revision: 7d3d92880b846e3af900258b0eded9830acc4dda
+    local_dir: models/agents/C-spatial/large
+    params_doc: "ViT-Base 级（~499MB 权重）"
+    license: other (DINOv3 license)
+    weight_status: task_finetuned_ready
+    role: 大档空间关系专家；场景图生成
+    notes: 需 relsgg 推理代码（third_party）；未含 onnx（仓库本身无）
+
+  - id: ref-D-count-small
+    alias: Frank
+    group: D
+    domain: count
+    domain_zh: 计数 / 存在性
+    scale: small
+    tree: manifests/repo_trees/D-count-small.json
+    repo: LibreYOLO/LibreFOMOs-point
+    source: modelscope
+    revision: master
+    local_dir: models/agents/D-count/small
+    params_doc: "~110KB（96×96 输入，12×12 网格）"
+    license: mit
+    weight_status: random_init_architecture_only_needs_finetune
+    role: 边缘级点定位/存在性（MobileNetV2 衍生的 LibreFOMO）
+    notes: 模型卡明确 "Architecture-only weights... randomly initialised... produce no meaningful predictions"；必须先微调——这是原提案中"下载即用"预期的一个已核实偏差
+
+  - id: ref-D-count-medium
+    alias: Emily
+    group: D
+    domain: count
+    domain_zh: 计数 / 存在性
+    scale: medium
+    tree: manifests/repo_trees/D-count-medium.json
+    repo: nikigoli/CountGDPlusPlus
+    source: huggingface_mirror
+    revision: 06bd674ecd2d18ea55ec0dd9183fa24603dfa7e1
+    local_dir: models/agents/D-count/medium
+    params_doc: "~0.2B（原始材料）"
+    license: mit
+    weight_status: task_finetuned_ready
+    role: 开放世界计数（文本/视觉示例提示，CountGD++）
+    notes: HF 仓库自带权重与推理代码；依赖 bert-base-uncased（见 deps）与 transformers<4.50；模型卡称 CVPR 2026（未独立核实）
+
+  - id: ref-D-count-large
+    alias: Sam
+    group: D
+    domain: count
+    domain_zh: 计数 / 存在性
+    scale: large
+    tree: manifests/repo_trees/D-count-large.json
+    repo: MengqiLei/count-anything
+    source: huggingface_mirror
+    revision: 951ee711d600af580f83d534967af491728de995
+    local_dir: models/agents/D-count/large
+    params_doc: "较大（依赖 SAM3 初始化，原始材料）"
+    license: apache-2.0
+    weight_status: task_finetuned_ready
+    role: 文本引导跨域计数（实例点输出，可解释性强）
+    notes: HF 仓库只有权重/assets，推理代码在 GitHub third_party（由 code-deps 获取）；模型卡说明推理仅需 count_anything.pt，SAM3（facebook/sam3, gated=manual）只用于从 SAM3 初始化训练/微调
+
+
+# ===== 用户确认的新 12 节点（2026-12-17） =====
+# 说明：这里的 params_backbone_m 是视觉主干实测参数量（不含统一四头 bank）；
+#       最终自训权重尚未产出，final_weights=pending_gpu；初始化来源见 init。
+agents:
+  - id: A-color-small
+    alias: Ben
+    group: A
+    domain: color
+    domain_zh: 颜色识别
+    scale: small
+    role: 颜色专家 small；ImageNet-1k 初始化，自训颜色头
+    init: {kind: initializer, id: resnet18-a1-in1k}
+    params_backbone_m: 11.69
+    weight_status: initializer_ready_self_train_pending
+    license: apache-2.0
+    notes: 替换原 MobileNetV3-Small（2.56M）；统一四头接口；CLEVR native-train 自训
+  - id: A-color-medium
+    alias: Tom
+    group: A
+    domain: color
+    domain_zh: 颜色识别
+    scale: medium
+    role: 颜色专家 medium；ImageNet-1k 初始化，自训颜色头
+    init: {kind: reference, id: ref-A-color-medium}
+    params_backbone_m: 25.56
+    weight_status: init_ready_self_train_pending
+    license: apache-2.0
+    notes: 复用已下载 ResNet-50 ImageNet 权重作初始化
+  - id: A-color-large
+    alias: Alice
+    group: A
+    domain: color
+    domain_zh: 颜色识别
+    scale: large
+    role: 颜色专家 large；ImageNet-1k 初始化，自训颜色头
+    init: {kind: reference, id: ref-A-color-large}
+    params_backbone_m: 86.57
+    weight_status: init_ready_self_train_pending
+    license: apache-2.0
+    notes: 复用已下载 ViT-B/16 ImageNet 权重作初始化
+  - id: B-shape-small
+    alias: Joe
+    group: B
+    domain: shape
+    domain_zh: 形状识别
+    scale: small
+    role: 形状专家 small；ImageNet-1k 初始化，自训形状头
+    init: {kind: initializer, id: resnet18-a1-in1k}
+    params_backbone_m: 11.69
+    weight_status: initializer_ready_self_train_pending
+    license: apache-2.0
+    notes: 替换原 0-ma mit-b0（3.32M）；不沿用其 6 类头
+  - id: B-shape-medium
+    alias: Amy
+    group: B
+    domain: shape
+    domain_zh: 形状识别
+    scale: medium
+    role: 形状专家 medium；复用 0-ma 形状权重作初始化
+    init: {kind: reference, id: ref-B-shape-medium}
+    params_backbone_m: 23.57
+    weight_status: reference_ready_native_head_pending
+    license: apache-2.0
+    notes: 0-ma/resnet-geometric-shapes 权重；CLEVR 3 类形状头新建/适配
+  - id: B-shape-large
+    alias: Jack
+    group: B
+    domain: shape
+    domain_zh: 形状识别
+    scale: large
+    role: 形状专家 large；复用 0-ma 形状权重作初始化
+    init: {kind: reference, id: ref-B-shape-large}
+    params_backbone_m: 85.80
+    weight_status: reference_ready_native_head_pending
+    license: apache-2.0
+    notes: 0-ma/vit-geometric-shapes-base 权重；CLEVR 3 类形状头新建/适配
+  - id: C-spatial-small
+    alias: Kevin
+    group: C
+    domain: spatial
+    domain_zh: 空间位置关系
+    scale: small
+    role: 空间关系专家 small；relsgg ViT-S/16+ 视觉 backbone
+    init: {kind: reference, id: ref-C-spatial-medium, part: vision_backbone_only}
+    params_backbone_m: 28.69
+    weight_status: reference_ready_backbone_extract_head_pending
+    license: other (DINOv3 license)
+    notes: 按实测参数量小/中对调；原 ref-C-spatial-medium（vits16plus）的视觉 backbone；丢弃 19k 开放词表头
+  - id: C-spatial-medium
+    alias: Leo
+    group: C
+    domain: spatial
+    domain_zh: 空间位置关系
+    scale: medium
+    role: 空间关系专家 medium；relsgg ConvNeXt-Tiny 视觉 backbone
+    init: {kind: reference, id: ref-C-spatial-small, part: vision_backbone_only}
+    params_backbone_m: 30.48
+    weight_status: reference_ready_backbone_extract_head_pending
+    license: other (DINOv3 license)
+    notes: 按实测参数量小/中对调；原 ref-C-spatial-small（convnext-tiny）的视觉 backbone；丢弃 19k 开放词表头
+  - id: C-spatial-large
+    alias: Mike
+    group: C
+    domain: spatial
+    domain_zh: 空间位置关系
+    scale: large
+    role: 空间关系专家 large；relsgg ViT-B 视觉 backbone
+    init: {kind: reference, id: ref-C-spatial-large, part: vision_backbone_only}
+    params_backbone_m: 85.66
+    weight_status: reference_ready_backbone_extract_head_pending
+    license: other (DINOv3 license)
+    notes: 复用 relsgg-vitb16 的视觉 backbone；新建 4 个独立二值空间谓词头
+  - id: D-count-small
+    alias: Frank
+    group: D
+    domain: count
+    domain_zh: 计数 / 存在性
+    scale: small
+    role: 计数/存在性专家 small；ImageNet-1k 初始化，自训 count/exist 头
+    init: {kind: initializer, id: resnet18-a1-in1k}
+    params_backbone_m: 11.69
+    weight_status: initializer_ready_self_train_pending
+    license: apache-2.0
+    notes: 替换原 FOMO（0.018M）；旧 D 模型保留为外部基线
+  - id: D-count-medium
+    alias: Emily
+    group: D
+    domain: count
+    domain_zh: 计数 / 存在性
+    scale: medium
+    role: 计数/存在性专家 medium；ImageNet-1k 初始化，自训 count/exist 头
+    init: {kind: reference, id: ref-A-color-medium}
+    params_backbone_m: 25.56
+    weight_status: init_ready_self_train_pending
+    license: apache-2.0
+    notes: 复用 A-color-medium 的 ResNet-50 ImageNet 初始化；旧 CountGD++（233.86M）不再作节点
+  - id: D-count-large
+    alias: Sam
+    group: D
+    domain: count
+    domain_zh: 计数 / 存在性
+    scale: large
+    role: 计数/存在性专家 large；ImageNet-1k 初始化，自训 count/exist 头
+    init: {kind: reference, id: ref-A-color-large}
+    params_backbone_m: 86.57
+    weight_status: init_ready_self_train_pending
+    license: apache-2.0
+    notes: 复用 A-color-large 的 ViT-B/16 ImageNet 初始化；旧 count-anything（849.80M）不再作节点
+
+initializers:
+  - id: resnet18-a1-in1k
+    role: A-small/B-small/D-small 共享 ImageNet-1k ResNet-18 初始化
+    tree: manifests/repo_trees/init-resnet18-a1-in1k.json
+    repo: timm/resnet18.a1_in1k
+    source: modelscope
+    revision: master
+    local_dir: models/initializers/timm-resnet18.a1_in1k
+    params_doc: "11.69M"
+    license: apache-2.0
+    notes: ModelScope per-file Revision + Sha256 pin；model.safetensors 优先，跳过重复 pytorch_model.bin。
+
+
+slm:
+  - id: SLM-Qwen2.5-1.5B-Instruct
+    role: 主用 SLM：任务语义提取/任务拆解（由任务描述抽取所需能力/专家集合与约束）
+    tree: manifests/repo_trees/SLM-Qwen2.5-1.5B-Instruct.json
+    repo: Qwen/Qwen2.5-1.5B-Instruct
+    source: modelscope
+    revision: master
+    local_dir: models/slm/Qwen2.5-1.5B-Instruct
+    params_doc: "1.5B"
+    license: apache-2.0
+    selection_rationale: 开源 Apache-2.0、中文/英文指令跟随稳定、1.5B 在 CPU 可冒烟、在云 GPU 可全参/QLoRA 微调；与 0.5B 同族便于规模消融。原始材料未指定具体 SLM，此处为默认选型，可在 config 中替换。
+
+  - id: SLM-Qwen2.5-0.5B-Instruct
+    role: 轻量/消融 SLM（延迟敏感设置或 SLM 规模消融）
+    tree: manifests/repo_trees/SLM-Qwen2.5-0.5B-Instruct.json
+    repo: Qwen/Qwen2.5-0.5B-Instruct
+    source: modelscope
+    revision: master
+    local_dir: models/slm/Qwen2.5-0.5B-Instruct
+    params_doc: "0.5B"
+    license: apache-2.0
+    selection_rationale: 同族小档；用于 SLM 规模消融与本地 CPU 快速验证。
+
+deps:
+  - id: bert-base-uncased
+    role: CountGD++（D-count-medium）的文本编码器依赖；transformers 首次加载时会自动从 HF 拉取，这里预下载以便离线
+    tree: manifests/repo_trees/dep-bert-base-uncased.json
+    repo: bert-base-uncased
+    source: huggingface_mirror
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    local_dir: models/deps/bert-base-uncased
+    license: apache-2.0
+
+# 备注：以下候选未进入 12 个主干模型，但保留在原始材料中供后续替换/补充：
+#   - 0-ma/vit-geometric-shapes-tiny, 0-ma/swin-geometric-shapes-tiny（B 组备选）
+#   - openai/clip-vit-base-patch32（A 组大档备选）
+#   - NihalVandoor/alpr-color-classifier, addressmehari/7-color-classifier（A 组颜色专用小模型补充）
+#   - nikigoli/CountGD（D 组中档备选）
+
+datasets:
+  - id: dataset-0ma-geometric-shapes
+    kind: dataset
+    role: B 组形状识别数据（train/val/test parquet + 示例图），MIT；用于 B 组评测与小样本微调
+    tree: manifests/repo_trees/dataset-0ma-geometric-shapes.json
+    repo: 0-ma/geometric-shapes
+    source: huggingface_mirror
+    revision: 7a565777f7983173c3b50b5925c05d195ea86915
+    local_dir: datasets/0-ma-geometric-shapes
+    license: mit
+
+# 本地已准备的数据资产（不由 fetch_models.py 下载；官方/派生数据，校验见 manifests/datasets/）。
+# 2026-12-18：CLEVR v1.0 全量 zip、train/val 图像与派生数据已落盘并通过 77/77 校验；用户已确认并锁定（回复“ky”=可以；manifests/datasets/user_confirmation.json）。
+data_assets:
+  - id: data-clevr-v1
+    kind: dataset
+    role: ADTL 主基准：CLEVR v1.0（颜色/形状/空间/计数/综合任务；官方 test 不用）
+    source: official
+    url: https://dl.fbaipublicfiles.com/clevr/CLEVR_v1.0.zip
+    license: CC-BY-4.0
+    archive:
+      path: datasets/clevr/CLEVR_v1.0.zip
+      bytes: 19021600724
+      sha256: 5cd61cf1096ed20944df93c9adb31e74d189b8459a94f54ba00090e5c59936d1
+      sha256_file: datasets/clevr/CLEVR_v1.0.zip.sha256
+    metadata:
+      root: datasets/clevr_no_images/CLEVR_v1.0
+      source_archive: datasets/clevr/CLEVR_v1.0_no_images.zip
+      source_archive_sha256: d4435dceab30022b64f7d34b3ec217162bfc1c2950c79999784750ced22674c4
+    images:
+      root: datasets/clevr/CLEVR_v1.0/images
+      train: {files: 70000, bytes: 13239668020}
+      val: {files: 15000, bytes: 2836002760}
+      test_extracted: false
+      note: 官方 test 无公开答案，未解压/不使用。
+    derived:
+      root: datasets/derived/clevr_capability
+      manifest: manifests/datasets/dataset_manifest.json
+      report: docs/11_数据集准备与确认.md
+      files: 34
+      bytes: 2952956987
+    split_policy: see datasets/derived/clevr_capability/splits.json
+    confirmation: manifests/datasets/user_confirmation.json
+    status: confirmed_by_user_2026-12-18
+  - id: data-clevr-cogent-annotations
+    kind: dataset
+    role: CLEVR-CoGenT 标注（可选 OOD 评测；图像未下载）
+    source: official
+    url: https://dl.fbaipublicfiles.com/clevr/CLEVR_CoGenT_v1.0_no_images.zip
+    license: CC-BY-4.0
+    local:
+      archive: datasets/cogent/CLEVR_CoGenT_v1.0_no_images.zip
+      sha256: 1b3a7de7624e4204cea9eb91c9125ebcebea8e92a9088606f6114ab39cedb9e5
+    status: annotations_only_optional_ood
+

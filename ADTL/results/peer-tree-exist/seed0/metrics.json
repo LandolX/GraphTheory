@@ -1,0 +1,319 @@
+{
+  "goal": "Budgeted Evidence Tree pilot: graph-theoretic exact solver vs restricted topologies / random, then GNN.",
+  "config": {
+    "n_tasks": 1000,
+    "seed": 0,
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "epochs": 50,
+    "hidden": 96,
+    "layers": 3,
+    "batch_size": 32,
+    "eval_every": 1,
+    "device": "cpu",
+    "source_tasks": "datasets/derived/clevr_capability/qa_val_dev.jsonl",
+    "reliability_profile": "exist_measured",
+    "capability_set": "exist"
+  },
+  "test_baselines": {
+    "n": 150,
+    "exact_mean": 0.8566796234073791,
+    "star_opt_mean_infeasible_as_zero": 0.6688891549459953,
+    "chain_opt_mean_infeasible_as_zero": 0.8050064406168057,
+    "random_feasible_mean": 0.8504950654577194,
+    "star_feasible_fraction": 0.7666666666666667,
+    "chain_feasible_fraction": 0.9333333333333333,
+    "exact_minus_star_on_common": 0.0031096204698117,
+    "exact_minus_chain_on_common": 0.00037860246200603273,
+    "exact_minus_random": 0.006184557949659775
+  },
+  "split": {
+    "train": 700,
+    "val": 150,
+    "test": 150
+  },
+  "gnn": {
+    "config": {
+      "epochs": 50,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 32,
+      "hidden": 96,
+      "layers": 3,
+      "node_pos_weight": 2.0,
+      "edge_pos_weight": 10.0,
+      "listwise_weight": 1.0,
+      "bce_weight": 0.05,
+      "eval_every": 1,
+      "seed": 0
+    },
+    "train_seconds": 114.87086296081543,
+    "val": {
+      "n": 150.0,
+      "feasible": 150.0,
+      "gnn_reliability": 0.8529598282453972,
+      "exact_reliability": 0.8533389869514942,
+      "mean_gap": 0.0003791587060970292
+    },
+    "test": {
+      "n": 150.0,
+      "feasible": 150.0,
+      "gnn_reliability": 0.8564893710494662,
+      "exact_reliability": 0.8566796234073791,
+      "mean_gap": 0.00019025235791281903
+    },
+    "history": [
+      {
+        "epoch": 0,
+        "loss": 1.492459899357387,
+        "val_reliability": 0.8456866282884495
+      },
+      {
+        "epoch": 1,
+        "loss": 1.330169553756714,
+        "val_reliability": 0.8467371683298017
+      },
+      {
+        "epoch": 2,
+        "loss": 1.2465822049549649,
+        "val_reliability": 0.8461595467267325
+      },
+      {
+        "epoch": 3,
+        "loss": 1.2185730014528546,
+        "val_reliability": 0.8466743352497521
+      },
+      {
+        "epoch": 4,
+        "loss": 1.2077529123851232,
+        "val_reliability": 0.8466463663766729
+      },
+      {
+        "epoch": 5,
+        "loss": 1.167760603087289,
+        "val_reliability": 0.8466708015242737
+      },
+      {
+        "epoch": 6,
+        "loss": 1.1509620407649448,
+        "val_reliability": 0.8473539704813235
+      },
+      {
+        "epoch": 7,
+        "loss": 1.1313761472702026,
+        "val_reliability": 0.8473788257340908
+      },
+      {
+        "epoch": 8,
+        "loss": 1.114854666846139,
+        "val_reliability": 0.8471957115427322
+      },
+      {
+        "epoch": 9,
+        "loss": 1.0862867082868304,
+        "val_reliability": 0.8469878535262134
+      },
+      {
+        "epoch": 10,
+        "loss": 1.0660652324131557,
+        "val_reliability": 0.8471967915688972
+      },
+      {
+        "epoch": 11,
+        "loss": 1.0783011388778687,
+        "val_reliability": 0.8481650976422
+      },
+      {
+        "epoch": 12,
+        "loss": 1.010802365711757,
+        "val_reliability": 0.8488000468554353
+      },
+      {
+        "epoch": 13,
+        "loss": 0.9046526694297791,
+        "val_reliability": 0.8506520389806385
+      },
+      {
+        "epoch": 14,
+        "loss": 0.8330963233539036,
+        "val_reliability": 0.8516587981921687
+      },
+      {
+        "epoch": 15,
+        "loss": 0.8455766613142831,
+        "val_reliability": 0.8512841833359126
+      },
+      {
+        "epoch": 16,
+        "loss": 0.7951073401314872,
+        "val_reliability": 0.8517486832460315
+      },
+      {
+        "epoch": 17,
+        "loss": 0.6853618032591684,
+        "val_reliability": 0.8522877197536525
+      },
+      {
+        "epoch": 18,
+        "loss": 0.7538457942008973,
+        "val_reliability": 0.8519981517291868
+      },
+      {
+        "epoch": 19,
+        "loss": 0.5977225349630628,
+        "val_reliability": 0.8525055734961995
+      },
+      {
+        "epoch": 20,
+        "loss": 0.7476937440463475,
+        "val_reliability": 0.8525764002156055
+      },
+      {
+        "epoch": 21,
+        "loss": 0.6237562087603977,
+        "val_reliability": 0.8526100971583092
+      },
+      {
+        "epoch": 22,
+        "loss": 0.6235981547832489,
+        "val_reliability": 0.8524111161221176
+      },
+      {
+        "epoch": 23,
+        "loss": 0.5936058262416295,
+        "val_reliability": 0.8522918016293569
+      },
+      {
+        "epoch": 24,
+        "loss": 0.7259961588042123,
+        "val_reliability": 0.8516710372274026
+      },
+      {
+        "epoch": 25,
+        "loss": 0.7289794288362775,
+        "val_reliability": 0.8518240685390857
+      },
+      {
+        "epoch": 26,
+        "loss": 0.6452036006110055,
+        "val_reliability": 0.8524208551982205
+      },
+      {
+        "epoch": 27,
+        "loss": 0.5897003967421396,
+        "val_reliability": 0.8529007095545302
+      },
+      {
+        "epoch": 28,
+        "loss": 0.6163144881384713,
+        "val_reliability": 0.8514142529930465
+      },
+      {
+        "epoch": 29,
+        "loss": 0.558137657727514,
+        "val_reliability": 0.8529598282453972
+      },
+      {
+        "epoch": 30,
+        "loss": 0.4862355625629425,
+        "val_reliability": 0.8528584463959769
+      },
+      {
+        "epoch": 31,
+        "loss": 0.5254424747398921,
+        "val_reliability": 0.8528787046922585
+      },
+      {
+        "epoch": 32,
+        "loss": 0.5135637087481363,
+        "val_reliability": 0.8528601122993003
+      },
+      {
+        "epoch": 33,
+        "loss": 0.5780761401993888,
+        "val_reliability": 0.8523898737118241
+      },
+      {
+        "epoch": 34,
+        "loss": 0.48101024338177273,
+        "val_reliability": 0.8529022498376813
+      },
+      {
+        "epoch": 35,
+        "loss": 0.4514967560768127,
+        "val_reliability": 0.852900129226902
+      },
+      {
+        "epoch": 36,
+        "loss": 0.7104064113753182,
+        "val_reliability": 0.8523977550827827
+      },
+      {
+        "epoch": 37,
+        "loss": 0.5522074495043073,
+        "val_reliability": 0.8528388744104158
+      },
+      {
+        "epoch": 38,
+        "loss": 0.6231503343582153,
+        "val_reliability": 0.8525490155101683
+      },
+      {
+        "epoch": 39,
+        "loss": 0.6163805961608887,
+        "val_reliability": 0.8524461577169989
+      },
+      {
+        "epoch": 40,
+        "loss": 0.5793935676983425,
+        "val_reliability": 0.8518851473129071
+      },
+      {
+        "epoch": 41,
+        "loss": 0.551133383342198,
+        "val_reliability": 0.8528201030803347
+      },
+      {
+        "epoch": 42,
+        "loss": 0.5779048292977469,
+        "val_reliability": 0.8525929967679521
+      },
+      {
+        "epoch": 43,
+        "loss": 0.5048643154757363,
+        "val_reliability": 0.8528273162656768
+      },
+      {
+        "epoch": 44,
+        "loss": 0.5469542142323085,
+        "val_reliability": 0.8529050096441864
+      },
+      {
+        "epoch": 45,
+        "loss": 0.4873663524218968,
+        "val_reliability": 0.8528622734661765
+      },
+      {
+        "epoch": 46,
+        "loss": 0.5260088103158134,
+        "val_reliability": 0.8527876099528422
+      },
+      {
+        "epoch": 47,
+        "loss": 0.4149304267338344,
+        "val_reliability": 0.852941915976191
+      },
+      {
+        "epoch": 48,
+        "loss": 0.5006860610416958,
+        "val_reliability": 0.8527795564223446
+      },
+      {
+        "epoch": 49,
+        "loss": 0.4040154574598585,
+        "val_reliability": 0.8529110255846152
+      }
+    ]
+  },
+  "elapsed_seconds": 116.5347797870636
+}

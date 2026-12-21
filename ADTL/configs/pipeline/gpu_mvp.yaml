@@ -1,0 +1,192 @@
+# GPU MVP 主流程（租卡后；E1→E2 gate→E3→E4→E5 主结果→分析）
+#
+# 用法（在 ADTL/ 根目录；先完成环境安装、数据上传/解压）：
+#   .venv-train/bin/python scripts/run_pipeline.py --config configs/pipeline/gpu_mvp.yaml --dry-run
+#   # 建议先跑 E1 + E2 gate，停一下看容量结果：
+#   .venv-train/bin/python scripts/run_pipeline.py --config configs/pipeline/gpu_mvp.yaml --until E2-capacity-D-full-s2
+#   # 容量 gate 通过后继续；先到 E4 看 RL 必要性，再决定 finalize 的 main 方法：
+#   .venv-train/bin/python scripts/run_pipeline.py --config configs/pipeline/gpu_mvp.yaml --from E2-K4-s0 --until E4-ppo-s2
+#   # 默认 main = PPO（预注册 ours）；若判据要求改用其他方法，改 Finalize-main-pools 的 --algo 后重跑
+#   .venv-train/bin/python scripts/run_pipeline.py --config configs/pipeline/gpu_mvp.yaml --from Finalize-main-pools
+#
+# 注意：
+# - 这里只跑 **MVP main**；E6 消融（B/T、控制权变体、E3 变体、K 扫描等）由
+#   scripts/run_ablations.py 的 main profile 另行选择/执行（其 commands 与这里共享输出路径）。
+# - 没有任何 val-test 命令；最终 val-test 在 `configs/pipeline/gpu_final.yaml`，必须等
+#   main 选择/检查完成后再跑。
+# - E1 固定 seed0 训练一次（12 节点池）；E3/E4/E5 的 seeds 0,1,2 是下游 support/probe/
+#   控制器随机性。扩展到 5 seeds 时，给 E3/E4 增加 s3/s4（并补对应 E4 plan/finalize）。
+# - E5 main 池 `e5-main-seed<S>` 由 `Finalize-main-pools` 从 E4 选定方法的 plan 最终蒸馏生成。
+# - 所有命令参数与 E6 main profile 对齐；如果 GPU pilot 调整了 main profile，请同步
+#   E6 ablation manifest / docs/18 / docs/19 的记录（不要把调参写成预注册）。
+schema_version: 1
+name: adtl-gpu-mvp
+python: .venv-train/bin/python
+log_dir: logs/pipeline/adtl-gpu-mvp
+stop_on_error: true
+jobs:
+  # ------------------------------------------------------------------ 0) 环境/资产/测试
+  - id: verify-env
+    description: 云上 .venv-train 探针（A/B/D + C DINOv3 backbone + Qwen tokenizer）
+    command: "{python} scripts/env/verify_train_env.py --load-models"
+    outputs: []
+  - id: verify-models
+    description: 12 节点初始化/参考权重、SLM、BERT 校验（不下载）
+    command: "{python} scripts/verify_models.py"
+    outputs: []
+  - id: verify-datasets
+    description: CLEVR/派生数据 77 项校验（需要 .venv-train 安装 ijson==3.6.0）
+    command: "{python} scripts/verify_datasets.py"
+    outputs: []
+  - id: pytest
+    description: 云上训练环境跑全量单元测试（无 GPU 需求；约 1-2 分钟）
+    command: "{python} -m pytest -q"
+    outputs: []
+
+  # ------------------------------------------------------------------ 1) E1 本域专家池（固定 seed0）
+  - id: E1-pool
+    description: 12 节点 native-train 训练（A/D/B-small full；B-medium/large、C adapter）；构建 e1-seed0 池
+    command: "{python} scripts/run_e1_pool.py --config configs/train/e1_pool.yaml --seeds 0 --device cuda"
+    outputs:
+      - checkpoints/expert_pool/e1-seed0/manifest.json
+
+  # ------------------------------------------------------------------ 2) E2 容量 gate（A 对 + D 对；3 scopes × seeds 0-2）
+  - id: E2-capacity-{scope}-s{seed}
+    description: "同域容量探针 A-color-large→A-color-small ({scope}, seed {seed})"
+    for_each:
+      seed: [0, 1, 2]
+      scope: [head, adapter, full]
+    id_template: "E2-capacity-{scope}-s{seed}"
+    command: "{python} scripts/capacity_probe.py --expert-pool checkpoints/expert_pool/e1-seed0/manifest.json --teacher-node A-color-large --student-node A-color-small --student-scope {scope} --probe-limit 256 --kd-steps 100 --batch-size 16 --eval-limit 512 --support-k 0 --kd-weight 1.0 --support-weight 1.0 --seed {seed} --device cuda --output-dir results/e2/capacity/seed-{seed}/{scope}"
+    outputs:
+      - results/e2/capacity/seed-{seed}/{scope}/metrics.json
+  - id: E2-capacity-D-{scope}-s{seed}
+    description: "同域容量探针 D-count-large→D-count-small ({scope}, seed {seed})"
+    for_each:
+      seed: [0, 1, 2]
+      scope: [head, adapter, full]
+    id_template: "E2-capacity-D-{scope}-s{seed}"
+    command: "{python} scripts/capacity_probe.py --expert-pool checkpoints/expert_pool/e1-seed0/manifest.json --teacher-node D-count-large --student-node D-count-small --student-scope {scope} --probe-limit 256 --kd-steps 100 --batch-size 16 --eval-limit 512 --support-k 0 --kd-weight 1.0 --support-weight 1.0 --seed {seed} --device cuda --output-dir results/e2/capacity/D-pair/seed-{seed}/{scope}"
+    outputs:
+      - results/e2/capacity/D-pair/seed-{seed}/{scope}/metrics.json
+
+  # ------------------------------------------------------------------ E2 K-shot 机制检查（A→shape, K=4；完整 K 扫描在 E6）
+  - id: E2-K4-s{seed}
+    description: "E2 K-shot 跨能力适配 A-color-small→shape (K=4, support episode seed {seed})"
+    for_each:
+      seed: [0, 1, 2]
+    id_template: "E2-K4-s{seed}"
+    command: "{python} scripts/train_adapt.py --checkpoint checkpoints/e1/seed0/A-color-small/model.pt --capability shape --K 4 --episode-seed {seed} --train-seed {seed} --train-scope head --device cuda --out-dir checkpoints/e2/kshot/A2shape-K4-s{seed} --metrics-dir results/e2/kshot/A2shape-K4-s{seed}"
+    outputs:
+      - results/e2/kshot/A2shape-K4-s{seed}/metrics.json
+
+  # ------------------------------------------------------------------ 3) E3 静态拓扑 baseline（seeds 0-2；与 E6 main profile 一致）
+  - id: E3-{method}-s{seed}
+    description: "E3 静态拓扑 {method} (seed {seed}; S=4 medium reps, B=4,T=4, K=4)"
+    for_each:
+      seed: [0, 1, 2]
+      method: [none, path, star, chain, cycle, random, complete]
+    id_template: "E3-{method}-s{seed}"
+    command: "{python} scripts/train_distill.py --method {method} --expert-pool checkpoints/expert_pool/e1-seed0/manifest.json --nodes A-color-medium,B-shape-medium,C-spatial-medium,D-count-medium --budget 4 --rounds 4 --required-capabilities color,shape,spatial,count --connectivity required --reuse allow --support-k 4 --scope head --probe-limit 256 --state-limit 128 --kd-steps 100 --batch-size 16 --eval-limit 512 --episode-seed {seed} --kd-weight 1.0 --seed {seed} --device cuda --output-dir results/e3/seed{seed}/{method}"
+    outputs:
+      - results/e3/seed{seed}/{method}/metrics.json
+
+  # ------------------------------------------------------------------ 4) E4 控制器与 baselines（seeds 0-2；PPO = 预注册 ours）
+  - id: E4-{algo}-s{seed}
+    description: "E4 GNN+RL/基线 {algo} (seed {seed}; meta-train 内部划分；导出 plan)"
+    for_each:
+      seed: [0, 1, 2]
+      algo: [random, greedy, search, bc, gnn-greedy, mlp-greedy, reinforce, ppo]
+    id_template: "E4-{algo}-s{seed}"
+    command: "{python} scripts/train_controller.py --env topology --expert-pool checkpoints/expert_pool/e1-seed0/manifest.json --algo {algo} --budget 4 --rounds 4 --required all4 --episodes 32 --eval-episodes 4 --hidden 32 --seed {seed} --device cuda --state-limit 128 --final-limit 64 --probe-limit 256 --kd-steps 100 --support-k 4 --kd-weight 1.0 --search-plans 16 --bc-episodes 16 --bc-epochs 20 --export-plan results/e4/seed{seed}/{algo}/plan.json --output-dir results/e4/seed{seed}"
+    outputs:
+      - results/e4/seed{seed}/{algo}/metrics.json
+      - results/e4/seed{seed}/{algo}/plan.json
+
+  # ------------------------------------------------------------------ 5) 最终蒸馏（E4 main plan → E3 → E5 main 池）
+  - id: Finalize-main-pools
+    description: "E4 PPO plan → E3 --plan-file 最终蒸馏 → checkpoints/expert_pool/e5-main-seed{0,1,2}"
+    command: "{python} scripts/finalize_main_pool.py --expert-pool checkpoints/expert_pool/e1-seed0/manifest.json --seeds 0,1,2 --algo ppo --device cuda"
+    outputs:
+      - checkpoints/expert_pool/e5-main-seed0/manifest.json
+      - checkpoints/expert_pool/e5-main-seed1/manifest.json
+      - checkpoints/expert_pool/e5-main-seed2/manifest.json
+
+  # ------------------------------------------------------------------ 6) E5 预测表（val-dev；main + none）
+  - id: Dump-main-{expert}-s{seed}
+    description: "E5 val-dev 预测：main 池 seed {seed} / {expert}"
+    for_each:
+      seed: [0, 1, 2]
+      expert: [A-color-medium, B-shape-medium, C-spatial-medium, D-count-medium]
+    id_template: "Dump-main-{expert}-s{seed}"
+    command: "{python} scripts/dump_e5_predictions.py --expert-pool checkpoints/expert_pool/e5-main-seed{seed}/manifest.json --expert {expert} --split val-dev --device cuda --output-dir results/e5/predictions/main/seed-{seed}/{expert}"
+    outputs:
+      - results/e5/predictions/main/seed-{seed}/{expert}/image_predictions.jsonl
+      - results/e5/predictions/main/seed-{seed}/{expert}/query_predictions.jsonl
+  - id: Dump-none-{expert}-s{seed}
+    description: "E5 val-dev 预测：E1 初始池（none）/ {expert}（seed {seed}）"
+    for_each:
+      seed: [0, 1, 2]
+      expert: [A-color-medium, B-shape-medium, C-spatial-medium, D-count-medium]
+    id_template: "Dump-none-{expert}-s{seed}"
+    command: "{python} scripts/dump_e5_predictions.py --expert-pool checkpoints/expert_pool/e1-seed0/manifest.json --expert {expert} --split val-dev --device cuda --output-dir results/e5/predictions/none/seed-{seed}/{expert}"
+    outputs:
+      - results/e5/predictions/none/seed-{seed}/{expert}/image_predictions.jsonl
+      - results/e5/predictions/none/seed-{seed}/{expert}/query_predictions.jsonl
+
+  # ------------------------------------------------------------------ 7) E5 P-A/P-B 主结果（val-dev；oracle R；main vs none）
+  - id: E5-{protocol}-pa-pb-s{seed}
+    description: "E5 P-A/P-B（val-dev；{protocol}；seed {seed}）"
+    for_each:
+      seed: [0, 1, 2]
+      protocol: [main, none]
+    id_template: "E5-{protocol}-pa-pb-s{seed}"
+    command: "{python} scripts/eval_composite.py --provider expert --predictions-dir results/e5/predictions/{protocol}/seed-{seed}/A-color-medium results/e5/predictions/{protocol}/seed-{seed}/B-shape-medium results/e5/predictions/{protocol}/seed-{seed}/C-spatial-medium results/e5/predictions/{protocol}/seed-{seed}/D-count-medium --representatives color=A-color-medium,shape=B-shape-medium,spatial=C-spatial-medium,count=D-count-medium --cluster-map color=A-color-medium,shape=B-shape-medium,spatial=C-spatial-medium,count=D-count-medium --count-source head --r-source oracle --seed {seed} --dump-per-question --run-label {protocol} --output-dir results/e5/{protocol}/seed-{seed}"
+    outputs:
+      - results/e5/{protocol}/seed-{seed}/metrics.json
+      - results/e5/{protocol}/seed-{seed}/per_question.jsonl
+      - results/e5/{protocol}/seed-{seed}/per_question_pa.jsonl
+
+  # ------------------------------------------------------------------ 7b) E5 count_source=set 消融（val-dev；D 头 vs 符号计数）
+  - id: E5-main-countset-s{seed}
+    description: "E5 count-source=set 诊断（val-dev；main；seed {seed}）"
+    for_each:
+      seed: [0, 1, 2]
+    id_template: "E5-main-countset-s{seed}"
+    command: "{python} scripts/eval_composite.py --provider expert --predictions-dir results/e5/predictions/main/seed-{seed}/A-color-medium results/e5/predictions/main/seed-{seed}/B-shape-medium results/e5/predictions/main/seed-{seed}/C-spatial-medium results/e5/predictions/main/seed-{seed}/D-count-medium --representatives color=A-color-medium,shape=B-shape-medium,spatial=C-spatial-medium,count=D-count-medium --cluster-map color=A-color-medium,shape=B-shape-medium,spatial=C-spatial-medium,count=D-count-medium --count-source set --r-source oracle --seed {seed} --dump-per-question --run-label main-countset --output-dir results/e5/main-countset/seed-{seed}"
+    outputs:
+      - results/e5/main-countset/seed-{seed}/metrics.json
+
+  # ------------------------------------------------------------------ 8) SLM 解析 + E5 SLM R 消融（val-dev，1.5B；重）
+  - id: SLM-parse-valdev
+    description: "Qwen2.5-1.5B 解析 val-dev 问题（可续跑；GPU）"
+    command: "{python} scripts/parse_tasks.py --input datasets/derived/clevr_capability/qa_val_dev.jsonl --out results/slm-parse/e6/parse_val_dev.jsonl --metrics-out results/slm-parse/e6/metrics_val_dev.json --model-dir models/slm/Qwen2.5-1.5B-Instruct --limit 0 --device cuda"
+    outputs:
+      - results/slm-parse/e6/parse_val_dev.jsonl
+      - results/slm-parse/e6/metrics_val_dev.json
+  - id: E5-main-slm-s{seed}
+    description: "E5 P-A/P-B（val-dev；R 来自 SLM 缓存；seed {seed}）"
+    for_each:
+      seed: [0, 1, 2]
+    id_template: "E5-main-slm-s{seed}"
+    command: "{python} scripts/eval_composite.py --provider expert --predictions-dir results/e5/predictions/main/seed-{seed}/A-color-medium results/e5/predictions/main/seed-{seed}/B-shape-medium results/e5/predictions/main/seed-{seed}/C-spatial-medium results/e5/predictions/main/seed-{seed}/D-count-medium --representatives color=A-color-medium,shape=B-shape-medium,spatial=C-spatial-medium,count=D-count-medium --cluster-map color=A-color-medium,shape=B-shape-medium,spatial=C-spatial-medium,count=D-count-medium --count-source head --r-source slm --slm-parse results/slm-parse/e6/parse_val_dev.jsonl --seed {seed} --dump-per-question --run-label main-slm --output-dir results/e5/main-slm/seed-{seed}"
+    outputs:
+      - results/e5/main-slm/seed-{seed}/metrics.json
+
+  # ------------------------------------------------------------------ 9) E6 统计分析（val-dev；final 在 gpu_final.yaml）
+  - id: Analyze-E3
+    command: "{python} scripts/analyze_results.py --results-dir results/e3 --baseline none --out-dir results/e6/analysis/e3 --seed 0 --n-bootstrap 10000 --n-permutations 10000"
+    outputs:
+      - results/e6/analysis/e3/summary.json
+  - id: Analyze-E4
+    command: "{python} scripts/analyze_results.py --results-dir results/e4 --baseline greedy --out-dir results/e6/analysis/e4 --seed 0 --n-bootstrap 10000 --n-permutations 10000"
+    outputs:
+      - results/e6/analysis/e4/summary.json
+  - id: Analyze-E5-PA
+    command: "{python} scripts/analyze_results.py --results-dir results/e5 --protocol PA --baseline none::PA --out-dir results/e6/analysis/e5-pa --seed 0 --n-bootstrap 10000 --n-permutations 10000"
+    outputs:
+      - results/e6/analysis/e5-pa/summary.json
+  - id: Analyze-E5-PB
+    command: "{python} scripts/analyze_results.py --results-dir results/e5 --protocol PB --baseline none::PB --out-dir results/e6/analysis/e5-pb --seed 0 --n-bootstrap 10000 --n-permutations 10000"
+    outputs:
+      - results/e6/analysis/e5-pb/summary.json

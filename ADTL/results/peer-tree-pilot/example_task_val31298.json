@@ -1,0 +1,100 @@
+{
+  "task_id": "val:31298#858",
+  "question": "How many red spheres are behind the red rubber ball?",
+  "gold_answer": "0",
+  "required": [
+    "color",
+    "shape",
+    "spatial",
+    "count"
+  ],
+  "root_capability": "count",
+  "budget": 10.419574507114396,
+  "exact": {
+    "reliability": 0.4557465952009679,
+    "cost": 10.358600173827652,
+    "selected": [
+      "color-small",
+      "shape-large",
+      "spatial-medium",
+      "count-small"
+    ],
+    "edges": [
+      [
+        "count-small",
+        "color-small"
+      ],
+      [
+        "count-small",
+        "spatial-medium"
+      ],
+      [
+        "color-small",
+        "shape-large"
+      ]
+    ]
+  },
+  "star_opt": {
+    "reliability": 0.36965238760403835,
+    "cost": 8.96767116161812,
+    "selected": [
+      "color-small",
+      "shape-small",
+      "spatial-medium",
+      "count-small"
+    ],
+    "edges": [
+      [
+        "count-small",
+        "color-small"
+      ],
+      [
+        "count-small",
+        "shape-small"
+      ],
+      [
+        "count-small",
+        "spatial-medium"
+      ]
+    ]
+  },
+  "chain_opt": {
+    "reliability": 0.39689289167432923,
+    "cost": 10.178013182748899,
+    "selected": [
+      "color-small",
+      "shape-large",
+      "spatial-small",
+      "count-small"
+    ],
+    "edges": [
+      [
+        "count-small",
+        "color-small"
+      ],
+      [
+        "color-small",
+        "shape-large"
+      ],
+      [
+        "shape-large",
+        "spatial-small"
+      ]
+    ]
+  },
+  "random_mean": 0.3654462499911237,
+  "p": {
+    "color-small": 0.8375245951194255,
+    "color-medium": 0.8832550871694856,
+    "color-large": 0.9433511064238446,
+    "shape-small": 0.8344965336868424,
+    "shape-medium": 0.9240966754509,
+    "shape-large": 0.9507929193296095,
+    "spatial-small": 0.8294790854509007,
+    "spatial-medium": 0.8882544552424392,
+    "spatial-large": 0.9209567354310723,
+    "count-small": 0.6834480827213624,
+    "count-medium": 0.6422920855314995,
+    "count-large": 0.7168671069883301
+  }
+}

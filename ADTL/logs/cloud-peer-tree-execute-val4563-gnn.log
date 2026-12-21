@@ -1,0 +1,7 @@
+Warning: Permanently added '[117.50.47.181]:23' (ED25519) to the list of known hosts.
+[tree] loaded color-small (color) -> checkpoints/e1/seed0/A-color-small/model.pt in 2.45s
+[tree] loaded shape-small (shape) -> checkpoints/e1/seed0/B-shape-small/model.pt in 0.3s
+[tree] loaded spatial-medium (spatial) -> checkpoints/e1/seed0/C-spatial-medium/model.pt in 4.41s
+[tree] answer='purple' gold='purple' correct=True
+[tree] route=[{"capability": "shape", "kind": "labels", "path": ["color-small", "spatial-medium", "shape-small"], "served_by": "shape-small"}, {"capability": "spatial", "kind": "labels", "path": ["color-small", "spatial-medium"], "served_by": "spatial-medium"}, {"capability": "color", "kind": "labels", "path": ["color-small"], "served_by": "color-small"}]
+[tree] wrote /data/ADTL/results/peer-tree-execution/val4563-gnn.json

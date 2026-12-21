@@ -1,0 +1,102 @@
+{
+ "repo": "maelic/relsgg-vitb16",
+ "revision": "7d3d92880b846e3af900258b0eded9830acc4dda",
+ "files": [
+  {
+   "type": "file",
+   "oid": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+   "size": 1519,
+   "path": ".gitattributes"
+  },
+  {
+   "type": "file",
+   "oid": "b3d7b573045447d022208d47cd332b55e2d825cc",
+   "size": 6499,
+   "path": "README.md"
+  },
+  {
+   "type": "file",
+   "oid": "cefb835bf0e7eb4c3c7cfe18f1913efa5f7d1eb0",
+   "size": 760,
+   "path": "calibration.json"
+  },
+  {
+   "type": "file",
+   "oid": "2e2bf04517e080494c909ee33dc38e8964d15472",
+   "size": 160,
+   "path": "config.json"
+  },
+  {
+   "type": "file",
+   "oid": "c02bbacaca9cf768d6a8cec2a4f4b0c51449e9e4",
+   "size": 499351763,
+   "lfs": {
+    "oid": "9c27a8054d59477ee1235c9568d6b0a7c3c35ab5d886e2018b9ae8adce3cbb2d",
+    "size": 499351763,
+    "pointerSize": 134
+   },
+   "xetHash": "c30a0f5c519a7f93f803781a47e4c90946e3a0ea9c0841d7d362d117acd2b6e0",
+   "path": "model.pth"
+  },
+  {
+   "type": "file",
+   "oid": "ed808caaf0710fd25400c41ad8b55d0d323cb49a",
+   "size": 469236,
+   "lfs": {
+    "oid": "1e5af30d4278fc8499bee7c08246891c94933d53f6028645eacace1d44e4dd3b",
+    "size": 469236,
+    "pointerSize": 131
+   },
+   "xetHash": "4d58221d02fff39dd5810beb4cec310f541828c8c5644fe7347cc6ff114fa018",
+   "path": "predicate_bank.npz"
+  },
+  {
+   "type": "file",
+   "oid": "7da6cd4d43fb3e1ebde86daa1ed9d9cfe319317c",
+   "size": 18151247,
+   "lfs": {
+    "oid": "e85ce8690df07771d0db8139281e4b364fce79423973e7ab2ef41fcffef332f4",
+    "size": 18151247,
+    "pointerSize": 133
+   },
+   "xetHash": "9d2fa0d4ac9bec52c05a2d266a6a97641a17243044627814fff6886cbedb86a0",
+   "path": "predicate_embeddings.npz"
+  },
+  {
+   "type": "file",
+   "oid": "e508668f3bc7f4e0875266c391b7c6be0aa132e9",
+   "size": 1621,
+   "path": "relateanything.json"
+  },
+  {
+   "type": "file",
+   "oid": "61af2a2eb3e0f638c8b7f0f5b94d36cea5435f19",
+   "size": 44968057,
+   "lfs": {
+    "oid": "e0317830b68ea51e6711fc90d4a35954d0528e5bd78a8d5afd966601ce4ed119",
+    "size": 44968057,
+    "pointerSize": 133
+   },
+   "xetHash": "1536c73f7e4dd1576c1f0d951a9e259cb8151e92c53e6034864305c98fbfc385",
+   "path": "text_student.pt"
+  },
+  {
+   "type": "file",
+   "oid": "529ed392c155e22520231b72241fa38da9f12801",
+   "size": 54407,
+   "path": "thresholds.json"
+  },
+  {
+   "type": "file",
+   "oid": "bd1e367764006ad6a2249b1dcc0b20879c7c211f",
+   "size": 3642073,
+   "path": "tokenizer.json"
+  },
+  {
+   "type": "file",
+   "oid": "166437f03bab32bff3bda9fae11e06f46bfb3523",
+   "size": 351,
+   "path": "tokenizer_config.json"
+  }
+ ]
+}

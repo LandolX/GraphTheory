@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T09:47:40Z",
+  "root": "/Users/landolx/研究生/课程/GraphsAndApplications/ADTL",
+  "check_only": false,
+  "models": [
+    {
+      "id": "B-shape-small",
+      "section": "agents",
+      "group": "B",
+      "domain": "shape",
+      "scale": "small",
+      "alias": "Joe",
+      "repo": "0-ma/mit-b0-geometric-shapes",
+      "source": "huggingface_mirror",
+      "revision": "e28930e31ecb85973da5ac59bbc8139caae7be66",
+      "license": "other (SegFormer license)",
+      "local_dir": "models/agents/B-shape/small",
+      "status": "complete",
+      "files_ok": 6,
+      "files_total": 6,
+      "bytes_total": 13311160,
+      "elapsed_s": 23.0,
+      "dropped": [],
+      "files": [
+        {
+          "path": "models/agents/B-shape/small/.gitattributes",
+          "size_expected": 1519,
+          "sha256_expected": null,
+          "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+          "size_actual": 1519,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/0-ma/mit-b0-geometric-shapes/resolve/e28930e31ecb85973da5ac59bbc8139caae7be66/.gitattributes"
+        },
+        {
+          "path": "models/agents/B-shape/small/LICENSE",
+          "size_expected": 0,
+          "sha256_expected": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_actual": 0,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/0-ma/mit-b0-geometric-shapes/resolve/e28930e31ecb85973da5ac59bbc8139caae7be66/LICENSE"
+        },
+        {
+          "path": "models/agents/B-shape/small/README.md",
+          "size_expected": 1835,
+          "sha256_expected": null,
+          "sha256": "87624efaf44afe2177c0a31b0aff844ca2e967a91f14c7fbe96bd40bb593b161",
+          "size_actual": 1835,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/0-ma/mit-b0-geometric-shapes/resolve/e28930e31ecb85973da5ac59bbc8139caae7be66/README.md"
+        },
+        {
+          "path": "models/agents/B-shape/small/config.json",
+          "size_expected": 1246,
+          "sha256_expected": null,
+          "sha256": "db13d93b1f75e2d0ea2d5ca22737644ee264cea4ddf0b7676ccf6cfbccee8120",
+          "size_actual": 1246,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/0-ma/mit-b0-geometric-shapes/resolve/e28930e31ecb85973da5ac59bbc8139caae7be66/config.json"
+        },
+        {
+          "path": "models/agents/B-shape/small/model.safetensors",
+          "size_expected": 13306288,
+          "sha256_expected": "8f3a949b9d14bbb19defe5b802f6baa277832aa43aea4a216c01d5d8bf8bcd80",
+          "sha256": "8f3a949b9d14bbb19defe5b802f6baa277832aa43aea4a216c01d5d8bf8bcd80",
+          "size_actual": 13306288,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/0-ma/mit-b0-geometric-shapes/resolve/e28930e31ecb85973da5ac59bbc8139caae7be66/model.safetensors"
+        },
+        {
+          "path": "models/agents/B-shape/small/preprocessor_config.json",
+          "size_expected": 272,
+          "sha256_expected": null,
+          "sha256": "d96ab2cb112985c19d5ea32f1d1f2369104fc78b1379f5ce26e33ca8646202a7",
+          "size_actual": 272,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/0-ma/mit-b0-geometric-shapes/resolve/e28930e31ecb85973da5ac59bbc8139caae7be66/preprocessor_config.json"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "models_total": 1,
+    "models_complete": 1,
+    "models_failed": [],
+    "files_total": 6,
+    "files_ok": 6,
+    "bytes_total": 13311160
+  }
+}

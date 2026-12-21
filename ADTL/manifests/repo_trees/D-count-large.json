@@ -1,0 +1,96 @@
+{
+ "repo": "MengqiLei/count-anything",
+ "revision": "951ee711d600af580f83d534967af491728de995",
+ "files": [
+  {
+   "type": "directory",
+   "oid": "f01a16f4782d80f038a9a5beb60763a5903e69c5",
+   "size": 0,
+   "path": "assets"
+  },
+  {
+   "type": "directory",
+   "oid": "6a4395bca4de1a60075ec18033e54a32a1155986",
+   "size": 0,
+   "path": "assets/paper"
+  },
+  {
+   "type": "directory",
+   "oid": "6815a9f4b377e3aa22b36f25d86e3bfd788e6e7d",
+   "size": 0,
+   "path": "assets/readme"
+  },
+  {
+   "type": "file",
+   "oid": "2c73651e729c9d494eb4fe84e40fb05dbd12dbfc",
+   "size": 1903,
+   "path": ".gitattributes"
+  },
+  {
+   "type": "file",
+   "oid": "2d778d0b8bca53ff2acc943708088887f468302b",
+   "size": 12116,
+   "path": "README.md"
+  },
+  {
+   "type": "file",
+   "oid": "d4180226b6eb344e759d57214e9f1df3659125fe",
+   "size": 43395818,
+   "lfs": {
+    "oid": "9f29856976bb7a7ead3272dda6e4534f3cc69157b2d985646f6c2884c6c22aeb",
+    "size": 43395818,
+    "pointerSize": 133
+   },
+   "xetHash": "e5ab2201de76c4cb769349c907a9212d0081348d5cd7c6de6be7508afb31fd79",
+   "path": "assets/paper/Count-Anything.pdf"
+  },
+  {
+   "type": "file",
+   "oid": "6fde29036717ac13c95ea47a98950849688a8ba9",
+   "size": 1818624,
+   "lfs": {
+    "oid": "3e17997460341f5d2b1675fb91951d4509990394a4ea49c765bbed6e99284ee7",
+    "size": 1818624,
+    "pointerSize": 132
+   },
+   "xetHash": "cc2d68481a4f6169905751f49da55d1d1cbd34ecccd1dbf557dafb6f09fbcb70",
+   "path": "assets/readme/count_anything_poster.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "69fdd9a727bdb8090f0c6ed475139e7cdf1a174e",
+   "size": 12893535,
+   "lfs": {
+    "oid": "165282db46daad24c60d07e10ae428ae2286a1789073501942393382bb0a24cf",
+    "size": 12893535,
+    "pointerSize": 133
+   },
+   "xetHash": "8835466222ef60aa8137aafd63905db8c742a058d9c8380f29e1e5a3a7611639",
+   "path": "assets/readme/count_anything_visualizations.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "1554e24fea635a69940a1d4a030d342ea128fbfb",
+   "size": 570011,
+   "lfs": {
+    "oid": "da3bb7bfcdca7d06df1753977b16d7697ad758df671bbf01de114bb7c467023d",
+    "size": 570011,
+    "pointerSize": 131
+   },
+   "xetHash": "3b638db8bf411a0495a3d0ebd4515b3ad6bbae01b9d336bb2ef7c4388821ecab",
+   "path": "assets/readme/main_results_cloc_table.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "eb85d056909026ef6fa1dd32b2b1fe22b1347a35",
+   "size": 3565313633,
+   "lfs": {
+    "oid": "2f84be3c3af5508388b732827e725cb6d6c4dd826ffda7f80de234ebd1ef0f92",
+    "size": 3565313633,
+    "pointerSize": 135
+   },
+   "xetHash": "289038f9990c59e293765d0eb8d5d2e39f43367d75e6a525d92f0988802ea2f4",
+   "path": "count_anything.pt"
+  }
+ ]
+}

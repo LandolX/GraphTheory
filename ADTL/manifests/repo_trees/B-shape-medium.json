@@ -1,0 +1,42 @@
+{
+ "repo": "0-ma/resnet-geometric-shapes",
+ "revision": "6ab90c8765165804aaa0582a28c159ec6724af3f",
+ "files": [
+  {
+   "type": "file",
+   "oid": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+   "size": 1519,
+   "path": ".gitattributes"
+  },
+  {
+   "type": "file",
+   "oid": "afce01b53f052f22da2da01bba7899c2f6412414",
+   "size": 1733,
+   "path": "README.md"
+  },
+  {
+   "type": "file",
+   "oid": "f0bc651d85a7e8e77c759e9948f437972cade6fd",
+   "size": 894,
+   "path": "config.json"
+  },
+  {
+   "type": "file",
+   "oid": "02677245048a83f32ea83335f2dcc292eccad37b",
+   "size": 94335752,
+   "lfs": {
+    "oid": "b182eaa7889a22cfaaaedc9f36ed5061fe9aaa7564758b2acbd13f2cd84f2f1f",
+    "size": 94335752,
+    "pointerSize": 133
+   },
+   "xetHash": "e918ae50eeb3c8e788caa3a941a67f663bbe45a800bff66567bf2d755a4547db",
+   "path": "model.safetensors"
+  },
+  {
+   "type": "file",
+   "oid": "70fbc148eb26a06bac351d46fddc0a23037b4ce4",
+   "size": 160,
+   "path": "preprocessor_config.json"
+  }
+ ]
+}

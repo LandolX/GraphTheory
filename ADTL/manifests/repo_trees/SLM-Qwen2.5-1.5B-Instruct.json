@@ -1,0 +1,76 @@
+{
+ "source": "modelscope",
+ "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+ "requested_revision": "master",
+ "revision": "master",
+ "license": "apache-2.0",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 1519,
+   "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+   "revision": "8b29e978013e18c9305660c8078fd5ac2dd3c496"
+  },
+  {
+   "path": "LICENSE",
+   "size": 11343,
+   "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+   "revision": "800496101fe8b9995a7a3ed260ef7a7288d68472"
+  },
+  {
+   "path": "README.md",
+   "size": 4917,
+   "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+   "revision": "3c3787b7c81927cc64ad45dc32ff1c9ce2a5de34"
+  },
+  {
+   "path": "config.json",
+   "size": 660,
+   "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+   "revision": "a3c2dc17129625b1e51caf21ab486d32d1f12982"
+  },
+  {
+   "path": "configuration.json",
+   "size": 2,
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "revision": "62e945edf342a7068a5a1d7160c94b624eaa38d8"
+  },
+  {
+   "path": "generation_config.json",
+   "size": 242,
+   "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+   "revision": "a3c2dc17129625b1e51caf21ab486d32d1f12982"
+  },
+  {
+   "path": "merges.txt",
+   "size": 1671839,
+   "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "revision": "a3c2dc17129625b1e51caf21ab486d32d1f12982"
+  },
+  {
+   "path": "model.safetensors",
+   "size": 3087467144,
+   "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+   "revision": "a3c2dc17129625b1e51caf21ab486d32d1f12982"
+  },
+  {
+   "path": "tokenizer.json",
+   "size": 7031645,
+   "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "revision": "a3c2dc17129625b1e51caf21ab486d32d1f12982"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "size": 7305,
+   "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "revision": "bc68ae58812462d8bf5d9ba5131317ed7fb71665"
+  },
+  {
+   "path": "vocab.json",
+   "size": 2776833,
+   "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+   "revision": "a3c2dc17129625b1e51caf21ab486d32d1f12982"
+  }
+ ],
+ "pin_note": "ModelScope resolves per-file commits; each file revision + sha256 in files[] is the immutable pin"
+}

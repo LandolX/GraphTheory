@@ -1,0 +1,48 @@
+{
+ "repo": "0-ma/mit-b0-geometric-shapes",
+ "revision": "e28930e31ecb85973da5ac59bbc8139caae7be66",
+ "files": [
+  {
+   "type": "file",
+   "oid": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+   "size": 1519,
+   "path": ".gitattributes"
+  },
+  {
+   "type": "file",
+   "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "size": 0,
+   "path": "LICENSE"
+  },
+  {
+   "type": "file",
+   "oid": "f6e1e1b94e730454d17cdf201fdbccb2351c1fbe",
+   "size": 1835,
+   "path": "README.md"
+  },
+  {
+   "type": "file",
+   "oid": "64671f0433134ab7c7f014b7deba7919035e471b",
+   "size": 1246,
+   "path": "config.json"
+  },
+  {
+   "type": "file",
+   "oid": "6f5f178e4e76ef963411f9bf26f0ddccd201b992",
+   "size": 13306288,
+   "lfs": {
+    "oid": "8f3a949b9d14bbb19defe5b802f6baa277832aa43aea4a216c01d5d8bf8bcd80",
+    "size": 13306288,
+    "pointerSize": 133
+   },
+   "xetHash": "969590f81ca3dbd0555c73cd251d7319d00d71834391de3bf6e0fb8712556e91",
+   "path": "model.safetensors"
+  },
+  {
+   "type": "file",
+   "oid": "b454cd05f17438fae28f9f201e2b4f7ef7fc5dda",
+   "size": 272,
+   "path": "preprocessor_config.json"
+  }
+ ]
+}

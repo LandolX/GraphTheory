@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T09:48:50Z",
+  "root": "/Users/landolx/研究生/课程/GraphsAndApplications/ADTL",
+  "check_only": false,
+  "models": [
+    {
+      "id": "bert-base-uncased",
+      "section": "deps",
+      "group": null,
+      "domain": null,
+      "scale": null,
+      "alias": null,
+      "repo": "bert-base-uncased",
+      "source": "huggingface_mirror",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "license": "apache-2.0",
+      "local_dir": "models/deps/bert-base-uncased",
+      "status": "complete",
+      "files_ok": 8,
+      "files_total": 8,
+      "bytes_total": 441170320,
+      "elapsed_s": 523.0,
+      "dropped": [
+        {
+          "path": "coreml/fill-mask/float32_model.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "reason": "duplicate weight format prefix (safetensors kept)"
+        },
+        {
+          "path": "coreml/fill-mask/float32_model.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "reason": "duplicate weight format prefix (safetensors kept)"
+        },
+        {
+          "path": "coreml/fill-mask/float32_model.mlpackage/Manifest.json",
+          "reason": "duplicate weight format prefix (safetensors kept)"
+        },
+        {
+          "path": "flax_model.msgpack",
+          "reason": "duplicate weight format (safetensors kept)"
+        },
+        {
+          "path": "model.onnx",
+          "reason": "duplicate weight format (safetensors kept)"
+        },
+        {
+          "path": "pytorch_model.bin",
+          "reason": "duplicate weight format (safetensors kept)"
+        },
+        {
+          "path": "rust_model.ot",
+          "reason": "duplicate weight format (safetensors kept)"
+        },
+        {
+          "path": "tf_model.h5",
+          "reason": "duplicate weight format (safetensors kept)"
+        }
+      ],
+      "files": [
+        {
+          "path": "models/deps/bert-base-uncased/.gitattributes",
+          "size_expected": 491,
+          "sha256_expected": null,
+          "sha256": "f0edc261ebfcf55ab4408dc897b0ab873161871b341ed1e3a27761a69c268240",
+          "size_actual": 491,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/.gitattributes"
+        },
+        {
+          "path": "models/deps/bert-base-uncased/LICENSE",
+          "size_expected": 11356,
+          "sha256_expected": null,
+          "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+          "size_actual": 11356,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/LICENSE"
+        },
+        {
+          "path": "models/deps/bert-base-uncased/README.md",
+          "size_expected": 10517,
+          "sha256_expected": null,
+          "sha256": "9187b6018ea0010d884e78e098e328faa1b88b301570d0cce606bb35e4067e17",
+          "size_actual": 10517,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/README.md"
+        },
+        {
+          "path": "models/deps/bert-base-uncased/config.json",
+          "size_expected": 570,
+          "sha256_expected": null,
+          "sha256": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+          "size_actual": 570,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/config.json"
+        },
+        {
+          "path": "models/deps/bert-base-uncased/model.safetensors",
+          "size_expected": 440449768,
+          "sha256_expected": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+          "sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+          "size_actual": 440449768,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/model.safetensors"
+        },
+        {
+          "path": "models/deps/bert-base-uncased/tokenizer.json",
+          "size_expected": 466062,
+          "sha256_expected": null,
+          "sha256": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+          "size_actual": 466062,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/tokenizer.json"
+        },
+        {
+          "path": "models/deps/bert-base-uncased/tokenizer_config.json",
+          "size_expected": 48,
+          "sha256_expected": null,
+          "sha256": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+          "size_actual": 48,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/tokenizer_config.json"
+        },
+        {
+          "path": "models/deps/bert-base-uncased/vocab.txt",
+          "size_expected": 231508,
+          "sha256_expected": null,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "size_actual": 231508,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/vocab.txt"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "models_total": 1,
+    "models_complete": 1,
+    "models_failed": [],
+    "files_total": 8,
+    "files_ok": 8,
+    "bytes_total": 441170320
+  }
+}

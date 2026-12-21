@@ -1,0 +1,40 @@
+{
+ "source": "modelscope",
+ "repo": "LibreYOLO/LibreFOMOs-point",
+ "requested_revision": "master",
+ "revision": "master",
+ "license": "mit",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2075,
+   "sha256": "247a3cfc672484dd40bdf07af0f83ee7a4457e9a995dadb47eedc36c630103b6",
+   "revision": "96b4cb34718ab6f2c8d04f6fd8c6f19e695c522f"
+  },
+  {
+   "path": "LICENSE",
+   "size": 1712,
+   "sha256": "fea67b61a34cd88d835f91367d5026e967db71157d217b271298c695aa058332",
+   "revision": "cf0e29230569f66495b915cbc2cb55c5b5ed8344"
+  },
+  {
+   "path": "LibreFOMOs-point.pt",
+   "size": 113697,
+   "sha256": "3995854f20f4f8e8ab7369e93e3e22e315069f5f29bafd5c508456f6f873d22d",
+   "revision": "cf0e29230569f66495b915cbc2cb55c5b5ed8344"
+  },
+  {
+   "path": "README.md",
+   "size": 1270,
+   "sha256": "c226dad9b52cc8e66d08664c5ee5089614487ca481afd50a6ac805a013f7502c",
+   "revision": "cf0e29230569f66495b915cbc2cb55c5b5ed8344"
+  },
+  {
+   "path": "configuration.json",
+   "size": 64,
+   "sha256": "625c81a3527ce4f7a739854b431f380a987dc4af5e07e099b568e50e2e3b248c",
+   "revision": "cf0e29230569f66495b915cbc2cb55c5b5ed8344"
+  }
+ ],
+ "pin_note": "ModelScope resolves per-file commits; each file revision + sha256 in files[] is the immutable pin"
+}

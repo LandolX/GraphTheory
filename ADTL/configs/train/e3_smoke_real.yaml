@@ -1,0 +1,43 @@
+# E3 本地 CPU“真实权重”极小冒烟配置（task-10）
+# A-color-small / B-shape-small / D-count-small 用 checkpoints/e1-smoke 真实 ResNet-18 (1 步 E1) 权重；
+# C-spatial-small 用 C-spatial-small__mock（C 本地无法真实加载；该节点 checkpoint 标 mock_backbone=true）。
+# 因此整体 contains_mock=true（节点 C）；结果只证明 KD(support+probe) 可在真实权重上跑通，
+# 不是 E1/E2 收敛结果，也不是 GPU 结果。主结果/容量结论需 GPU 阶段用完整 medium 池重做。
+name: e3-smoke-real
+method: path
+seed: 0
+budget: 3
+rounds: 2
+required_capabilities: [color, shape, spatial, count]
+connectivity: required
+reuse: allow
+before_eval: true
+save_checkpoints: true
+nodes:
+  - {id: A-color-small, checkpoint: checkpoints/e1-smoke/A-color-small/model.pt}
+  - {id: B-shape-small, checkpoint: checkpoints/e1-smoke/B-shape-small/model.pt}
+  - {id: C-spatial-small, checkpoint: checkpoints/e1-smoke/C-spatial-small__mock/model.pt}
+  - {id: D-count-small, checkpoint: checkpoints/e1-smoke/D-count-small/model.pt}
+kd:
+  scope: head
+  probe_limit: 4
+  state_limit: 4
+  eval_limit: 8
+  kd_steps: 1
+  batch_size: 2
+  # 真实权重下每次只取 K-shot support 的 4 条做监督（仍加载完整 K=4 episode；默认 0=完整 support）
+  support_batch_size: 4
+  lr: 0.001
+  weight_decay: 0.0001
+  temperature: 2.0
+  grad_clip: 1.0
+  kd_weight: 1.0
+  support_weight: 1.0
+  support_k: 4
+  episode_seed: 0
+  known_threshold: 0.5
+  retrain_known: true
+  retrain_margin: 0.0
+  reward_mode: accuracy_delta
+  edge_cost: 0.0
+  final_eval_batch_size: 8

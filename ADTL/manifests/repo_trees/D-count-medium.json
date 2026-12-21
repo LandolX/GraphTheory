@@ -1,0 +1,540 @@
+{
+ "repo": "nikigoli/CountGDPlusPlus",
+ "revision": "06bd674ecd2d18ea55ec0dd9183fa24603dfa7e1",
+ "files": [
+  {
+   "type": "directory",
+   "oid": "6af2d3d3200fae2587c1fbc0792db49772af8463",
+   "size": 0,
+   "path": "datasets"
+  },
+  {
+   "type": "directory",
+   "oid": "45826575cf0af120d109f86099758f73199e9707",
+   "size": 0,
+   "path": "groundingdino"
+  },
+  {
+   "type": "directory",
+   "oid": "8382bebd7dab664a82046e5da3f87358959a9e64",
+   "size": 0,
+   "path": "groundingdino/util"
+  },
+  {
+   "type": "directory",
+   "oid": "fea65bf2a441afac0522885f7cda7c67be037914",
+   "size": 0,
+   "path": "img"
+  },
+  {
+   "type": "directory",
+   "oid": "033cebba10e78970b4ed1396686a15d366250647",
+   "size": 0,
+   "path": "models"
+  },
+  {
+   "type": "directory",
+   "oid": "c2ac1d8cd1a99c118059439f10d83a100e58821a",
+   "size": 0,
+   "path": "models/GroundingDINO"
+  },
+  {
+   "type": "directory",
+   "oid": "1f3be11b04619190a73cfd6987c70b2cbc8d2da2",
+   "size": 0,
+   "path": "models/GroundingDINO/backbone"
+  },
+  {
+   "type": "directory",
+   "oid": "b80e26a6a935a4254d77817e18f55f5a6239b44f",
+   "size": 0,
+   "path": "util"
+  },
+  {
+   "type": "file",
+   "oid": "75ed18a9cb91092f5977593d7bfa226ac2507e9e",
+   "size": 1766,
+   "path": ".gitattributes"
+  },
+  {
+   "type": "file",
+   "oid": "8d2e7d29156b45714ef51d5580b20909d0b24354",
+   "size": 1074,
+   "path": "LICENSE"
+  },
+  {
+   "type": "file",
+   "oid": "6dd57dd569973900f06365b8733898da7499926d",
+   "size": 3111,
+   "path": "README.md"
+  },
+  {
+   "type": "file",
+   "oid": "d9ce134c0a2c3f9d864b5c39f9407b4068e4a685",
+   "size": 4644,
+   "path": "cfg_app.py"
+  },
+  {
+   "type": "file",
+   "oid": "b8ddc8a4c6e74df4a01269ecae2560d01fec599a",
+   "size": 3547,
+   "path": "config.json"
+  },
+  {
+   "type": "file",
+   "oid": "235c804bb26da813b934b854b035d19c6fb6a66a",
+   "size": 8006,
+   "path": "countgdpp.py"
+  },
+  {
+   "type": "file",
+   "oid": "b1864e13e91e60944a78de5b7903228cce165cdb",
+   "size": 854,
+   "path": "datasets/__init__.py"
+  },
+  {
+   "type": "file",
+   "oid": "86debba3b18b49176686cce45bdd8bb8f5f2129e",
+   "size": 24799,
+   "path": "datasets/coco.py"
+  },
+  {
+   "type": "file",
+   "oid": "74bbc0b32b5e4dbe40cddae7ff9add26e3f910f9",
+   "size": 9070,
+   "path": "datasets/coco_eval.py"
+  },
+  {
+   "type": "file",
+   "oid": "b24f615c2faa14b422829e2edad996e2b5b84248",
+   "size": 3723,
+   "path": "datasets/coco_panoptic.py"
+  },
+  {
+   "type": "file",
+   "oid": "32f86a50a8f1daf36135edefd20574e022fe5ff6",
+   "size": 9468,
+   "path": "datasets/cocogrounding_eval.py"
+  },
+  {
+   "type": "file",
+   "oid": "8019ccd7348f87640620c52b7a3f8a1c266859a7",
+   "size": 6251,
+   "path": "datasets/data_util.py"
+  },
+  {
+   "type": "file",
+   "oid": "5655c00ccdbf0b09d51da8dfa3593a2bf9aee527",
+   "size": 1208,
+   "path": "datasets/dataset.py"
+  },
+  {
+   "type": "file",
+   "oid": "c9d977c6eab2e076571a79278640ed7fcbc5ebaf",
+   "size": 10264,
+   "path": "datasets/odvg.py"
+  },
+  {
+   "type": "file",
+   "oid": "9cb4f83409046a5c2a87643ee005e52a440aae74",
+   "size": 1493,
+   "path": "datasets/panoptic_eval.py"
+  },
+  {
+   "type": "file",
+   "oid": "a23d936048e073423dd176f76607e9fc2b35bb48",
+   "size": 5246,
+   "path": "datasets/random_crop.py"
+  },
+  {
+   "type": "file",
+   "oid": "7d9d10bc20e159f59e46912057714c527a08d6cd",
+   "size": 7779,
+   "path": "datasets/sltransform.py"
+  },
+  {
+   "type": "file",
+   "oid": "ee597af70f26380db6de96e03389f7824e3a426c",
+   "size": 10784,
+   "path": "datasets/transforms.py"
+  },
+  {
+   "type": "file",
+   "oid": "e4ac7ac8afde6e7a3d3d9746dbd87d2bde2e6879",
+   "size": 10547,
+   "path": "datasets/transforms_app.py"
+  },
+  {
+   "type": "file",
+   "oid": "42256862608332ad3caa288f5f7475090b166c11",
+   "size": 10216,
+   "path": "datasets/transforms_orig.py"
+  },
+  {
+   "type": "file",
+   "oid": "1ce9d12f308473bff9ccfa1e74e196333480f863",
+   "size": 1124,
+   "path": "example.py"
+  },
+  {
+   "type": "file",
+   "oid": "168f9979a4623806934b0ff1102ac166704e7dec",
+   "size": 71,
+   "path": "groundingdino/util/__init__.py"
+  },
+  {
+   "type": "file",
+   "oid": "781068d294e576954edb4bd07b6e0f30e4e1bcd9",
+   "size": 3905,
+   "path": "groundingdino/util/box_ops.py"
+  },
+  {
+   "type": "file",
+   "oid": "77873bcf4e098c194ef6182b8cbfdc2aa4e3d0ed",
+   "size": 1378,
+   "path": "groundingdino/util/get_tokenlizer.py"
+  },
+  {
+   "type": "file",
+   "oid": "d6e81d89db1c422bbf27e3c160ef0957dfa57223",
+   "size": 8745,
+   "path": "groundingdino/util/inference.py"
+  },
+  {
+   "type": "file",
+   "oid": "18145f54c927abd59b95f3fa6e6da8002bc2ce97",
+   "size": 3303,
+   "path": "groundingdino/util/logger.py"
+  },
+  {
+   "type": "file",
+   "oid": "d64b84ef24bea0c98e76824feb1903f6bfebe7a5",
+   "size": 23348,
+   "path": "groundingdino/util/misc.py"
+  },
+  {
+   "type": "file",
+   "oid": "672e72ed0b68a54c13ade66c9f146d2d542e97c6",
+   "size": 14380,
+   "path": "groundingdino/util/slconfig.py"
+  },
+  {
+   "type": "file",
+   "oid": "72c1f0f7b82cdc931d381feef64fe15815ba657e",
+   "size": 5377,
+   "path": "groundingdino/util/slio.py"
+  },
+  {
+   "type": "file",
+   "oid": "0aedb2e4d61bfbe7571dca9d50053f0fedaa1359",
+   "size": 1567,
+   "path": "groundingdino/util/time_counter.py"
+  },
+  {
+   "type": "file",
+   "oid": "8cf83ae03a7865bc48493be16e8b1b2d53a1b09f",
+   "size": 17828,
+   "path": "groundingdino/util/utils.py"
+  },
+  {
+   "type": "file",
+   "oid": "7a1b7b101e9b73f75f9136bc67f2063c7c1cf1c1",
+   "size": 12047,
+   "path": "groundingdino/util/visualizer.py"
+  },
+  {
+   "type": "file",
+   "oid": "c91bb02f584398f08a28e6b7719e2b99f6e28616",
+   "size": 3489,
+   "path": "groundingdino/util/vl_utils.py"
+  },
+  {
+   "type": "file",
+   "oid": "17bbe4a39002d0305c43bc4135e907d9db1312e8",
+   "size": 33989,
+   "path": "img/336.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "8808f3d8689294941464a27298e2b26f2cb92990",
+   "size": 107655,
+   "lfs": {
+    "oid": "d154e0e1ba2601ee5a426424f1e1f0efb83a84564d1564960e6e13aa63d3c7ea",
+    "size": 107655,
+    "pointerSize": 131
+   },
+   "xetHash": "4ad1f759010771703fca2cb10961aa36a6b942659c5db1e8f9c32fa0f943c235",
+   "path": "img/inference-architecture.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "e0233bc0c7a31873a988cf73d06dfae9f19ced3c",
+   "size": 1466911,
+   "lfs": {
+    "oid": "f911a4f249c4de149a883b65ff77f549d5c848aebf40f1a246c28983983fa140",
+    "size": 1466911,
+    "pointerSize": 132
+   },
+   "xetHash": "dcef7d5c05dee9eb14ccbc7153edb384f97646822d482ee4c90ce9de58fae766",
+   "path": "img/synthetic_blueberry.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "892e0305977385bf54da83bd315780fc21248307",
+   "size": 1377189,
+   "lfs": {
+    "oid": "861339ad69483128a7c50cc356f10d708e50e64d50beb11ae07438f11cc68220",
+    "size": 1377189,
+    "pointerSize": 132
+   },
+   "xetHash": "7dedc2301450959679fc22ac069ecd39fc001c62c8e2efecdf762bee866756f5",
+   "path": "img/synthetic_strawberry.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "ed44234ef25a29aea9318a8037acb06b90ad4372",
+   "size": 424547,
+   "lfs": {
+    "oid": "bfe4ec0216403aa012c534a562dfd03a352b6cf51fff9f0fb531bda8a7753002",
+    "size": 424547,
+    "pointerSize": 131
+   },
+   "xetHash": "c173c681cc78ebf1504717b5cf9577ea4267347eb7b1a90c6cd0104d1006e3c3",
+   "path": "img/teaser.jpg"
+  },
+  {
+   "type": "file",
+   "oid": "1e045381a5916f902e604c01a9ef7078ae5d2a65",
+   "size": 937560192,
+   "lfs": {
+    "oid": "94eabe4e2595dac1e04cc1703641458b13c1c624ce10072ba57dd96b625a41f5",
+    "size": 937560192,
+    "pointerSize": 134
+   },
+   "xetHash": "83956924841808a3116d04675f2b64e36d7e94283cff4535d2b51d3428d62b3e",
+   "path": "model.safetensors"
+  },
+  {
+   "type": "file",
+   "oid": "2af819d61d589cfec2e0ca46612a7456f42b831a",
+   "size": 823,
+   "path": "models/GroundingDINO/__init__.py"
+  },
+  {
+   "type": "file",
+   "oid": "76e4b272b479a26c63d120c818c140870cd8c287",
+   "size": 37,
+   "path": "models/GroundingDINO/backbone/__init__.py"
+  },
+  {
+   "type": "file",
+   "oid": "c8340c723fad8e07e2fc62daaa3912487498814b",
+   "size": 7972,
+   "path": "models/GroundingDINO/backbone/backbone.py"
+  },
+  {
+   "type": "file",
+   "oid": "eac7e896bbe85a670824bfe8ef487d0535d5bd99",
+   "size": 6866,
+   "path": "models/GroundingDINO/backbone/position_encoding.py"
+  },
+  {
+   "type": "file",
+   "oid": "affebbb7356ae2c01e23fa852d7105aab5b3a8f4",
+   "size": 29341,
+   "path": "models/GroundingDINO/backbone/swin_transformer.py"
+  },
+  {
+   "type": "file",
+   "oid": "f0cf9779b270e1aead32845006f8b881fcba37ad",
+   "size": 12242,
+   "path": "models/GroundingDINO/bertwarper.py"
+  },
+  {
+   "type": "file",
+   "oid": "2753b3ddee43c7a9fe28d1824db5d786e7e1ad59",
+   "size": 11825,
+   "path": "models/GroundingDINO/fuse_modules.py"
+  },
+  {
+   "type": "file",
+   "oid": "52c466a15663bf4bebe191c08af2dc4fbbc6fcb6",
+   "size": 46301,
+   "path": "models/GroundingDINO/groundingdino.py"
+  },
+  {
+   "type": "file",
+   "oid": "710c95f0e4d6cbebbd5dcc29c1c72ecec3369586",
+   "size": 48049,
+   "path": "models/GroundingDINO/groundingdino_app.py"
+  },
+  {
+   "type": "file",
+   "oid": "daf43d8f1b92b2821773013dd0a36b8a969833f1",
+   "size": 10987,
+   "path": "models/GroundingDINO/matcher.py"
+  },
+  {
+   "type": "file",
+   "oid": "7d39aedb5072ed9ca7d55774304e7f40aea9a60d",
+   "size": 546,
+   "path": "models/GroundingDINO/mlp_loca.py"
+  },
+  {
+   "type": "file",
+   "oid": "e7c7610ba2f234ef54e79a35977db2fe81350c51",
+   "size": 15612,
+   "path": "models/GroundingDINO/ms_deform_attn.py"
+  },
+  {
+   "type": "file",
+   "oid": "9ca20f8e000c1f134b6d5108fe5ab626292a5519",
+   "size": 940,
+   "path": "models/GroundingDINO/positional_encoding_loca.py"
+  },
+  {
+   "type": "file",
+   "oid": "0fb6a7df3e33579e7126df1f6553f18e671f78b9",
+   "size": 36992,
+   "path": "models/GroundingDINO/transformer.py"
+  },
+  {
+   "type": "file",
+   "oid": "f4096b3665779238b661e8067ccd5342691d0077",
+   "size": 2686,
+   "path": "models/GroundingDINO/transformer_loca.py"
+  },
+  {
+   "type": "file",
+   "oid": "10c0920c1a217af5bb3e1b13077568035ab3b7b5",
+   "size": 4020,
+   "path": "models/GroundingDINO/transformer_vanilla.py"
+  },
+  {
+   "type": "file",
+   "oid": "3c8e4b194290f178b45c68183c4113ebc768df39",
+   "size": 10469,
+   "path": "models/GroundingDINO/utils.py"
+  },
+  {
+   "type": "file",
+   "oid": "8b123bbf7ac35014e68a70c2056f1325389f0ecc",
+   "size": 445,
+   "path": "models/__init__.py"
+  },
+  {
+   "type": "file",
+   "oid": "f438c6e3918a84cc2004b5da9c1d79d18cfb3118",
+   "size": 1757,
+   "path": "models/registry.py"
+  },
+  {
+   "type": "file",
+   "oid": "960df03a1fdcd69a59497739ff91fd125cc0c19c",
+   "size": 177,
+   "path": "requirements.txt"
+  },
+  {
+   "type": "file",
+   "oid": "1fbe0dd05f1caa953cc12136537a76cfda247f1b",
+   "size": 5585,
+   "path": "test_all_prompts.py"
+  },
+  {
+   "type": "file",
+   "oid": "168f9979a4623806934b0ff1102ac166704e7dec",
+   "size": 71,
+   "path": "util/__init__.py"
+  },
+  {
+   "type": "file",
+   "oid": "c0f94a5b5804a5e6a613785249d92f71594f4ab7",
+   "size": 3851,
+   "path": "util/box_loss.py"
+  },
+  {
+   "type": "file",
+   "oid": "99ba6d0f67d536aa77bbf787c5ef19aeb56a50df",
+   "size": 3862,
+   "path": "util/box_ops.py"
+  },
+  {
+   "type": "file",
+   "oid": "52ad2e96e7974593e13ee56cd3eff0d22c59f96d",
+   "size": 1332,
+   "path": "util/coco_id2name.json"
+  },
+  {
+   "type": "file",
+   "oid": "5f96351e74f98557932393904f019df03b2cec9f",
+   "size": 3338,
+   "path": "util/get_param_dicts.py"
+  },
+  {
+   "type": "file",
+   "oid": "77873bcf4e098c194ef6182b8cbfdc2aa4e3d0ed",
+   "size": 1378,
+   "path": "util/get_tokenlizer.py"
+  },
+  {
+   "type": "file",
+   "oid": "99d2fd8ef20b2d1354b3b5d3e6d8b4987e5c8ce2",
+   "size": 2344,
+   "path": "util/logger.py"
+  },
+  {
+   "type": "file",
+   "oid": "4a3d759dea39fe8ad01f04d2bb19842b995f53e3",
+   "size": 21792,
+   "path": "util/misc.py"
+  },
+  {
+   "type": "file",
+   "oid": "af67acd9f7a3ad7ec61908adfa2c67acb734ca08",
+   "size": 4658,
+   "path": "util/plot_utils.py"
+  },
+  {
+   "type": "file",
+   "oid": "8064727596d57ccbe8e9f94dbb0bba9be732812a",
+   "size": 14629,
+   "path": "util/slconfig.py"
+  },
+  {
+   "type": "file",
+   "oid": "8b8f4dad2441b8352ab7311dbf16019515441331",
+   "size": 5402,
+   "path": "util/slio.py"
+  },
+  {
+   "type": "file",
+   "oid": "88a075a848cb634113563b1bcaff6d7c5f6982e2",
+   "size": 393,
+   "path": "util/static_data_path.py"
+  },
+  {
+   "type": "file",
+   "oid": "19dc2e640bb0f19e686a5078d8e4d7db7ddaad96",
+   "size": 1572,
+   "path": "util/time_counter.py"
+  },
+  {
+   "type": "file",
+   "oid": "8852c785f85969fd635e64854499ff731e82da1e",
+   "size": 15621,
+   "path": "util/utils.py"
+  },
+  {
+   "type": "file",
+   "oid": "7fca5785e7bd6b54909edca083e9fa13e6be18a5",
+   "size": 2965,
+   "path": "util/vis_utils.py"
+  },
+  {
+   "type": "file",
+   "oid": "5eb2a28d6593a5767ec6b78ce4cb482af344879b",
+   "size": 4794,
+   "path": "util/visualizer.py"
+  }
+ ]
+}

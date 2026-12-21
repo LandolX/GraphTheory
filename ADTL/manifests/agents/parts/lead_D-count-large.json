@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T10:12:14Z",
+  "root": "/Users/landolx/研究生/课程/GraphsAndApplications/ADTL",
+  "check_only": false,
+  "models": [
+    {
+      "id": "D-count-large",
+      "section": "agents",
+      "group": "D",
+      "domain": "count",
+      "scale": "large",
+      "alias": "Sam",
+      "repo": "MengqiLei/count-anything",
+      "source": "huggingface_mirror",
+      "revision": "951ee711d600af580f83d534967af491728de995",
+      "license": "apache-2.0",
+      "local_dir": "models/agents/D-count/large",
+      "status": "complete",
+      "files_ok": 7,
+      "files_total": 7,
+      "bytes_total": 3624005640,
+      "elapsed_s": 1384.3,
+      "dropped": [],
+      "files": [
+        {
+          "path": "models/agents/D-count/large/.gitattributes",
+          "size_expected": 1903,
+          "sha256_expected": null,
+          "sha256": "59b2489ae8b510bca46c7fab39d3a319db217da32d9d8fc42fbeb1a71164b3b8",
+          "size_actual": 1903,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://hf-mirror.com/MengqiLei/count-anything/resolve/951ee711d600af580f83d534967af491728de995/.gitattributes",
+          "source_revision": "951ee711d600af580f83d534967af491728de995"
+        },
+        {
+          "path": "models/agents/D-count/large/README.md",
+          "size_expected": 12116,
+          "sha256_expected": null,
+          "sha256": "3a1f3e22b3a0898b90c0360a4e0538ab53ec9912bc47a1cb89fb3fab4fd8b5bc",
+          "size_actual": 12116,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://hf-mirror.com/MengqiLei/count-anything/resolve/951ee711d600af580f83d534967af491728de995/README.md",
+          "source_revision": "951ee711d600af580f83d534967af491728de995"
+        },
+        {
+          "path": "models/agents/D-count/large/assets/paper/Count-Anything.pdf",
+          "size_expected": 43395818,
+          "sha256_expected": "9f29856976bb7a7ead3272dda6e4534f3cc69157b2d985646f6c2884c6c22aeb",
+          "sha256": "9f29856976bb7a7ead3272dda6e4534f3cc69157b2d985646f6c2884c6c22aeb",
+          "size_actual": 43395818,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://hf-mirror.com/MengqiLei/count-anything/resolve/951ee711d600af580f83d534967af491728de995/assets/paper/Count-Anything.pdf",
+          "source_revision": "951ee711d600af580f83d534967af491728de995"
+        },
+        {
+          "path": "models/agents/D-count/large/assets/readme/count_anything_poster.jpg",
+          "size_expected": 1818624,
+          "sha256_expected": "3e17997460341f5d2b1675fb91951d4509990394a4ea49c765bbed6e99284ee7",
+          "sha256": "3e17997460341f5d2b1675fb91951d4509990394a4ea49c765bbed6e99284ee7",
+          "size_actual": 1818624,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://hf-mirror.com/MengqiLei/count-anything/resolve/951ee711d600af580f83d534967af491728de995/assets/readme/count_anything_poster.jpg",
+          "source_revision": "951ee711d600af580f83d534967af491728de995"
+        },
+        {
+          "path": "models/agents/D-count/large/assets/readme/count_anything_visualizations.jpg",
+          "size_expected": 12893535,
+          "sha256_expected": "165282db46daad24c60d07e10ae428ae2286a1789073501942393382bb0a24cf",
+          "sha256": "165282db46daad24c60d07e10ae428ae2286a1789073501942393382bb0a24cf",
+          "size_actual": 12893535,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://hf-mirror.com/MengqiLei/count-anything/resolve/951ee711d600af580f83d534967af491728de995/assets/readme/count_anything_visualizations.jpg",
+          "source_revision": "951ee711d600af580f83d534967af491728de995"
+        },
+        {
+          "path": "models/agents/D-count/large/assets/readme/main_results_cloc_table.jpg",
+          "size_expected": 570011,
+          "sha256_expected": "da3bb7bfcdca7d06df1753977b16d7697ad758df671bbf01de114bb7c467023d",
+          "sha256": "da3bb7bfcdca7d06df1753977b16d7697ad758df671bbf01de114bb7c467023d",
+          "size_actual": 570011,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://hf-mirror.com/MengqiLei/count-anything/resolve/951ee711d600af580f83d534967af491728de995/assets/readme/main_results_cloc_table.jpg",
+          "source_revision": "951ee711d600af580f83d534967af491728de995"
+        },
+        {
+          "path": "models/agents/D-count/large/count_anything.pt",
+          "size_expected": 3565313633,
+          "sha256_expected": "2f84be3c3af5508388b732827e725cb6d6c4dd826ffda7f80de234ebd1ef0f92",
+          "sha256": "2f84be3c3af5508388b732827e725cb6d6c4dd826ffda7f80de234ebd1ef0f92",
+          "size_actual": 3565313633,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/MengqiLei/count-anything/resolve/951ee711d600af580f83d534967af491728de995/count_anything.pt",
+          "source_revision": "951ee711d600af580f83d534967af491728de995"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "models_total": 1,
+    "models_complete": 1,
+    "models_failed": [],
+    "files_total": 7,
+    "files_ok": 7,
+    "bytes_total": 3624005640
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T10:05:19Z",
+  "root": "/Users/landolx/研究生/课程/GraphsAndApplications/ADTL",
+  "check_only": false,
+  "models": [
+    {
+      "id": "C-spatial-large",
+      "section": "agents",
+      "group": "C",
+      "domain": "spatial",
+      "scale": "large",
+      "alias": "Mike",
+      "repo": "maelic/relsgg-vitb16",
+      "source": "huggingface_mirror",
+      "revision": "7d3d92880b846e3af900258b0eded9830acc4dda",
+      "license": "other (DINOv3 license)",
+      "local_dir": "models/agents/C-spatial/large",
+      "status": "complete",
+      "files_ok": 12,
+      "files_total": 12,
+      "bytes_total": 566647693,
+      "elapsed_s": 1064.3,
+      "dropped": [],
+      "files": [
+        {
+          "path": "models/agents/C-spatial/large/.gitattributes",
+          "size_expected": 1519,
+          "sha256_expected": null,
+          "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+          "size_actual": 1519,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/.gitattributes",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/README.md",
+          "size_expected": 6499,
+          "sha256_expected": null,
+          "sha256": "1e8d3f44ac5a8aeb07671c9c826c27212bf1f7f694094edc586e3a496960f782",
+          "size_actual": 6499,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/README.md",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/calibration.json",
+          "size_expected": 760,
+          "sha256_expected": null,
+          "sha256": "960f8dcf7ae4103820259605b89233ab7cf89b4b8c750d142ad89944f3d70199",
+          "size_actual": 760,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/calibration.json",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/config.json",
+          "size_expected": 160,
+          "sha256_expected": null,
+          "sha256": "143fa42f132480a435c3f7339588b8629f99ff4b2e19f2447c4bffba3bd878bc",
+          "size_actual": 160,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/config.json",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/model.pth",
+          "size_expected": 499351763,
+          "sha256_expected": "9c27a8054d59477ee1235c9568d6b0a7c3c35ab5d886e2018b9ae8adce3cbb2d",
+          "sha256": "9c27a8054d59477ee1235c9568d6b0a7c3c35ab5d886e2018b9ae8adce3cbb2d",
+          "size_actual": 499351763,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/model.pth",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/predicate_bank.npz",
+          "size_expected": 469236,
+          "sha256_expected": "1e5af30d4278fc8499bee7c08246891c94933d53f6028645eacace1d44e4dd3b",
+          "sha256": "1e5af30d4278fc8499bee7c08246891c94933d53f6028645eacace1d44e4dd3b",
+          "size_actual": 469236,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/predicate_bank.npz",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/predicate_embeddings.npz",
+          "size_expected": 18151247,
+          "sha256_expected": "e85ce8690df07771d0db8139281e4b364fce79423973e7ab2ef41fcffef332f4",
+          "sha256": "e85ce8690df07771d0db8139281e4b364fce79423973e7ab2ef41fcffef332f4",
+          "size_actual": 18151247,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/predicate_embeddings.npz",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/relateanything.json",
+          "size_expected": 1621,
+          "sha256_expected": null,
+          "sha256": "a6fcf8941c8cd5afe562c3e23a702e81f2a87e2315de6045e2df2cca52989292",
+          "size_actual": 1621,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/relateanything.json",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/text_student.pt",
+          "size_expected": 44968057,
+          "sha256_expected": "e0317830b68ea51e6711fc90d4a35954d0528e5bd78a8d5afd966601ce4ed119",
+          "sha256": "e0317830b68ea51e6711fc90d4a35954d0528e5bd78a8d5afd966601ce4ed119",
+          "size_actual": 44968057,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/text_student.pt",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/thresholds.json",
+          "size_expected": 54407,
+          "sha256_expected": null,
+          "sha256": "1308a0cd62f2e6fb743a26fba36c0ef6325f28fd27eb3c172cb832ead4c26722",
+          "size_actual": 54407,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/thresholds.json",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/tokenizer.json",
+          "size_expected": 3642073,
+          "sha256_expected": null,
+          "sha256": "6d9109cc838977f3ca94a379eec36aecc7c807e1785cd729660ca2fc0171fb35",
+          "size_actual": 3642073,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/tokenizer.json",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        },
+        {
+          "path": "models/agents/C-spatial/large/tokenizer_config.json",
+          "size_expected": 351,
+          "sha256_expected": null,
+          "sha256": "5beb842134088c9dd96b796b748bd612bd51b3649736cc465e3f300fb3da8084",
+          "size_actual": 351,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-vitb16/resolve/7d3d92880b846e3af900258b0eded9830acc4dda/tokenizer_config.json",
+          "source_revision": "7d3d92880b846e3af900258b0eded9830acc4dda"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "models_total": 1,
+    "models_complete": 1,
+    "models_failed": [],
+    "files_total": 12,
+    "files_ok": 12,
+    "bytes_total": 566647693
+  }
+}

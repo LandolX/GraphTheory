@@ -1,0 +1,319 @@
+{
+  "goal": "Budgeted Evidence Tree pilot: graph-theoretic exact solver vs restricted topologies / random, then GNN.",
+  "config": {
+    "n_tasks": 1000,
+    "seed": 2,
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "epochs": 50,
+    "hidden": 96,
+    "layers": 3,
+    "batch_size": 32,
+    "eval_every": 1,
+    "device": "cpu",
+    "source_tasks": "datasets/derived/clevr_capability/qa_val_dev.jsonl",
+    "reliability_profile": "exist_measured",
+    "capability_set": "exist"
+  },
+  "test_baselines": {
+    "n": 150,
+    "exact_mean": 0.8553534502344671,
+    "star_opt_mean_infeasible_as_zero": 0.6234744562926304,
+    "chain_opt_mean_infeasible_as_zero": 0.8028402368075377,
+    "random_feasible_mean": 0.8495851951694648,
+    "star_feasible_fraction": 0.7066666666666667,
+    "chain_feasible_fraction": 0.9333333333333333,
+    "exact_minus_star_on_common": 0.0022515452944667316,
+    "exact_minus_chain_on_common": 0.0012231932477703845,
+    "exact_minus_random": 0.005768255065002226
+  },
+  "split": {
+    "train": 700,
+    "val": 150,
+    "test": 150
+  },
+  "gnn": {
+    "config": {
+      "epochs": 50,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 32,
+      "hidden": 96,
+      "layers": 3,
+      "node_pos_weight": 2.0,
+      "edge_pos_weight": 10.0,
+      "listwise_weight": 1.0,
+      "bce_weight": 0.05,
+      "eval_every": 1,
+      "seed": 2
+    },
+    "train_seconds": 127.61440300941467,
+    "val": {
+      "n": 150.0,
+      "feasible": 150.0,
+      "gnn_reliability": 0.8529856638857631,
+      "exact_reliability": 0.8531694443518757,
+      "mean_gap": 0.00018378046611255971
+    },
+    "test": {
+      "n": 150.0,
+      "feasible": 150.0,
+      "gnn_reliability": 0.8551667321986384,
+      "exact_reliability": 0.8553534502344671,
+      "mean_gap": 0.0001867180358285414
+    },
+    "history": [
+      {
+        "epoch": 0,
+        "loss": 1.4286911514827183,
+        "val_reliability": 0.8478737499822453
+      },
+      {
+        "epoch": 1,
+        "loss": 1.289411450794765,
+        "val_reliability": 0.8473079672609927
+      },
+      {
+        "epoch": 2,
+        "loss": 1.2100563859939575,
+        "val_reliability": 0.8477755754435952
+      },
+      {
+        "epoch": 3,
+        "loss": 1.1923882620675224,
+        "val_reliability": 0.8485030074627782
+      },
+      {
+        "epoch": 4,
+        "loss": 1.2060532399586268,
+        "val_reliability": 0.8481865816819022
+      },
+      {
+        "epoch": 5,
+        "loss": 1.156462048462459,
+        "val_reliability": 0.8479124181483215
+      },
+      {
+        "epoch": 6,
+        "loss": 1.2023599590573992,
+        "val_reliability": 0.8479415218229085
+      },
+      {
+        "epoch": 7,
+        "loss": 1.140700466292245,
+        "val_reliability": 0.8486965349987389
+      },
+      {
+        "epoch": 8,
+        "loss": 1.1062386015483312,
+        "val_reliability": 0.8486996336584245
+      },
+      {
+        "epoch": 9,
+        "loss": 1.0567631258283343,
+        "val_reliability": 0.8492928728931658
+      },
+      {
+        "epoch": 10,
+        "loss": 1.0302499382836479,
+        "val_reliability": 0.8499152121500427
+      },
+      {
+        "epoch": 11,
+        "loss": 0.9490613981655666,
+        "val_reliability": 0.8505499547682466
+      },
+      {
+        "epoch": 12,
+        "loss": 0.9631324584143502,
+        "val_reliability": 0.8502099027604721
+      },
+      {
+        "epoch": 13,
+        "loss": 0.8084056939397539,
+        "val_reliability": 0.8517056971489628
+      },
+      {
+        "epoch": 14,
+        "loss": 0.6399418418748039,
+        "val_reliability": 0.8519421172518273
+      },
+      {
+        "epoch": 15,
+        "loss": 0.6887783871378217,
+        "val_reliability": 0.8509674966731381
+      },
+      {
+        "epoch": 16,
+        "loss": 0.8752285718917847,
+        "val_reliability": 0.8492902921062201
+      },
+      {
+        "epoch": 17,
+        "loss": 0.7306024713175637,
+        "val_reliability": 0.8523469580005688
+      },
+      {
+        "epoch": 18,
+        "loss": 0.6130644774436951,
+        "val_reliability": 0.8528739417494838
+      },
+      {
+        "epoch": 19,
+        "loss": 0.6349087592533657,
+        "val_reliability": 0.8503771515557749
+      },
+      {
+        "epoch": 20,
+        "loss": 0.6159102310453143,
+        "val_reliability": 0.852827663654103
+      },
+      {
+        "epoch": 21,
+        "loss": 0.5468450261865343,
+        "val_reliability": 0.852911825441137
+      },
+      {
+        "epoch": 22,
+        "loss": 0.6305767396518163,
+        "val_reliability": 0.8528762795487302
+      },
+      {
+        "epoch": 23,
+        "loss": 0.5836294521604265,
+        "val_reliability": 0.8528075851905963
+      },
+      {
+        "epoch": 24,
+        "loss": 0.6569481180395399,
+        "val_reliability": 0.8527582661910892
+      },
+      {
+        "epoch": 25,
+        "loss": 0.6320175235612052,
+        "val_reliability": 0.8528535320390407
+      },
+      {
+        "epoch": 26,
+        "loss": 0.4937022883551461,
+        "val_reliability": 0.852600788342593
+      },
+      {
+        "epoch": 27,
+        "loss": 0.6948939149720328,
+        "val_reliability": 0.8525984678096753
+      },
+      {
+        "epoch": 28,
+        "loss": 0.5913835092953273,
+        "val_reliability": 0.8525470975933114
+      },
+      {
+        "epoch": 29,
+        "loss": 0.5269452355589186,
+        "val_reliability": 0.8527968127895614
+      },
+      {
+        "epoch": 30,
+        "loss": 0.6331515942301069,
+        "val_reliability": 0.8528977363948906
+      },
+      {
+        "epoch": 31,
+        "loss": 0.49164335216794697,
+        "val_reliability": 0.8529637137905283
+      },
+      {
+        "epoch": 32,
+        "loss": 0.5236359902790615,
+        "val_reliability": 0.8526461208164697
+      },
+      {
+        "epoch": 33,
+        "loss": 0.631957790851593,
+        "val_reliability": 0.8528122699657814
+      },
+      {
+        "epoch": 34,
+        "loss": 0.4985123234135764,
+        "val_reliability": 0.8527401326583667
+      },
+      {
+        "epoch": 35,
+        "loss": 0.5561531722545624,
+        "val_reliability": 0.8529062994163653
+      },
+      {
+        "epoch": 36,
+        "loss": 0.45877198798315866,
+        "val_reliability": 0.8527922901212791
+      },
+      {
+        "epoch": 37,
+        "loss": 0.5073612727437701,
+        "val_reliability": 0.8528761269985875
+      },
+      {
+        "epoch": 38,
+        "loss": 0.4748262916292463,
+        "val_reliability": 0.8527431827782567
+      },
+      {
+        "epoch": 39,
+        "loss": 0.6311741307803562,
+        "val_reliability": 0.85293625586689
+      },
+      {
+        "epoch": 40,
+        "loss": 0.5775257335390364,
+        "val_reliability": 0.8528142314909627
+      },
+      {
+        "epoch": 41,
+        "loss": 0.599725272314889,
+        "val_reliability": 0.8528534809893868
+      },
+      {
+        "epoch": 42,
+        "loss": 0.514297034910747,
+        "val_reliability": 0.8524865291085852
+      },
+      {
+        "epoch": 43,
+        "loss": 0.49839312059538704,
+        "val_reliability": 0.8528906536002107
+      },
+      {
+        "epoch": 44,
+        "loss": 0.40900174515587945,
+        "val_reliability": 0.8529029627399574
+      },
+      {
+        "epoch": 45,
+        "loss": 0.4871442951474871,
+        "val_reliability": 0.8527969784919729
+      },
+      {
+        "epoch": 46,
+        "loss": 0.4346488344669342,
+        "val_reliability": 0.8527949988612573
+      },
+      {
+        "epoch": 47,
+        "loss": 0.4117442505700248,
+        "val_reliability": 0.8528159279794056
+      },
+      {
+        "epoch": 48,
+        "loss": 0.4211826524564198,
+        "val_reliability": 0.8529856638857631
+      },
+      {
+        "epoch": 49,
+        "loss": 0.3970019063779286,
+        "val_reliability": 0.852816084766686
+      }
+    ]
+  },
+  "elapsed_seconds": 130.32399892807007
+}

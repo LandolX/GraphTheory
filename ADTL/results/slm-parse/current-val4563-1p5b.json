@@ -1,0 +1,28 @@
+{
+  "task_id": "val:4563",
+  "question": "There is a tiny block that is both to the right of the red cylinder and behind the yellow cube; what is its color?",
+  "gold_R": [
+    "color",
+    "shape",
+    "spatial"
+  ],
+  "gold_answer": "purple",
+  "model_dir": "models/slm/Qwen2.5-1.5B-Instruct",
+  "prompt_file": "/data/ADTL/configs/slm_task_extraction_prompt_exist.txt",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "raw": "```json\n{\n    \"required_capabilities\": [\"color\", \"spatial\"],\n    \"steps\": [\n        {\"capability\": \"filter_color\", \"op\": \"filter_color\", \"args\": [\"tiny\"]},\n        {\"capability\": \"spatial\", \"op\": \"relate\", \"args\": [\"right_of\", \"the red cylinder\"], },\n        {\"capability\": \"spatial\", \"op\": \"relate\", \"args\": [\"behind\", \"the yellow cube\"]},\n        {\"capability\": \"exist\", \"op\": \"exist\", \"args\": []}\n    ],\n    \"answer_type\": \"color\"\n}\n```",
+  "parsed": null,
+  "validation_errors": [
+    "no JSON object found"
+  ],
+  "contract_valid": false,
+  "raw_required_capabilities": [],
+  "step_capabilities": [],
+  "required_capabilities": [],
+  "r_source": "slm_required",
+  "r_reconciled": false,
+  "answer_type": null,
+  "R_exact_match": false,
+  "elapsed_s": 4.12
+}

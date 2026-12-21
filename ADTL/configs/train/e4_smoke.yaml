@@ -1,0 +1,40 @@
+# E4 控制器 toy 合成环境 CPU 冒烟配置（2026-12-18）
+# 用法：.venv/bin/python scripts/train_controller.py --config configs/train/e4_smoke.yaml
+# 说明：这是 CLI 的默认值配方（脚本 --config 会读取；显式 CLI 参数优先）。
+# toy env 为合成动力学（非 CLEVR/真实权重），只验证代码通路与动作/约束合法性，不是效果结论。
+env: toy
+algo: [random, greedy, search, exhaustive, bc, gnn-greedy, mlp-greedy, reinforce, ppo]
+seed: 0
+episodes: 4
+eval_episodes: 2
+budget: 4
+rounds: 2
+nodes: 4
+required: all4
+hidden: 16
+gnn_layers: 2
+lr: 0.01
+gamma: 1.0
+gae_lambda: 0.95
+clip: 0.2
+ppo_epochs: 1
+batch_episodes: 4
+entropy_coef: 0.01
+value_coef: 0.5
+reward_mode: sum
+baseline: mean
+search_plans: 8
+max_exhaustive_plans: 2000
+bc_episodes: 2
+bc_epochs: 4
+bc_expert: search
+connectivity: required
+reuse: allow
+edge_cost: 0.02
+toy_jitter: 0.02
+toy_transfer_rate: 0.6
+cost_mode: executed
+reward_aggregate: mean
+device: cpu
+output_dir: results/e4-smoke/toy
+run_name: smoke

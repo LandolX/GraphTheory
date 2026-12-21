@@ -1,0 +1,64 @@
+{
+ "source": "modelscope",
+ "repo": "google/vit-base-patch16-224",
+ "requested_revision": "master",
+ "revision": "master",
+ "license": "apache-2.0",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2075,
+   "sha256": "247a3cfc672484dd40bdf07af0f83ee7a4457e9a995dadb47eedc36c630103b6",
+   "revision": "9b2c73e61d132f74c209d0a4583cebd8ce1bca9c"
+  },
+  {
+   "path": "README.md",
+   "size": 5688,
+   "sha256": "edb38cc47675c7320f41d9c9760bb0cc88c5820b482d87e1b5b6b5cc5459938d",
+   "revision": "18ff300e58764ac85f56210acba38925d486c1e0"
+  },
+  {
+   "path": "config.json",
+   "size": 69665,
+   "sha256": "abdf73cc4ce79495a83f32a8c9265daa7a1363f5a3efa4704c88a6e7f45ad19d",
+   "revision": "18ff300e58764ac85f56210acba38925d486c1e0"
+  },
+  {
+   "path": "configuration.json",
+   "size": 78,
+   "sha256": "ae0a5ba12bd0fd0cddd569d1312f77b310e169265e59694718a92242a751767e",
+   "revision": "18ff300e58764ac85f56210acba38925d486c1e0"
+  },
+  {
+   "path": "flax_model.msgpack",
+   "size": 346277993,
+   "sha256": "e0c809a1fe1d79c51c4da8a9ebd6c0923bac317ca469a33c6620977054149471",
+   "revision": "15baaa24af7ed7d4038c14403ddc20935aff66bc"
+  },
+  {
+   "path": "model.safetensors",
+   "size": 346293852,
+   "sha256": "1cea07110a4a47edc51420b2dda6f3b8b58e7256e8f44b4ea6aa9696162ccb5d",
+   "revision": "15baaa24af7ed7d4038c14403ddc20935aff66bc"
+  },
+  {
+   "path": "preprocessor_config.json",
+   "size": 160,
+   "sha256": "90d1ae427c27d2b9dcb01f6a62ba96aa67aac2de1697c59cd212055b5035c4a2",
+   "revision": "18ff300e58764ac85f56210acba38925d486c1e0"
+  },
+  {
+   "path": "pytorch_model.bin",
+   "size": 346351599,
+   "sha256": "5f17067668129d23b52524f90a805e7d9914c276d90a59a13ebe81a09e40ceca",
+   "revision": "15baaa24af7ed7d4038c14403ddc20935aff66bc"
+  },
+  {
+   "path": "tf_model.h5",
+   "size": 346537664,
+   "sha256": "30f9125423060139b80ddae09daa8a1b612eb1eda8fc34a0b58cdfe920cbbc0f",
+   "revision": "15baaa24af7ed7d4038c14403ddc20935aff66bc"
+  }
+ ],
+ "pin_note": "ModelScope resolves per-file commits; each file revision + sha256 in files[] is the immutable pin"
+}

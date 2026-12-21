@@ -1,0 +1,79 @@
+{
+  "runs": [
+    {
+      "run": "seed0",
+      "n_tasks": 1000,
+      "seed": 0,
+      "profile": "exist_measured",
+      "exact": 0.8566796234073791,
+      "star": 0.6688891549459953,
+      "chain": 0.8050064406168057,
+      "random": 0.8504950654577194,
+      "gnn": 0.8564893710494662,
+      "gnn_gap": 0.00019025235791281903,
+      "star_feasible": 0.7666666666666667,
+      "chain_feasible": 0.9333333333333333,
+      "exact_star_common": 0.0031096204698117,
+      "exact_chain_common": 0.00037860246200603273
+    },
+    {
+      "run": "seed1",
+      "n_tasks": 1000,
+      "seed": 1,
+      "profile": "exist_measured",
+      "exact": 0.8578545013460975,
+      "star": 0.7024853276630237,
+      "chain": 0.800155359234321,
+      "random": 0.8514074050683772,
+      "gnn": 0.8576280502884273,
+      "gnn_gap": 0.00022645105767027385,
+      "star_feasible": 0.8,
+      "chain_feasible": 0.9333333333333333,
+      "exact_star_common": 0.0026733044721819347,
+      "exact_chain_common": 0.0009287168277062195
+    },
+    {
+      "run": "seed2",
+      "n_tasks": 1000,
+      "seed": 2,
+      "profile": "exist_measured",
+      "exact": 0.8553534502344671,
+      "star": 0.6234744562926304,
+      "chain": 0.8028402368075377,
+      "random": 0.8495851951694648,
+      "gnn": 0.8551667321986384,
+      "gnn_gap": 0.0001867180358285414,
+      "star_feasible": 0.7066666666666667,
+      "chain_feasible": 0.9333333333333333,
+      "exact_star_common": 0.0022515452944667316,
+      "exact_chain_common": 0.0012231932477703845
+    }
+  ],
+  "groups": [
+    {
+      "profile": "exist_measured",
+      "n_tasks": 1000,
+      "n_runs": 3,
+      "exact_mean": 0.856629191662648,
+      "exact_std": 0.0012512880109728794,
+      "star_mean": 0.6649496463005499,
+      "star_std": 0.03965248094322553,
+      "chain_mean": 0.8026673455528881,
+      "chain_std": 0.002430157645981658,
+      "random_mean": 0.8504958885651872,
+      "random_std": 0.0009111052283095346,
+      "gnn_mean": 0.8564280511788439,
+      "gnn_std": 0.001231804278154754,
+      "gnn_gap_mean": 0.00020114048380387808,
+      "gnn_gap_std": 2.1990718956722625e-05,
+      "star_feasible_mean": 0.7577777777777778,
+      "star_feasible_std": 0.04729732589731728,
+      "chain_feasible_mean": 0.9333333333333332,
+      "chain_feasible_std": 1.3597399555105182e-16,
+      "exact_star_common_mean": 0.0026781567454867883,
+      "exact_star_common_std": 0.0004290581662816748,
+      "exact_chain_common_mean": 0.000843504179160879,
+      "exact_chain_common_std": 0.00042869487453618465
+    }
+  ]
+}

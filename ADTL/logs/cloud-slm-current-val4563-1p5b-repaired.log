@@ -1,0 +1,27 @@
+Warning: Permanently added '[117.50.47.181]:23' (ED25519) to the list of known hosts.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 65/338 [00:00<00:00, 649.60it/s]Loading weights:  47%|████▋     | 160/338 [00:00<00:00, 794.73it/s]Loading weights:  72%|███████▏  | 244/338 [00:00<00:00, 799.44it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 842.34it/s]
+[slm] loaded models/slm/Qwen2.5-1.5B-Instruct on cuda (torch.float16) in 2.6s
+{
+  "task_id": "val:4563",
+  "raw_required_capabilities": [
+    "color",
+    "spatial"
+  ],
+  "step_capabilities": [
+    "color",
+    "shape",
+    "spatial"
+  ],
+  "required_capabilities": [
+    "color",
+    "shape",
+    "spatial"
+  ],
+  "r_source": "slm_steps_union",
+  "r_reconciled": true,
+  "R_exact_match": true,
+  "contract_valid": false,
+  "answer_type": "color"
+}
+[slm] wrote /data/ADTL/results/slm-parse/current-val4563-1p5b-repaired.json

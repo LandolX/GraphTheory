@@ -1,0 +1,53 @@
+# GPU 最终评测（val-test；只能跑一次/只在模型与 main 方法确定后）
+#
+# 前置：
+#   1) `configs/pipeline/gpu_mvp.yaml` 已完成到 Finalize-main-pools（e5-main-seed0 池存在）；
+#   2) 已根据 val-dev/meta-test 结果确定 main 方法（默认预注册 PPO；若按 docs/06 R-02 判据改为
+#      其他方法，必须先重跑 Finalize-main-pools --algo <method> --force 生成对应的 e5-main-seed0）；
+#   3) 没有再用 val-test 做任何调参。
+#
+# 用法：
+#   .venv-train/bin/python scripts/run_pipeline.py --config configs/pipeline/gpu_final.yaml --dry-run
+#   .venv-train/bin/python scripts/run_pipeline.py --config configs/pipeline/gpu_final.yaml
+# 结果：results/e5/final/{main,none}/metrics.json + per_question*；results/e6/analysis/e5-final-{pa,pb}/。
+# 说明：这里只有 oracle R/program 的 val-test 最终主结果；SLM R 的 val-dev 消融在 gpu_mvp.yaml，
+#       val-test 的 SLM R 未在本轮执行（如需，另建条目并记录，不得与主结果混淆）。
+schema_version: 1
+name: adtl-gpu-final
+python: .venv-train/bin/python
+log_dir: logs/pipeline/adtl-gpu-final
+stop_on_error: true
+jobs:
+  - id: Dump-valtest-main-{expert}
+    for_each:
+      expert: [A-color-medium, B-shape-medium, C-spatial-medium, D-count-medium]
+    id_template: "Dump-valtest-main-{expert}"
+    command: "{python} scripts/dump_e5_predictions.py --expert-pool checkpoints/expert_pool/e5-main-seed0/manifest.json --expert {expert} --split val-test --device cuda --output-dir results/e5/predictions-valtest/main/{expert} --final"
+    outputs:
+      - results/e5/predictions-valtest/main/{expert}/image_predictions.jsonl
+      - results/e5/predictions-valtest/main/{expert}/query_predictions.jsonl
+  - id: Dump-valtest-none-{expert}
+    for_each:
+      expert: [A-color-medium, B-shape-medium, C-spatial-medium, D-count-medium]
+    id_template: "Dump-valtest-none-{expert}"
+    command: "{python} scripts/dump_e5_predictions.py --expert-pool checkpoints/expert_pool/e1-seed0/manifest.json --expert {expert} --split val-test --device cuda --output-dir results/e5/predictions-valtest/none/{expert} --final"
+    outputs:
+      - results/e5/predictions-valtest/none/{expert}/image_predictions.jsonl
+  - id: E5-final-main
+    command: "{python} scripts/eval_composite.py --provider expert --predictions-dir results/e5/predictions-valtest/main/A-color-medium results/e5/predictions-valtest/main/B-shape-medium results/e5/predictions-valtest/main/C-spatial-medium results/e5/predictions-valtest/main/D-count-medium --representatives color=A-color-medium,shape=B-shape-medium,spatial=C-spatial-medium,count=D-count-medium --cluster-map color=A-color-medium,shape=B-shape-medium,spatial=C-spatial-medium,count=D-count-medium --count-source head --r-source oracle --seed 0 --dump-per-question --run-label main-valtest --output-dir results/e5/final/main --final --qa-file datasets/derived/clevr_capability/qa_val_test.jsonl"
+    outputs:
+      - results/e5/final/main/metrics.json
+      - results/e5/final/main/per_question.jsonl
+      - results/e5/final/main/per_question_pa.jsonl
+  - id: E5-final-none
+    command: "{python} scripts/eval_composite.py --provider expert --predictions-dir results/e5/predictions-valtest/none/A-color-medium results/e5/predictions-valtest/none/B-shape-medium results/e5/predictions-valtest/none/C-spatial-medium results/e5/predictions-valtest/none/D-count-medium --representatives color=A-color-medium,shape=B-shape-medium,spatial=C-spatial-medium,count=D-count-medium --cluster-map color=A-color-medium,shape=B-shape-medium,spatial=C-spatial-medium,count=D-count-medium --count-source head --r-source oracle --seed 0 --dump-per-question --run-label none-valtest --output-dir results/e5/final/none --final --qa-file datasets/derived/clevr_capability/qa_val_test.jsonl"
+    outputs:
+      - results/e5/final/none/metrics.json
+  - id: Analyze-E5-final-PA
+    command: "{python} scripts/analyze_results.py --results-dir results/e5 --final-mode only --protocol PA --baseline none-valtest::PA --out-dir results/e6/analysis/e5-final-pa --seed 0 --n-bootstrap 10000 --n-permutations 10000"
+    outputs:
+      - results/e6/analysis/e5-final-pa/summary.json
+  - id: Analyze-E5-final-PB
+    command: "{python} scripts/analyze_results.py --results-dir results/e5 --final-mode only --protocol PB --baseline none-valtest::PB --out-dir results/e6/analysis/e5-final-pb --seed 0 --n-bootstrap 10000 --n-permutations 10000"
+    outputs:
+      - results/e6/analysis/e5-final-pb/summary.json

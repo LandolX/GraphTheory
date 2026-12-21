@@ -1,0 +1,124 @@
+{
+  "task_id": "val:4563",
+  "question": "There is a tiny block that is both to the right of the red cylinder and behind the yellow cube; what is its color?",
+  "gold_R": [
+    "color",
+    "shape",
+    "spatial"
+  ],
+  "gold_answer": "purple",
+  "model_dir": "models/slm/Qwen2.5-1.5B-Instruct",
+  "prompt_file": "configs/slm_task_extraction_prompt.md",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "raw": "```json\n{\n  \"required_capabilities\": [\"color\", \"spatial\"],\n  \"steps\": [\n    {\"capability\": \"filter_color\", \"op\": \"filter_color\", \"args\": [\"yellow\"]},\n    {\"capability\": \"filter_shape\", \"op\": \"filter_shape\", \"args\": [\"cylinder\"]},\n    {\"capability\": \"relate\", \"op\": \"relate\", \"args\": [\"to_the_right_of\", \"tiny block\"], \"kwargs\": {\"reference\": \"red cylinder\"}},\n    {\"capability\": \"relate\", \"op\": \"relate\", \"args\": [\"behind\", \"tiny block\"], \"kwargs\": {\"reference\": \"yellow cube\"}},\n    {\"capability\": \"query_color\", \"op\": \"query_color\", \"args\": []}\n  ],\n  \"answer_type\": \"color\"\n}\n```",
+  "parsed": {
+    "required_capabilities": [
+      "color",
+      "spatial"
+    ],
+    "steps": [
+      {
+        "capability": "filter_color",
+        "op": "filter_color",
+        "args": [
+          "yellow"
+        ]
+      },
+      {
+        "capability": "filter_shape",
+        "op": "filter_shape",
+        "args": [
+          "cylinder"
+        ]
+      },
+      {
+        "capability": "relate",
+        "op": "relate",
+        "args": [
+          "to_the_right_of",
+          "tiny block"
+        ],
+        "kwargs": {
+          "reference": "red cylinder"
+        }
+      },
+      {
+        "capability": "relate",
+        "op": "relate",
+        "args": [
+          "behind",
+          "tiny block"
+        ],
+        "kwargs": {
+          "reference": "yellow cube"
+        }
+      },
+      {
+        "capability": "query_color",
+        "op": "query_color",
+        "args": []
+      }
+    ],
+    "answer_type": "color"
+  },
+  "validation_errors": [
+    "step 0 capability invalid",
+    "step 1 capability invalid",
+    "step 2 capability invalid",
+    "step 3 capability invalid",
+    "step 4 capability invalid"
+  ],
+  "contract_valid": false,
+  "raw_required_capabilities": [
+    "color",
+    "spatial"
+  ],
+  "step_capabilities": [
+    "color",
+    "shape",
+    "spatial"
+  ],
+  "step_repairs": [
+    {
+      "step": 0,
+      "raw_capability": "filter_color",
+      "op": "filter_color",
+      "mapped_to": "color"
+    },
+    {
+      "step": 1,
+      "raw_capability": "filter_shape",
+      "op": "filter_shape",
+      "mapped_to": "shape"
+    },
+    {
+      "step": 2,
+      "raw_capability": "relate",
+      "op": "relate",
+      "mapped_to": "spatial"
+    },
+    {
+      "step": 3,
+      "raw_capability": "relate",
+      "op": "relate",
+      "mapped_to": "spatial"
+    },
+    {
+      "step": 4,
+      "raw_capability": "query_color",
+      "op": "query_color",
+      "mapped_to": "color"
+    }
+  ],
+  "required_capabilities": [
+    "color",
+    "shape",
+    "spatial"
+  ],
+  "r_source": "slm_steps_union",
+  "r_reconciled": true,
+  "answer_type": "color",
+  "R_exact_match": true,
+  "elapsed_s": 5.1
+}

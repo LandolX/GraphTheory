@@ -1,0 +1,42 @@
+{
+ "repo": "0-ma/vit-geometric-shapes-base",
+ "revision": "a6216f813b4b43bdf925bbf0371372da0a2cb338",
+ "files": [
+  {
+   "type": "file",
+   "oid": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+   "size": 1519,
+   "path": ".gitattributes"
+  },
+  {
+   "type": "file",
+   "oid": "fcdcb6a945f964bb4d7671333813abfb6b65939a",
+   "size": 1756,
+   "path": "README.md"
+  },
+  {
+   "type": "file",
+   "oid": "cfce7cd4f6cc8f3c66debd07596d3798c99eb79a",
+   "size": 813,
+   "path": "config.json"
+  },
+  {
+   "type": "file",
+   "oid": "00eb28f28de7b454ca76e160362d45e29bed4d05",
+   "size": 343236280,
+   "lfs": {
+    "oid": "93eab12f0411a904b2574f64b0d66d914886e8017e3be49cf6565a1fc960e988",
+    "size": 343236280,
+    "pointerSize": 134
+   },
+   "xetHash": "81b1a0ed058c65ce54cd93862e52b54777ffee4b28327f18cf0365c660650230",
+   "path": "model.safetensors"
+  },
+  {
+   "type": "file",
+   "oid": "70fbc148eb26a06bac351d46fddc0a23037b4ce4",
+   "size": 160,
+   "path": "preprocessor_config.json"
+  }
+ ]
+}

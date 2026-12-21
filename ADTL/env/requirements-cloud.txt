@@ -1,0 +1,14 @@
+# ADTL 云端环境入口（兼容文件；2026-12-17 晚新方案后共有三套 venv 规格）
+#
+# 实际的精确钉版本文件：
+#   env/requirements-cloud-main.txt   -> 旧 main（旧资产/旧 D 基线：CountGD++、libreyolo、count-anything；transformers 4.49.0）
+#   env/requirements-cloud-relsgg.txt -> 旧 relsgg（旧 C 组 3 个完整模型；transformers 5.14.1 + numpy 2.5.1）
+#   env/requirements-cloud-train.txt  -> 【新】train（新 12 节点训练主环境；transformers 5.16.1 + numpy 2.5.1 + peft/trl/SB3）
+# 不能合并进一个 venv：CountGD++ 要求 transformers<4.50；新 C 的 DINOv3 backbone 需要 transformers 5.x。
+#
+# 本文件等价于旧 main（供只认 requirements-cloud.txt 的旧命令使用；新训练请用 train 文件/--target train）：
+-r requirements-cloud-main.txt
+#
+# 推荐入口（旧 --target all 原为 main+relsgg；现为 main+relsgg+train 三个 venv，并做 torch 版本/索引检测）：
+#   bash env/setup_cloud.sh --target train    # 新 12 节点训练环境 .venv-train
+#   bash env/setup_cloud.sh --target all      # main + relsgg + train

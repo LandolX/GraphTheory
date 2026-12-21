@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T10:05:19Z",
+  "root": "/Users/landolx/研究生/课程/GraphsAndApplications/ADTL",
+  "check_only": false,
+  "models": [
+    {
+      "id": "C-spatial-small",
+      "section": "agents",
+      "group": "C",
+      "domain": "spatial",
+      "scale": "small",
+      "alias": "Kevin",
+      "repo": "maelic/relsgg-convnext-tiny",
+      "source": "huggingface_mirror",
+      "revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f",
+      "license": "other (DINOv3 license)",
+      "local_dir": "models/agents/C-spatial/small",
+      "status": "complete",
+      "files_ok": 13,
+      "files_total": 13,
+      "bytes_total": 575025795,
+      "elapsed_s": 942.5,
+      "dropped": [],
+      "files": [
+        {
+          "path": "models/agents/C-spatial/small/.gitattributes",
+          "size_expected": 1519,
+          "sha256_expected": null,
+          "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+          "size_actual": 1519,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/.gitattributes",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/README.md",
+          "size_expected": 6628,
+          "sha256_expected": null,
+          "sha256": "489109914f1b7fc8684b8eef4e1e424b279cb3b28390f2dec68d976167f7fa63",
+          "size_actual": 6628,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/README.md",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/calibration.json",
+          "size_expected": 796,
+          "sha256_expected": null,
+          "sha256": "e5a4fc5b0d81fc30e02414fa84eed26e2ec69cd35e3a74d107b38439cf6c94b2",
+          "size_actual": 796,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/calibration.json",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/config.json",
+          "size_expected": 176,
+          "sha256_expected": null,
+          "sha256": "043ac89d4ea6ffb8723afb11de74b4bf46d14b1a1919142cd2a4ff2e0f3e9d42",
+          "size_actual": 176,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/config.json",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/model.pth",
+          "size_expected": 278638607,
+          "sha256_expected": "fb789c4c475f7f5b57167c3ccadac8adfd5c3c96f796bef85e6a7eaafbf17f49",
+          "sha256": "fb789c4c475f7f5b57167c3ccadac8adfd5c3c96f796bef85e6a7eaafbf17f49",
+          "size_actual": 278638607,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/model.pth",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/predicate_bank.npz",
+          "size_expected": 469176,
+          "sha256_expected": "c7141ea8b706e90e8ce8b505c99570cffc09f6f880f6d6ace870e4dd0682dbc8",
+          "sha256": "c7141ea8b706e90e8ce8b505c99570cffc09f6f880f6d6ace870e4dd0682dbc8",
+          "size_actual": 469176,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/predicate_bank.npz",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/predicate_embeddings.npz",
+          "size_expected": 18151354,
+          "sha256_expected": "314850804925320d76fb7ee3c44d9bbb3aefbd8adf1d3a461b540106164211f3",
+          "sha256": "314850804925320d76fb7ee3c44d9bbb3aefbd8adf1d3a461b540106164211f3",
+          "size_actual": 18151354,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/predicate_embeddings.npz",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/relateanything.json",
+          "size_expected": 1833,
+          "sha256_expected": null,
+          "sha256": "3fc2e05a8366d7af62a34005059f192a6f709b51d9e5f13e826da534b5e4fb04",
+          "size_actual": 1833,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/relateanything.json",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/relateanything.onnx",
+          "size_expected": 229090618,
+          "sha256_expected": "d3ce3d48f38c903b39877221f9d5a54daa9cc192387d7e8937628e98da803371",
+          "sha256": "d3ce3d48f38c903b39877221f9d5a54daa9cc192387d7e8937628e98da803371",
+          "size_actual": 229090618,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/relateanything.onnx",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/text_student.pt",
+          "size_expected": 44968057,
+          "sha256_expected": "e0317830b68ea51e6711fc90d4a35954d0528e5bd78a8d5afd966601ce4ed119",
+          "sha256": "e0317830b68ea51e6711fc90d4a35954d0528e5bd78a8d5afd966601ce4ed119",
+          "size_actual": 44968057,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/text_student.pt",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/thresholds.json",
+          "size_expected": 54607,
+          "sha256_expected": null,
+          "sha256": "3f90f4d098973ff50506cd33b589079e7227e49ebc6ddd30f71da5fd30dfdd5e",
+          "size_actual": 54607,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/thresholds.json",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/tokenizer.json",
+          "size_expected": 3642073,
+          "sha256_expected": null,
+          "sha256": "6d9109cc838977f3ca94a379eec36aecc7c807e1785cd729660ca2fc0171fb35",
+          "size_actual": 3642073,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/tokenizer.json",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        },
+        {
+          "path": "models/agents/C-spatial/small/tokenizer_config.json",
+          "size_expected": 351,
+          "sha256_expected": null,
+          "sha256": "5beb842134088c9dd96b796b748bd612bd51b3649736cc465e3f300fb3da8084",
+          "size_actual": 351,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://hf-mirror.com/maelic/relsgg-convnext-tiny/resolve/a032a3b40a5602aee7f25390544c74ae621dfe5f/tokenizer_config.json",
+          "source_revision": "a032a3b40a5602aee7f25390544c74ae621dfe5f"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "models_total": 1,
+    "models_complete": 1,
+    "models_failed": [],
+    "files_total": 13,
+    "files_ok": 13,
+    "bytes_total": 575025795
+  }
+}

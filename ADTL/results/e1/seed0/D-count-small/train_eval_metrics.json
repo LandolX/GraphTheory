@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-18T18:55:12Z",
+  "phase": "E1_train_time_eval",
+  "checkpoint": "checkpoints/e1/seed0/D-count-small/model.pt",
+  "node": "D-count-small",
+  "native_capability": "count",
+  "mock_backbone": false,
+  "device": "cuda",
+  "partition": "val-dev",
+  "limit": 2048,
+  "result": {
+    "capability": "count",
+    "partition": "val-dev",
+    "n": 149,
+    "limit": 2048,
+    "batch_size": 64,
+    "n_batches": 3,
+    "seconds": 1.198,
+    "metrics": {
+      "count": {
+        "n": 88,
+        "accuracy": 0.625,
+        "mae": 0.6363636363636364,
+        "rmse": 1.177439440635329,
+        "per_class": {
+          "0": {
+            "support": 2,
+            "exact": 1,
+            "mae": 0.5
+          },
+          "1": {
+            "support": 19,
+            "exact": 18,
+            "mae": 0.05263157894736842
+          },
+          "2": {
+            "support": 19,
+            "exact": 11,
+            "mae": 0.5263157894736842
+          },
+          "3": {
+            "support": 22,
+            "exact": 14,
+            "mae": 0.6363636363636364
+          },
+          "4": {
+            "support": 8,
+            "exact": 3,
+            "mae": 1.0
+          },
+          "5": {
+            "support": 11,
+            "exact": 5,
+            "mae": 1.4545454545454546
+          },
+          "6": {
+            "support": 1,
+            "exact": 1,
+            "mae": 0.0
+          },
+          "7": {
+            "support": 2,
+            "exact": 1,
+            "mae": 1.5
+          },
+          "8": {
+            "support": 2,
+            "exact": 0,
+            "mae": 1.0
+          },
+          "9": {
+            "support": 1,
+            "exact": 0,
+            "mae": 1.0
+          },
+          "10": {
+            "support": 1,
+            "exact": 1,
+            "mae": 0.0
+          }
+        }
+      },
+      "exist": {
+        "n": 61,
+        "accuracy": 0.9016393442622951,
+        "macro_f1": 0.8910714285714285,
+        "macro_f1_all": 0.8910714285714285,
+        "macro_f1_definition": "mean over classes with support>0 in y_true",
+        "per_class": {
+          "no": {
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "f1": 0.8571428571428572,
+            "support": 20,
+            "pred_count": 22
+          },
+          "yes": {
+            "precision": 0.9487179487179487,
+            "recall": 0.9024390243902439,
+            "f1": 0.9249999999999999,
+            "support": 41,
+            "pred_count": 39
+          }
+        },
+        "confusion_matrix": [
+          [
+            18,
+            2
+          ],
+          [
+            4,
+            37
+          ]
+        ],
+        "class_names": [
+          "no",
+          "yes"
+        ]
+      },
+      "n_count": 88,
+      "n_exist": 61
+    },
+    "predictions_dumped": null
+  },
+  "env": {
+    "torch": "2.13.0+cu129",
+    "torchvision": "0.28.0+cu129",
+    "transformers": "5.16.1",
+    "timm": "1.0.32",
+    "numpy": "2.5.1",
+    "python": "3.12.16",
+    "cuda_available": true,
+    "device": "cuda",
+    "cuda_device": "NVIDIA GeForce RTX 4090",
+    "cuda_version": "12.9"
+  },
+  "versions": {
+    "adtl": "0.1.0",
+    "pipeline": "E1/E2 minimal closed loop",
+    "schema_version": 1
+  }
+}

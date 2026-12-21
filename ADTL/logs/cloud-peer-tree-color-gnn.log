@@ -1,0 +1,14 @@
+Warning: Permanently added '[117.50.47.181]:23' (ED25519) to the list of known hosts.
+[color-gnn] color-root specs excluding holdout: 4341
+[color-gnn] split train=700 val=150 test=150
+epoch   1 loss=1.0801 val_rel=0.9065
+epoch  10 loss=0.4500 val_rel=0.9263
+epoch  20 loss=0.2667 val_rel=0.9270
+epoch  30 loss=0.1960 val_rel=0.9288
+epoch  40 loss=0.1833 val_rel=0.9285
+epoch  50 loss=0.1625 val_rel=0.9287
+[color-gnn] val: {"n": 150.0, "feasible": 150.0, "gnn_reliability": 0.9288452614956832, "exact_reliability": 0.9289282166996221, "mean_gap": 8.2955203938615e-05}
+[color-gnn] test: {"n": 150.0, "feasible": 150.0, "gnn_reliability": 0.9319399735999222, "exact_reliability": 0.9321593397950729, "mean_gap": 0.00021936619515058837}
+[color-gnn] holdout gnn: {"reliability": 0.9488349808770117, "cost": 7.1459333761849955, "selected": ["color-small", "shape-small", "spatial-medium"], "edges": [["color-small", "spatial-medium"], ["spatial-medium", "shape-small"]]}
+[color-gnn] holdout exact: {"reliability": 0.9488349808770117, "cost": 7.1459333761849955, "selected": ["color-small", "shape-small", "spatial-medium"], "edges": [["color-small", "spatial-medium"], ["spatial-medium", "shape-small"]]}
+[color-gnn] wrote results/peer-tree-color-gnn/seed0

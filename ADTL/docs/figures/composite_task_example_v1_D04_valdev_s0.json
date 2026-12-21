@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-19T10:03:30+00:00",
+  "figure": "docs/figures/composite_task_example_v1_D04_valdev_s0.png",
+  "figure_sha256": "5d788b621a2d6391581b1b0222a23ca3f6321e8e87b40d28aa4f698c9999b48a",
+  "setting": "v1 single-target, plan D04, val-dev s0, seed 0 (development run)",
+  "solver": "one target D-count-large using its own four heads",
+  "checkpoint": "temp_work/v1-gpu-gate/e5-target-D04-valdev-s0/target/D-count-large/model.pt",
+  "checkpoint_sha256": "f01fe59d175e87fbaf9be7f3ef678a2f1f04b65f340ca7f3cb786f3c8708cb96",
+  "qa_id": "val:3",
+  "image_index": 0,
+  "question": "There is a small gray block; are there any spheres to the left of it?",
+  "required_capabilities": [
+    "color",
+    "shape",
+    "spatial",
+    "count"
+  ],
+  "predicted_answer": "yes",
+  "gold_answer": "yes",
+  "correct": true,
+  "set_mode_answer": "yes",
+  "answer_source": "D query head (head mode); set-mode trace is diagnostic only",
+  "object_predictions": [
+    {
+      "id": 0,
+      "pred_color": "brown",
+      "pred_shape": "cylinder",
+      "size_oracle": "large",
+      "used_in_trace": false
+    },
+    {
+      "id": 1,
+      "pred_color": "yellow",
+      "pred_shape": "cube",
+      "size_oracle": "large",
+      "used_in_trace": false
+    },
+    {
+      "id": 2,
+      "pred_color": "green",
+      "pred_shape": "cylinder",
+      "size_oracle": "small",
+      "used_in_trace": false
+    },
+    {
+      "id": 3,
+      "pred_color": "purple",
+      "pred_shape": "sphere",
+      "size_oracle": "large",
+      "used_in_trace": true
+    },
+    {
+      "id": 4,
+      "pred_color": "gray",
+      "pred_shape": "cube",
+      "size_oracle": "small",
+      "used_in_trace": true
+    }
+  ],
+  "trace": {
+    "pre_filters": [
+      "small",
+      "gray",
+      "cube"
+    ],
+    "unique_object": 4,
+    "relation": "left",
+    "relate_set": [
+      1,
+      2,
+      3
+    ],
+    "post_filters": [
+      "sphere"
+    ],
+    "final_set": [
+      3
+    ],
+    "head_answer": "yes",
+    "set_answer": "yes"
+  },
+  "target_q": {
+    "initial": {
+      "color": 0.03125,
+      "shape": 0.3125,
+      "spatial": 0.4140625,
+      "count": 0.8125
+    },
+    "final": {
+      "color": 0.8125,
+      "shape": 1.0,
+      "spatial": 0.625,
+      "count": 0.8125
+    }
+  },
+  "local_environment_note": "Local .venv has transformers 4.49.0; the target checkpoint uses transformers 5.16.1 ViT state-dict names. Local one-question inference remapped ViT keys and left zero-init head-scope adapters at identity; val:3 image/query predictions match the cloud full-run dump.",
+  "full_val_dev_metrics": {
+    "exact_match": 0.37253565691476415,
+    "n_total": 41086,
+    "smoke": false,
+    "result_kind": "model_result",
+    "path": "/Users/landolx/研究生/课程/GraphsAndApplications/ADTL/temp_work/v1-gpu-gate/e5_quick_fetched/temp_work/v1-gpu-gate/e5-target-D04-valdev-s0/e5_eval_full/metrics.json"
+  },
+  "sources": {
+    "temp_work/v1-gpu-gate/vis_v1/qa_val_dev.jsonl": "e1e7cceb1e147320e258a7a5badaa24d4112911b57cb31b4409a16f7bf66233b",
+    "datasets/derived/clevr_capability/derived_boxes.jsonl": "c1428542bd5c82b9bfd84c28a4d9a729573fb464e501e16526c0d20a35b93c14",
+    "temp_work/v1-gpu-gate/vis_v1/dump/image_predictions.jsonl": "4c90e24b93015cde8ecb45ca7821e44d4a1d9b56ca2921cc1f680181dd123bc2",
+    "temp_work/v1-gpu-gate/vis_v1/dump/query_predictions.jsonl": "6c7f5adaa91d668e1a7b1899aa9c5988f4f016aa2b9eb2d05e405412ddd43f34",
+    "temp_work/v1-gpu-gate/vis_v1/eval/per_question.jsonl": "892d8ad16ab170e2bf1151f794a5f76b4460c9c2a48f767d735f01c6fa38216c",
+    "temp_work/v1-gpu-gate/e5-target-D04-valdev-s0/target/D-count-large/meta.json": "3333bb2d915e677574bfb6aca02cb2bcb3b5aef2eb70d03ebdfbf3b3bacac29a"
+  },
+  "caveat": "Selected illustrative example from a local one-question E5 run using the D04 val-dev s0 target checkpoint (state partition = val-dev, E5 = val-dev; development only). Not a random sample or performance estimate; full-run metric is shown for context only. No val-test data read."
+}

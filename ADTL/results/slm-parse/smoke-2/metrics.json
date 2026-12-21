@@ -1,0 +1,51 @@
+{
+  "model_dir": "/Users/landolx/研究生/课程/GraphsAndApplications/ADTL/models/slm/Qwen2.5-0.5B-Instruct",
+  "input": "datasets/derived/clevr_capability/qa_val_dev.jsonl",
+  "out": "results/slm-parse/smoke-2/parse.jsonl",
+  "prompt_file": "configs/slm_task_extraction_prompt.md",
+  "note": "SLM v0 parse cache; metrics compare required_capabilities with CLEVR oracle R; not a final model evaluation.",
+  "metrics": {
+    "n": 2,
+    "json_parse_rate": 1.0,
+    "contract_valid_rate": 0.0,
+    "capability_exact_match": 0.0,
+    "capability_micro_precision": 1.0,
+    "capability_micro_recall": 0.6,
+    "capability_micro_f1": 0.75,
+    "per_capability": {
+      "color": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "shape": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "spatial": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "count": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      }
+    },
+    "note": "oracle R is the CLEVR program capability set; json_parse_rate = a JSON object was extracted; contract_valid_rate = parsed + v0 schema-valid; capability_exact_match is conservative (requires schema validity)"
+  }
+}

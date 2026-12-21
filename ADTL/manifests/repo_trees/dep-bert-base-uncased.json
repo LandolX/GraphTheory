@@ -1,0 +1,180 @@
+{
+ "repo": "bert-base-uncased",
+ "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+ "files": [
+  {
+   "type": "directory",
+   "oid": "fe23aa0e428c9dc5195f16374d2b3d3dca64a901",
+   "size": 0,
+   "path": "coreml"
+  },
+  {
+   "type": "directory",
+   "oid": "f2fc38bea01c8a48c2c4d5f3941e35562a8b3ee5",
+   "size": 0,
+   "path": "coreml/fill-mask"
+  },
+  {
+   "type": "directory",
+   "oid": "dc400b5d53726ec4912a77a961b6c36b3c0ab030",
+   "size": 0,
+   "path": "coreml/fill-mask/float32_model.mlpackage"
+  },
+  {
+   "type": "directory",
+   "oid": "5c510bab25b8829a74a5314b871c63b12a2abca3",
+   "size": 0,
+   "path": "coreml/fill-mask/float32_model.mlpackage/Data"
+  },
+  {
+   "type": "directory",
+   "oid": "2db44799aecfc24f6b5c6f5b4943766da5bcbe4f",
+   "size": 0,
+   "path": "coreml/fill-mask/float32_model.mlpackage/Data/com.apple.CoreML"
+  },
+  {
+   "type": "directory",
+   "oid": "94af24044e0f1337edbadc03423090dfb4d8698a",
+   "size": 0,
+   "path": "coreml/fill-mask/float32_model.mlpackage/Data/com.apple.CoreML/weights"
+  },
+  {
+   "type": "file",
+   "oid": "505a7adf8be9e5fdf06aabbfbe9046e6c811f91b",
+   "size": 491,
+   "path": ".gitattributes"
+  },
+  {
+   "type": "file",
+   "oid": "f49a4e16e68b128803cc2dcea614603632b04eac",
+   "size": 11356,
+   "path": "LICENSE"
+  },
+  {
+   "type": "file",
+   "oid": "40a2aaca31dd005eb5f6ffad07b5ffed0a31d1f6",
+   "size": 10517,
+   "path": "README.md"
+  },
+  {
+   "type": "file",
+   "oid": "45a2321a7ecfdaaf60a6c1fd7f5463994cc8907d",
+   "size": 570,
+   "path": "config.json"
+  },
+  {
+   "type": "file",
+   "oid": "bd3e35c1681371542bd98f96b299be1832d89dbf",
+   "size": 164911,
+   "path": "coreml/fill-mask/float32_model.mlpackage/Data/com.apple.CoreML/model.mlmodel"
+  },
+  {
+   "type": "file",
+   "oid": "a886295655f51659368757f79135fb2ffa664141",
+   "size": 531833856,
+   "lfs": {
+    "oid": "c0c9f4914b4f0053785e96b8583cd59cda63c2f1b6e95a03970d772bf097e289",
+    "size": 531833856,
+    "pointerSize": 134
+   },
+   "xetHash": "41374f70cb769858ef7d34f6bb9cd2e16d0a5ef277e72cf4539e609cd19203eb",
+   "path": "coreml/fill-mask/float32_model.mlpackage/Data/com.apple.CoreML/weights/weight.bin"
+  },
+  {
+   "type": "file",
+   "oid": "c1c37cd58b9eb000ddbb7ca90f04b893a33e50c8",
+   "size": 617,
+   "path": "coreml/fill-mask/float32_model.mlpackage/Manifest.json"
+  },
+  {
+   "type": "file",
+   "oid": "5dfe9adac0748dcecbb14ab068f6a9406d7348da",
+   "size": 438064459,
+   "lfs": {
+    "oid": "ea201fabe466ef7182f1f687fb5be4b62a73d3a78883f11264ff7f682cdb54bf",
+    "size": 438064459,
+    "pointerSize": 134
+   },
+   "xetHash": "511491cd4e93146c5df6f80dcc8e537c085e73f211fb26fbaeb6b5a09e079730",
+   "path": "flax_model.msgpack"
+  },
+  {
+   "type": "file",
+   "oid": "8d99a124dfd90bd9deb433ce0fea34e9b260ec43",
+   "size": 532091246,
+   "lfs": {
+    "oid": "44d7a2896d341c51fb1eba89aea3a590e6af0ce33e25481136f7eeecb62e5f7f",
+    "size": 532091246,
+    "pointerSize": 134
+   },
+   "xetHash": "74caf0e913848a3a692699b0ff37742798a24c1f7d9c8421108f1c5368bd26dd",
+   "path": "model.onnx"
+  },
+  {
+   "type": "file",
+   "oid": "a090ee7d80c0e00eca57c5aaaa54d136d58c5218",
+   "size": 440449768,
+   "lfs": {
+    "oid": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+    "size": 440449768,
+    "pointerSize": 134
+   },
+   "xetHash": "44172b48ce7a9d951000a9d76ae331b155df32c9fd4e93239a233d720f471725",
+   "path": "model.safetensors"
+  },
+  {
+   "type": "file",
+   "oid": "ba5d19791be1dd7992e33bd61f20207b0f7f50a5",
+   "size": 440473133,
+   "lfs": {
+    "oid": "097417381d6c7230bd9e3557456d726de6e83245ec8b24f529f60198a67b203a",
+    "size": 440473133,
+    "pointerSize": 134
+   },
+   "xetHash": "2d8408d3a894d02517d04956e2f7546ff08362594072f3527ce144b5212a3296",
+   "path": "pytorch_model.bin"
+  },
+  {
+   "type": "file",
+   "oid": "b0e67f4070874a51359949d8efcb2e36c9926d18",
+   "size": 534240408,
+   "lfs": {
+    "oid": "afd9aa425fd45c5655d3d43a0d041f9b76729bf475d6c017a0e9304a38f89972",
+    "size": 534240408,
+    "pointerSize": 134
+   },
+   "xetHash": "33ffdfe1fe90b9aaa2e79168c0141c72645c865bf1990b7a0975929862c34b45",
+   "path": "rust_model.ot"
+  },
+  {
+   "type": "file",
+   "oid": "9eb98c817f04b051b3bcca591bcd4e03cec88018",
+   "size": 536063208,
+   "lfs": {
+    "oid": "a7a17d6d844b5de815ccab5f42cad6d24496db3850a2a43d8258221018ce87d2",
+    "size": 536063208,
+    "pointerSize": 134
+   },
+   "xetHash": "879c5715c18a0b7f051dd33f70f0a5c8dd1522e0a43f6f75520f16167f29279b",
+   "path": "tf_model.h5"
+  },
+  {
+   "type": "file",
+   "oid": "949a6f013d67eb8a5b4b5b46026217b888021b88",
+   "size": 466062,
+   "path": "tokenizer.json"
+  },
+  {
+   "type": "file",
+   "oid": "e5c73d8a50df1f56fb5b0b8002d7cf4010afdccb",
+   "size": 48,
+   "path": "tokenizer_config.json"
+  },
+  {
+   "type": "file",
+   "oid": "fb140275c155a9c7c5a3b3e0e77a9e839594a938",
+   "size": 231508,
+   "path": "vocab.txt"
+  }
+ ]
+}

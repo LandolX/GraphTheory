@@ -1,0 +1,36 @@
+# E4 接 E3 真实 TopologyEnv 的极小 CPU 冒烟（2026-12-18）
+# 用法：.venv/bin/python scripts/train_controller.py --config configs/train/e4_topology_smoke.yaml
+# 说明：
+#  - 当前 expert pool 只有 e3-smoke-4（4 个 small 节点；C-spatial-small 为 mock 权重），
+#    因此这里显式 --node-ids 用该 pool 的 4 个节点；Lead 约定的默认 S=4 medium reps
+#    (A-color-medium,B-shape-medium,C-spatial-medium,D-count-medium) 需要对应 medium pool，
+#    当前没有该 pool（不伪造）。
+#  - 训练/验证样本全部来自 meta-train 内部图像区间：[46024,60000) state；[60000,70000) final；
+#    不读 val-dev/val-test。
+#  - support_k=0（纯 probe KD，无 support K-shot）；probe_limit/kd_steps 极小以控制 CPU 时间。
+#  - 1 eval episode、B=3、T=2；仅验证 E4↔E3 接口（reset/legal_actions/step/final_evaluate/state）
+#    与 plan 导出；不是性能结果，无 GPU。
+env: topology
+algo: [random, search]
+expert_pool: checkpoints/expert_pool/e3-smoke-4/manifest.json
+node_ids: A-color-small,B-shape-small,C-spatial-small,D-count-small
+seed: 0
+eval_episodes: 1
+budget: 3
+rounds: 2
+required: all4
+search_plans: 3
+reward_mode: sum
+connectivity: required
+reuse: allow
+support_k: 0
+probe_limit: 2
+kd_steps: 1
+state_limit: 2
+final_limit: 2
+train_image_range: "46024,60000"
+eval_image_range: "60000,70000"
+device: cpu
+output_dir: results/e4-smoke/topology
+run_name: smoke
+export_plan: results/e4-smoke/topology/plan.json

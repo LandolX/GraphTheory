@@ -1,0 +1,98 @@
+{
+  "goal": "Budgeted Evidence Tree pilot: graph-theoretic exact solver vs restricted topologies / random, then GNN.",
+  "config": {
+    "n_tasks": 10000,
+    "seed": 5,
+    "train_frac": 0.8,
+    "val_frac": 0.1,
+    "epochs": 30,
+    "hidden": 96,
+    "layers": 3,
+    "batch_size": 32,
+    "eval_every": 5,
+    "device": "cuda",
+    "source_tasks": "datasets/derived/clevr_capability/qa_val_dev.jsonl",
+    "reliability_profile": "controlled"
+  },
+  "test_baselines": {
+    "n": 1000,
+    "exact_mean": 0.5537169507353235,
+    "star_opt_mean_infeasible_as_zero": 0.4436010690391794,
+    "chain_opt_mean_infeasible_as_zero": 0.5252954223510262,
+    "random_feasible_mean": 0.5237197994374123,
+    "star_feasible_fraction": 0.784,
+    "chain_feasible_fraction": 0.946,
+    "exact_minus_star_on_common": 0.015231818397524402,
+    "exact_minus_chain_on_common": 0.005427120073763226,
+    "exact_minus_random": 0.02999715129791114
+  },
+  "split": {
+    "train": 8000,
+    "val": 1000,
+    "test": 1000
+  },
+  "gnn": {
+    "config": {
+      "epochs": 30,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 32,
+      "hidden": 96,
+      "layers": 3,
+      "node_pos_weight": 2.0,
+      "edge_pos_weight": 10.0,
+      "listwise_weight": 1.0,
+      "bce_weight": 0.05,
+      "eval_every": 5,
+      "seed": 5
+    },
+    "train_seconds": 255.9182412624359,
+    "val": {
+      "n": 1000.0,
+      "feasible": 1000.0,
+      "gnn_reliability": 0.5664565346008087,
+      "exact_reliability": 0.5665705369599334,
+      "mean_gap": 0.000114002359124604
+    },
+    "test": {
+      "n": 1000.0,
+      "feasible": 1000.0,
+      "gnn_reliability": 0.5535770279007145,
+      "exact_reliability": 0.5537169507353235,
+      "mean_gap": 0.00013992283460893647
+    },
+    "history": [
+      {
+        "epoch": 4,
+        "loss": 0.2826381276249886,
+        "val_reliability": 0.5663701601244213
+      },
+      {
+        "epoch": 9,
+        "loss": 0.25452967143058775,
+        "val_reliability": 0.5664565346008087
+      },
+      {
+        "epoch": 14,
+        "loss": 0.23753772047162056,
+        "val_reliability": 0.5661925059208696
+      },
+      {
+        "epoch": 19,
+        "loss": 0.22336418601870536,
+        "val_reliability": 0.5664171926709565
+      },
+      {
+        "epoch": 24,
+        "loss": 0.22457846939563753,
+        "val_reliability": 0.5663757574575353
+      },
+      {
+        "epoch": 29,
+        "loss": 0.21557465070486068,
+        "val_reliability": 0.5663856271677951
+      }
+    ]
+  },
+  "elapsed_seconds": 259.7492461204529
+}

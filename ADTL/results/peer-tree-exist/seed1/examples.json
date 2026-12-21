@@ -1,0 +1,423 @@
+[
+  {
+    "task_id": "val:48436#850",
+    "required": [
+      "color",
+      "shape",
+      "exist"
+    ],
+    "root_capability": "exist",
+    "budget": 5.622787146101521,
+    "p": [
+      0.9999,
+      0.9841419313059243,
+      0.9999,
+      0.9999,
+      0.9894956571499884,
+      0.9884838753350922,
+      0.9999,
+      0.9511598396665335,
+      0.988793559674303,
+      0.902,
+      0.902,
+      0.902
+    ],
+    "node_cost": [
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "exact": {
+      "reliability": 0.9018196090200001,
+      "cost": 5.599257980210119,
+      "selected": [
+        "color-small",
+        "shape-small",
+        "exist-small"
+      ],
+      "edges": [
+        [
+          "exist-small",
+          "color-small"
+        ],
+        [
+          "exist-small",
+          "shape-small"
+        ]
+      ],
+      "is_star": true,
+      "is_chain": false
+    },
+    "star_opt": {
+      "reliability": 0.9018196090200001,
+      "cost": 5.599257980210119
+    },
+    "chain_opt": null,
+    "gnn": {
+      "reliability": 0.9018196090200001,
+      "cost": 5.599257980210119,
+      "selected": [
+        "color-small",
+        "shape-small",
+        "exist-small"
+      ],
+      "edges": [
+        [
+          "exist-small",
+          "color-small"
+        ],
+        [
+          "exist-small",
+          "shape-small"
+        ]
+      ]
+    }
+  },
+  {
+    "task_id": "val:43880#851",
+    "required": [
+      "color",
+      "shape",
+      "exist"
+    ],
+    "root_capability": "exist",
+    "budget": 7.436736214479169,
+    "p": [
+      0.9999,
+      0.9999,
+      0.9533503356862445,
+      0.9999,
+      0.9999,
+      0.9995401440069062,
+      0.9998697788288723,
+      0.9999,
+      0.9913151452838103,
+      0.902,
+      0.902,
+      0.902
+    ],
+    "node_cost": [
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "exact": {
+      "reliability": 0.9018196090200001,
+      "cost": 5.546933763976137,
+      "selected": [
+        "color-small",
+        "shape-small",
+        "exist-small"
+      ],
+      "edges": [
+        [
+          "exist-small",
+          "color-small"
+        ],
+        [
+          "color-small",
+          "shape-small"
+        ]
+      ],
+      "is_star": false,
+      "is_chain": true
+    },
+    "star_opt": {
+      "reliability": 0.9018196090200001,
+      "cost": 6.129520638628802
+    },
+    "chain_opt": {
+      "reliability": 0.9018196090200001,
+      "cost": 5.546933763976137
+    },
+    "gnn": {
+      "reliability": 0.9018196090200001,
+      "cost": 5.546933763976137,
+      "selected": [
+        "color-small",
+        "shape-small",
+        "exist-small"
+      ],
+      "edges": [
+        [
+          "exist-small",
+          "color-small"
+        ],
+        [
+          "color-small",
+          "shape-small"
+        ]
+      ]
+    }
+  },
+  {
+    "task_id": "val:23792#852",
+    "required": [
+      "color",
+      "shape",
+      "exist"
+    ],
+    "root_capability": "exist",
+    "budget": 7.693598036634318,
+    "p": [
+      0.9999,
+      0.9716118562865295,
+      0.9794374084202698,
+      0.9999,
+      0.9999,
+      0.9928006446922006,
+      0.9999,
+      0.9769047794033349,
+      0.9999,
+      0.902,
+      0.902,
+      0.902
+    ],
+    "node_cost": [
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "exact": {
+      "reliability": 0.9018196090200001,
+      "cost": 7.485090245409488,
+      "selected": [
+        "color-small",
+        "shape-small",
+        "exist-small"
+      ],
+      "edges": [
+        [
+          "exist-small",
+          "color-small"
+        ],
+        [
+          "color-small",
+          "shape-small"
+        ]
+      ],
+      "is_star": false,
+      "is_chain": true
+    },
+    "star_opt": null,
+    "chain_opt": {
+      "reliability": 0.9018196090200001,
+      "cost": 7.485090245409488
+    },
+    "gnn": {
+      "reliability": 0.9018196090200001,
+      "cost": 7.485090245409488,
+      "selected": [
+        "color-small",
+        "shape-small",
+        "exist-small"
+      ],
+      "edges": [
+        [
+          "exist-small",
+          "color-small"
+        ],
+        [
+          "color-small",
+          "shape-small"
+        ]
+      ]
+    }
+  },
+  {
+    "task_id": "val:37849#853",
+    "required": [
+      "color",
+      "exist"
+    ],
+    "root_capability": "exist",
+    "budget": 4.718263748877689,
+    "p": [
+      0.97048803905455,
+      0.9452341756516284,
+      0.9999,
+      0.9999,
+      0.9558228042474586,
+      0.999593107644657,
+      0.9999,
+      0.9999,
+      0.9956071770306589,
+      0.966,
+      0.966,
+      0.966
+    ],
+    "node_cost": [
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "exact": {
+      "reliability": 0.9374914457266952,
+      "cost": 4.485686381266065,
+      "selected": [
+        "color-small",
+        "exist-small"
+      ],
+      "edges": [
+        [
+          "exist-small",
+          "color-small"
+        ]
+      ],
+      "is_star": true,
+      "is_chain": true
+    },
+    "star_opt": {
+      "reliability": 0.9374914457266952,
+      "cost": 4.485686381266065
+    },
+    "chain_opt": {
+      "reliability": 0.9374914457266952,
+      "cost": 4.485686381266065
+    },
+    "gnn": {
+      "reliability": 0.9374914457266952,
+      "cost": 4.485686381266065,
+      "selected": [
+        "color-small",
+        "exist-small"
+      ],
+      "edges": [
+        [
+          "exist-small",
+          "color-small"
+        ]
+      ]
+    }
+  },
+  {
+    "task_id": "val:26971#854",
+    "required": [
+      "color",
+      "shape",
+      "spatial",
+      "exist"
+    ],
+    "root_capability": "exist",
+    "budget": 8.469050396331362,
+    "p": [
+      0.9869924711442931,
+      0.9806543157247064,
+      0.9999,
+      0.9744066807603575,
+      0.9966861835384874,
+      0.9858476757863337,
+      0.978728304853222,
+      0.9904523863568245,
+      0.9961045918697801,
+      0.678,
+      0.678,
+      0.678
+    ],
+    "node_cost": [
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "exact": {
+      "reliability": 0.6381840341134287,
+      "cost": 8.400244775040704,
+      "selected": [
+        "color-small",
+        "shape-small",
+        "spatial-small",
+        "exist-small"
+      ],
+      "edges": [
+        [
+          "exist-small",
+          "color-small"
+        ],
+        [
+          "color-small",
+          "spatial-small"
+        ],
+        [
+          "spatial-small",
+          "shape-small"
+        ]
+      ],
+      "is_star": false,
+      "is_chain": true
+    },
+    "star_opt": null,
+    "chain_opt": {
+      "reliability": 0.6381840341134287,
+      "cost": 8.400244775040704
+    },
+    "gnn": {
+      "reliability": 0.6381840341134287,
+      "cost": 8.400244775040704,
+      "selected": [
+        "color-small",
+        "shape-small",
+        "spatial-small",
+        "exist-small"
+      ],
+      "edges": [
+        [
+          "exist-small",
+          "color-small"
+        ],
+        [
+          "color-small",
+          "spatial-small"
+        ],
+        [
+          "spatial-small",
+          "shape-small"
+        ]
+      ]
+    }
+  }
+]

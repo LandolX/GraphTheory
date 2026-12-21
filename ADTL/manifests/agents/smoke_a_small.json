@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T09:48:57Z",
+  "root": "/Users/landolx/研究生/课程/GraphsAndApplications/ADTL",
+  "check_only": false,
+  "models": [
+    {
+      "id": "A-color-small",
+      "section": "agents",
+      "group": "A",
+      "domain": "color",
+      "scale": "small",
+      "alias": "Ben",
+      "repo": "timm/mobilenetv3_small_100.lamb_in1k",
+      "source": "modelscope",
+      "revision": "master",
+      "license": "apache-2.0",
+      "local_dir": "models/agents/A-color/small",
+      "status": "complete",
+      "files_ok": 5,
+      "files_total": 5,
+      "bytes_total": 10248495,
+      "elapsed_s": 6.8,
+      "dropped": [
+        {
+          "path": "pytorch_model.bin",
+          "reason": "duplicate weight format (safetensors kept)"
+        }
+      ],
+      "files": [
+        {
+          "path": "models/agents/A-color/small/.gitattributes",
+          "size_expected": 1477,
+          "sha256_expected": "db7c0371f46f0840b8f25794c1e3321c9b5820a8cb6ba9694a46fc64b8fae5a6",
+          "sha256": "db7c0371f46f0840b8f25794c1e3321c9b5820a8cb6ba9694a46fc64b8fae5a6",
+          "size_actual": 1477,
+          "verified": true,
+          "skipped": true,
+          "error": null,
+          "url": "https://modelscope.cn/models/timm/mobilenetv3_small_100.lamb_in1k/resolve/5bad81a8d3854658e059dd8d2705c58e47067033/.gitattributes",
+          "source_revision": "5bad81a8d3854658e059dd8d2705c58e47067033"
+        },
+        {
+          "path": "models/agents/A-color/small/README.md",
+          "size_expected": 4442,
+          "sha256_expected": "4d54f0cf235c66f21b8de5a6b8d78c51fceb90634ecb362da8887560901e2a63",
+          "sha256": "4d54f0cf235c66f21b8de5a6b8d78c51fceb90634ecb362da8887560901e2a63",
+          "size_actual": 4442,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://modelscope.cn/models/timm/mobilenetv3_small_100.lamb_in1k/resolve/18670fab10c1d53f84dc0ff0d3333202b0085218/README.md",
+          "source_revision": "18670fab10c1d53f84dc0ff0d3333202b0085218"
+        },
+        {
+          "path": "models/agents/A-color/small/config.json",
+          "size_expected": 586,
+          "sha256_expected": "07194b4b5f5140b0d1d1b80c49b6568b726c6e2f88858340cb7618061816b6e8",
+          "sha256": "07194b4b5f5140b0d1d1b80c49b6568b726c6e2f88858340cb7618061816b6e8",
+          "size_actual": 586,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://modelscope.cn/models/timm/mobilenetv3_small_100.lamb_in1k/resolve/84cbe4210b05023f01047359c1d74338fcaff68e/config.json",
+          "source_revision": "84cbe4210b05023f01047359c1d74338fcaff68e"
+        },
+        {
+          "path": "models/agents/A-color/small/configuration.json",
+          "size_expected": 78,
+          "sha256_expected": "ae0a5ba12bd0fd0cddd569d1312f77b310e169265e59694718a92242a751767e",
+          "sha256": "ae0a5ba12bd0fd0cddd569d1312f77b310e169265e59694718a92242a751767e",
+          "size_actual": 78,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://modelscope.cn/models/timm/mobilenetv3_small_100.lamb_in1k/resolve/5bad81a8d3854658e059dd8d2705c58e47067033/configuration.json",
+          "source_revision": "5bad81a8d3854658e059dd8d2705c58e47067033"
+        },
+        {
+          "path": "models/agents/A-color/small/model.safetensors",
+          "size_expected": 10241912,
+          "sha256_expected": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697",
+          "sha256": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697",
+          "size_actual": 10241912,
+          "verified": true,
+          "skipped": false,
+          "error": null,
+          "url": "https://modelscope.cn/models/timm/mobilenetv3_small_100.lamb_in1k/resolve/84cbe4210b05023f01047359c1d74338fcaff68e/model.safetensors",
+          "source_revision": "84cbe4210b05023f01047359c1d74338fcaff68e"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "models_total": 1,
+    "models_complete": 1,
+    "models_failed": [],
+    "files_total": 5,
+    "files_ok": 5,
+    "bytes_total": 10248495
+  }
+}

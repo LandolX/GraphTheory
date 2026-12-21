@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-18T17:22:10Z",
+  "phase": "E1_train_time_eval",
+  "checkpoint": "checkpoints/e1/seed0/B-shape-large/model.pt",
+  "node": "B-shape-large",
+  "native_capability": "shape",
+  "mock_backbone": false,
+  "device": "cuda",
+  "partition": "val-dev",
+  "limit": 2048,
+  "result": {
+    "capability": "shape",
+    "partition": "val-dev",
+    "n": 2048,
+    "limit": 2048,
+    "batch_size": 32,
+    "n_batches": 64,
+    "seconds": 17.169,
+    "metrics": {
+      "n": 2048,
+      "accuracy": 0.99853515625,
+      "macro_f1": 0.9985055038551206,
+      "macro_f1_all": 0.9985055038551206,
+      "macro_f1_definition": "mean over classes with support>0 in y_true",
+      "per_class": {
+        "cube": {
+          "precision": 1.0,
+          "recall": 0.9952904238618524,
+          "f1": 0.9976396538158929,
+          "support": 637,
+          "pred_count": 634
+        },
+        "sphere": {
+          "precision": 0.9957627118644068,
+          "recall": 1.0,
+          "f1": 0.9978768577494692,
+          "support": 705,
+          "pred_count": 708
+        },
+        "cylinder": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 706,
+          "pred_count": 706
+        }
+      },
+      "confusion_matrix": [
+        [
+          634,
+          3,
+          0
+        ],
+        [
+          0,
+          705,
+          0
+        ],
+        [
+          0,
+          0,
+          706
+        ]
+      ],
+      "class_names": [
+        "cube",
+        "sphere",
+        "cylinder"
+      ]
+    },
+    "predictions_dumped": null
+  },
+  "env": {
+    "torch": "2.13.0+cu129",
+    "torchvision": "0.28.0+cu129",
+    "transformers": "5.16.1",
+    "timm": "1.0.32",
+    "numpy": "2.5.1",
+    "python": "3.12.16",
+    "cuda_available": true,
+    "device": "cuda",
+    "cuda_device": "NVIDIA GeForce RTX 4090",
+    "cuda_version": "12.9"
+  },
+  "versions": {
+    "adtl": "0.1.0",
+    "pipeline": "E1/E2 minimal closed loop",
+    "schema_version": 1
+  }
+}

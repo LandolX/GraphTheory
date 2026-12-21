@@ -1,0 +1,176 @@
+# ADTL 云端主环境精确版本（Linux x86_64，Python 3.12，CUDA；用于 A/B 组、SLM、CountGD++、libreyolo、count-anything 及训练）
+# 生成日期：2026-12-17
+# 解析验证：uv pip compile --python-platform x86_64-manylinux_2_28 --python-version 3.12 \
+#             --index-url https://pypi.org/simple \
+#             --extra-index-url https://download.pytorch.org/whl/cu129 \
+#             --index-strategy unsafe-best-match  （2026-12-17 解析通过；仅依赖解析，未在真实 Linux/GPU 上安装或运行）
+# 解析结果：143 个包；torch==2.13.0+cu129 / torchvision==0.28.0+cu129（download.pytorch.org/whl/cu129 实测有 cp312 manylinux_2_28 wheel）
+#
+# 包含：torch/torchvision(CUDA) + transformers==4.49.0 + numpy==1.26.4 + timm==1.0.25
+#       + accelerate/datasets/safetensors/tokenizers/huggingface-hub
+#       + peft/trl/torch-geometric/gymnasium/stable-baselines3（训练/研究）
+#       + CountGD++ 依赖（timm/addict/yapf==0.40.1/termcolor/scipy/matplotlib/opencv-python-headless/pycocotools/pyyaml）
+#       + count-anything 依赖（hydra-core/omegaconf/submitit/tensorboard/torchmetrics/fvcore/fairscale/scikit-image/
+#         scikit-learn/decord/nibabel/zstandard/iopath/ftfy==6.1.1/regex/triton 等；triton 由 torch 依赖带入为 3.7.1）
+#       + libreyolo 1.8.0 的运行依赖（mss/cloudpickle/typer/click/opencv-python-headless 等）
+#
+# 重要：
+#   * 本文件**不含** libreyolo==1.8.0 本体：它声明 opencv-python>=4.11，会与 headless 冲突。
+#     env/setup_cloud.sh 会以 `pip install libreyolo==1.8.0 --no-deps` 单独安装（本文件已提供其全部依赖）。
+#     手动安装：pip install --no-deps libreyolo==1.8.0
+#   * 本文件**不含** relsgg（C 组）：relsgg 必须用 transformers 5.14.1 + numpy 2.5.1，
+#     与本文件的 transformers 4.49.0 + numpy 1.26.4 不能共存同一 venv → 见 requirements-cloud-relsgg.txt。
+#   * setuptools==80.9.0：torch 2.13.0 要求 >=77.0.3；count-anything 的 sam3/model_builder.py 用 pkg_resources，要求 <81。
+#   * 与本地差异：datasets 3.6.0 / pyarrow 19.0.1（本地 python<2 约束下 pyarrow>=21 不可用）与本地一致；
+#     numpy 保持 1.26.4（CountGD++ 与 transformers 4.49 栈要求 <2）。
+#   * torch 2.13.0+cu129 可从 https://download.pytorch.org/whl/cu129 获取；torch 2.13.0 也存在于 cu126/cu130（索引实测），
+#     cu128 没有 2.13.0 wheel。换 CUDA tag 请用 env/setup_cloud.sh（会重装 torch 并自动放开 torch 耦合的传递依赖）。
+#   * 其他 profile 见 env/setup_cloud.sh（默认 cu129；支持 --cuda cu126|cu130|cpu 与 --torch-version 覆盖）。
+#
+# 直接安装（不推荐，脚本更稳）：pip install --index-url https://pypi.org/simple -r env/requirements-cloud-main.txt
+# 推荐：bash env/setup_cloud.sh --target main
+--extra-index-url https://download.pytorch.org/whl/cu129
+
+absl-py==2.5.1
+accelerate==1.12.0
+addict==2.4.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+annotated-doc==0.0.7
+antlr4-python3-runtime==4.9.3
+anyio==4.16.0
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+cloudpickle==3.1.3
+coloredlogs==15.0.1
+contourpy==1.3.3
+cuda-bindings==12.9.11
+cuda-pathfinder==1.10.0
+cuda-toolkit==12.9.1
+cycler==0.12.1
+datasets==3.6.0
+decord==0.6.0
+dill==0.3.8
+einops==0.8.1
+fairscale==0.4.13
+farama-notifications==0.0.6
+filelock==4.6.1
+flatbuffers==26.12.11
+fonttools==4.69.1
+frozenlist==1.8.0
+fsspec==2025.3.0
+ftfy==6.1.1
+fvcore==0.1.5.post20221221
+grpcio==1.86.1
+gymnasium==0.29.1
+h11==0.16.0
+hf-xet==1.8.2
+httpcore==1.0.9
+httpx==0.29.0
+huggingface-hub==0.36.0
+humanfriendly==10.1
+hydra-core==1.3.8
+idna==3.22
+imageio==2.38.2
+importlib-metadata==10.2.0
+iniconfig==2.3.1
+iopath==0.1.10
+jinja2==3.1.6
+joblib==1.6.0
+kiwisolver==1.5.1
+lazy-importer==0.1.0
+lazy-loader==0.6
+lightning-utilities==0.15.3
+markdown==3.11.4
+markdown-it-py==4.4.0
+markupsafe==3.0.4
+matplotlib==3.11.2
+mdurl==0.1.2
+mpmath==1.3.0
+mss==10.2.0
+multidict==7.3.0
+multiprocess==0.70.16
+narwhals==2.31.0
+networkx==3.4.2
+nibabel==5.4.2
+numpy==1.26.4
+nvidia-cublas-cu12==12.9.1.4
+nvidia-cuda-cupti-cu12==12.9.79
+nvidia-cuda-nvrtc-cu12==12.9.86
+nvidia-cuda-runtime-cu12==12.9.79
+nvidia-cudnn-cu12==9.20.0.48
+nvidia-cufft-cu12==11.4.1.4
+nvidia-cufile-cu12==1.14.1.1
+nvidia-curand-cu12==10.3.10.19
+nvidia-cusolver-cu12==11.7.5.82
+nvidia-cusparse-cu12==12.5.10.65
+nvidia-cusparselt-cu12==0.8.1
+nvidia-nccl-cu12==2.29.7
+nvidia-nvjitlink-cu12==12.9.86
+nvidia-nvshmem-cu12==3.4.5
+nvidia-nvtx-cu12==12.9.79
+omegaconf==2.3.1
+onnx==1.17.0
+onnxruntime==1.20.1
+opencv-python-headless==4.11.0.86
+packaging==26.4
+pandas==3.0.6
+peft==0.17.1
+pillow==13.0.0
+platformdirs==4.15.1
+pluggy==1.7.0
+portalocker==4.5.0
+propcache==0.5.4
+protobuf==7.37.0
+psutil==7.2.2
+pyarrow==19.0.1
+pycocotools==2.0.8
+pygments==2.21.0
+pyparsing==3.3.4
+pytest==8.3.5
+python-dateutil==4.0.0
+pyyaml==6.0.2
+regex==2026.12.10
+requests==2.34.2
+rich==15.0.0
+safetensors==0.7.0
+scikit-image==0.26.0
+scikit-learn==1.10.0
+scipy==1.15.3
+setuptools==80.9.0
+shellingham==1.5.4
+stable-baselines3==2.3.2
+submitit==1.5.4
+sympy==1.14.0
+tabulate==0.10.0
+tensorboard==2.22.0
+tensorboard-data-server==0.7.2
+termcolor==2.5.0
+threadpoolctl==3.8.0
+tifffile==2026.3.3
+timm==1.0.25
+tokenizers==0.21.4
+tomli==2.5.0
+torch==2.13.0+cu129
+torch-geometric==2.6.1
+torchmetrics==1.9.0
+torchvision==0.28.0+cu129
+tqdm==4.67.1
+transformers==4.49.0
+triton==3.7.1
+trl==0.17.0
+typer==0.28.0
+typing-extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.1
+wcwidth==0.9.6
+werkzeug==3.1.9
+xxhash==4.1.0
+yacs==0.1.8
+yapf==0.40.1
+yarl==1.25.1
+zipp==4.1.2
+zstandard==0.26.0

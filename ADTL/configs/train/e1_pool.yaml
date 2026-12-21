@@ -1,0 +1,110 @@
+# E1 本域专家池默认训练配置（GPU 阶段；本地无 GPU）
+#
+# 作用：对 12 个节点在 CLEVR native-train 上训练各自的本域能力头，产出一套
+# 可交给 E2 capacity probe / E3 拓扑蒸馏的 12 节点专家池。
+# - A 颜色 / D 计数存在性：ImageNet(或 ResNet-18) 初始化，全参微调（full）。
+# - B 形状：small 自训（full）；medium/large 复用 0-ma backbone，用 adapter 适配。
+# - C 空间：复用 relsgg 视觉 backbone，用 adapter 适配（本地无法真加载，需云 .venv-train）。
+# 这些 scope 是**默认起点**，不是已证实结论；E1 的 val-dev 结果与 E2 capacity
+# probe 用来决定是否调整（docs/10 §3.4：若 small 只训头/适配器无法吸收，升档）。
+#
+# 运行：.venv-train/bin/python scripts/run_e1_pool.py --config configs/train/e1_pool.yaml --seeds 0
+# 说明：batch/lr 是估算的初始值，GPU 上按显存/吞吐可再调；评测默认只跑 val-dev
+# 前 eval_limit 条（控制成本），最终 E5 用 val-test；不要用 val-test 调参。
+# 2026-12-18 云端吞吐修正：color/shape/spatial 默认改为 train_mode=grouped（按图像合并
+# 对象/对，一次 forward 覆盖该图全部标签）；此时 batch_size 是**图像数**，不是对象/对数。
+# 原 sample 模式在 4090 上只有 ~7% GPU 利用率：native_spatial 1.63M 行/41 行每图，
+# 逐对重复解码与重复 backbone；grouped 用全部标签，不改数据/评测。D-count 仍 sample（每图 1 条）。
+# 图像 batch 是保守起点，按显存/耗时在 pilot 中校准；不要只改一个尺度。
+schema_version: 1
+name: e1_native_pool
+notes: "GPU-stage defaults; grouped-by-image training for color/shape/spatial (batch_size=images); scope choice pending E2 capacity probe; not performance evidence"
+defaults:
+  train_mode: sample
+  epochs: 2
+  eval_limit: 2048
+  eval_batch_size: 64
+  max_samples: 0
+  num_threads: null
+nodes:
+  A-color-small:
+    scope: full
+    train_mode: grouped
+    epochs: 3
+    batch_size: 16
+    lr: 0.0001
+    eval_batch_size: 64
+  A-color-medium:
+    scope: full
+    train_mode: grouped
+    epochs: 3
+    batch_size: 16
+    lr: 0.0001
+    eval_batch_size: 64
+  A-color-large:
+    scope: full
+    train_mode: grouped
+    epochs: 2
+    batch_size: 8
+    lr: 0.00005
+    eval_batch_size: 32
+  B-shape-small:
+    scope: full
+    train_mode: grouped
+    epochs: 3
+    batch_size: 16
+    lr: 0.0001
+    eval_batch_size: 64
+  B-shape-medium:
+    scope: adapter
+    train_mode: grouped
+    epochs: 2
+    batch_size: 16
+    lr: 0.001
+    eval_batch_size: 64
+  B-shape-large:
+    scope: adapter
+    train_mode: grouped
+    epochs: 2
+    batch_size: 8
+    lr: 0.001
+    eval_batch_size: 32
+  C-spatial-small:
+    scope: adapter
+    train_mode: grouped
+    epochs: 2
+    batch_size: 8
+    lr: 0.001
+    eval_batch_size: 32
+  C-spatial-medium:
+    scope: adapter
+    train_mode: grouped
+    epochs: 2
+    batch_size: 8
+    lr: 0.001
+    eval_batch_size: 32
+  C-spatial-large:
+    scope: adapter
+    train_mode: grouped
+    epochs: 2
+    batch_size: 6
+    lr: 0.001
+    eval_batch_size: 16
+  D-count-small:
+    scope: full
+    epochs: 2
+    batch_size: 64
+    lr: 0.0001
+    eval_batch_size: 64
+  D-count-medium:
+    scope: full
+    epochs: 2
+    batch_size: 64
+    lr: 0.0001
+    eval_batch_size: 64
+  D-count-large:
+    scope: full
+    epochs: 2
+    batch_size: 32
+    lr: 0.00005
+    eval_batch_size: 32

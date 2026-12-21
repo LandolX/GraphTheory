@@ -1,0 +1,42 @@
+# E3 本地 CPU mock 冒烟配置（task-10）
+# 运行：.venv/bin/python scripts/train_distill.py --config configs/train/e3_smoke_mock.yaml --method path
+# 所有节点 mock_backbone=true（显式标记）；仅验证 plans/probe/KD(support+probe)/env/export 管线。
+# 2 轮小规模；不是性能/收敛结论。main S=4 代表在 mock 模式用 small 节点节省内存；正式 GPU 用 medium 池。
+name: e3-smoke-mock
+method: path
+seed: 0
+budget: 3
+rounds: 2
+required_capabilities: [color, shape, spatial, count]
+connectivity: required
+reuse: allow
+before_eval: true
+save_checkpoints: true
+nodes:
+  - {id: A-color-small, mock: true}
+  - {id: B-shape-small, mock: true}
+  - {id: C-spatial-small, mock: true}
+  - {id: D-count-small, mock: true}
+kd:
+  scope: head
+  probe_limit: 8
+  state_limit: 8
+  eval_limit: 8
+  kd_steps: 1
+  batch_size: 4
+  # 0 = 每次用完整 K-shot support episode（默认 K=4，capability 全局共用；mock 下很快）
+  support_batch_size: 0
+  lr: 0.001
+  weight_decay: 0.0001
+  temperature: 2.0
+  grad_clip: 1.0
+  kd_weight: 1.0
+  support_weight: 1.0
+  support_k: 4
+  episode_seed: 0
+  known_threshold: 0.5
+  retrain_known: true
+  retrain_margin: 0.0
+  reward_mode: accuracy_delta
+  edge_cost: 0.0
+  final_eval_batch_size: 8
